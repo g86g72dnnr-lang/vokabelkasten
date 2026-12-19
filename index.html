@@ -269,6 +269,8 @@ Eingebettete Schriften (alle unter der SIL Open Font License 1.1, Volltext: schr
   .ok-msg { color: var(--good); font-weight: 500; }
 
 
+  .roles { text-align: center; margin: 0; }
+
   /* Hauptknopf und eingeklappte Kapitel */
   .btn.cta { min-height: 84px; flex-direction: column; gap: 2px; font-size: 1.5rem; }
   .btn.cta small { font-size: .9rem; font-weight: 400; opacity: .92; }
@@ -715,7 +717,38 @@ var TIERE = (function () {
     Q('40', 'strict', 'strɪkt', 'streng; strikt', ['streng', 'strikt'], 'The school rules are strict.', 'w'),
     Q('41', 'library', "'laɪbri", 'Bibliothek; Bücherei', ['Bibliothek', 'Bücherei'], 'Achtung Aussprache!', 'w'),
     Q('42', 'an', 'ən', 'ein/-e', ['ein/-e', 'ein', 'eine'], 'Vor Vokalen wird a meistens zu an: a cat, a dog, ABER: an ice cream', 'w'),
-    Q('43', 'assembly', "ə'sembli", 'Versammlung; Morgenappell', ['Versammlung', 'Morgenappell'], 'In den meisten britischen Schulen trifft sich jeder Jahrgang einmal wöchentlich zum assembly.', 'w')
+    Q('43', 'assembly', "ə'sembli", 'Versammlung; Morgenappell', ['Versammlung', 'Morgenappell'], 'In den meisten britischen Schulen trifft sich jeder Jahrgang einmal wöchentlich zum assembly.', 'w'),
+    /* Buchseite Station 2 (Schluss) und Station 3. Beispielsätze ohne Buchvorlage sind selbst ergänzt (einfach gehalten). */
+    Q('44', 'information desk', "ɪnfə'meɪʃn ˌdesk", 'Infotheke', ['Infotheke'], 'Do you have information about Greenwich? Achtung: information hat keine Mehrzahl (Pluralform).', 'w'),
+    Q('45', 'noticeboard', "'nəʊtɪsbɔ:d", 'schwarzes Brett', ['schwarzes Brett'], "What information is there on the noticeboard? I can't see it from here.", 'w'),
+    Q('46', 'next to', "'nekst tə", 'neben', ['neben'], "I like this picture! That's my best friend next to me.", 'p'),
+    Q('47', 'door', 'dɔ:', 'Tür', ['Tür'], "That's his house – with the green door.", 'w'),
+    Q('48', 'wall', 'wɔ:l', 'Wand; Mauer', ['Wand', 'Mauer'], 'What colour are the walls in your room?', 'w'),
+    Q('49', 'chair', 'tʃeə', 'Stuhl', ['Stuhl'], 'There are two chairs in my room.', 'w'),
+    Q('50', 'clock', 'klɒk', 'Uhr', ['Uhr'], "Look at the clock! We're late for school!", 'w'),
+    Q('51', 'about', "ə'baʊt", 'über; von', ['über', 'von'], 'The text is about Sherlock.', 'w'),
+    Q('52', 'desk', 'desk', 'Schreibtisch', ['Schreibtisch'], 'In the classroom there are 20 desks for 20 students.', 'w'),
+    Q('53', 'slide', 'slaɪd', 'Rutschbahn', ['Rutschbahn', 'Rutsche'], 'I like the slide in the park.', 'w'),
+    Q('54', 'chill-out area', "tʃɪl 'aʊt ˌeəriə", 'Platz zum Chillen; Chill-Ecke', ['Platz zum Chillen', 'Chill-Ecke'], "Let's sit in the chill-out area.", 'w', ['chillout area', 'chill out area']),
+    Q('55', 'sofa', "'səʊfə", 'Sofa; Couch', ['Sofa', 'Couch'], 'Sherlock is on the sofa.', 'w'),
+    Q('56', 'screen', 'skri:n', 'Bildschirm', ['Bildschirm'], 'I can see the film on the big screen.', 'w'),
+    Q('57', 'seat', 'si:t', 'Sitz; Sitzplatz', ['Sitz', 'Sitzplatz'], 'Is this seat free?', 'w'),
+    Q('58', 'outdoor area', "'aʊtdɔ: ˌeəriə", 'Freiluftbereich', ['Freiluftbereich'], 'The outdoor area has a slide.', 'w'),
+    Q('59', 'sun lounger', "'sʌn ˌlaʊndʒə", 'Sonnenliege', ['Sonnenliege'], 'My dad is on the sun lounger.', 'w'),
+    Q('60', 'robot', "'rəʊbɒt", 'Roboter; Automat', ['Roboter', 'Automat'], 'The robot can help us.', 'w'),
+    Q('61', 'lamp', 'læmp', 'Lampe; Leuchte', ['Lampe', 'Leuchte'], 'There is a lamp on my desk.', 'w'),
+    Q('62', 'VR goggles (pl)', "vi:'ɑ: ˌgɒglz", 'VR-Brille', ['VR-Brille'], 'I like my VR goggles.', 'w', ['VR goggles']),
+    Q('63', 'lots (of)', "'lɒts ˌɒv", 'viel/-e; jede Menge', ['viel', 'viele', 'jede Menge', 'viel/-e'], 'We have lots of homework.', 'p', ['lots of', 'lots']),
+    Q('64', 'to forget', "fə'get", 'vergessen', ['vergessen'], "Don't forget the drinks for lunch.", 'w', ['forget']),
+    Q('65', 'veggie', "'vedʒi", 'vegetarisch', ['vegetarisch'], 'My friend is veggie. No meat, please!', 'w'),
+    Q('66', 'chips (pl)', 'tʃɪps', 'Pommes frites', ['Pommes frites', 'Pommes'], 'Verwechsle nicht das englische Wort chips (= Pommes frites) mit dem deutschen Wort „Chips“ (= crisps).', 'w', ['chips']),
+    Q('67', 'yuk', 'jʌk', 'igitt', ['igitt'], 'Yuk! The soup is cold.', 'w'),
+    Q('68', 'allergic to', "ə'lɜ:dʒɪk tə", 'allergisch gegen', ['allergisch gegen'], "I'm allergic to nuts.", 'p'),
+    Q('69', 'tomato', "tə'mɑ:təʊ", 'Tomate', ['Tomate'], 'For a pizza, you need tomatoes and cheese.', 'w', ['tomatoes']),
+    Q('70', 'fresh', 'freʃ', 'frisch', ['frisch'], 'The food at the school cafeteria is fresh.', 'w'),
+    Q('71', 'all', 'ɔ:l', 'alle/-s; ganz', ['alle', 'alles', 'ganz', 'alle/-s'], 'All the students are in the classroom.', 'w'),
+    Q('72', 'to stare', 'steə', 'starren; anstarren', ['starren', 'anstarren'], "Don't stare at me! to see – to look – to watch – to stare", 'w', ['stare']),
+    Q('73', 'rude', 'ru:d', 'unhöflich; unverschämt', ['unhöflich', 'unverschämt'], "Ryan isn't a rude boy. He's nice. rude ↔ polite", 'w')
   ];
   var BASE = UNIT1.concat(NUMBERS, COLOURS, GREENWICH, LANGUAGES, LONDON, SCHOOL, NEWSCHOOL);
 
@@ -1034,6 +1067,7 @@ var TIERE = (function () {
     if (mode === 'listen') it.opts = makeOpts(w);
     else if (mode === 'gap') { it.gap = gapOf(w); it.opts = gapOpts(w, it.gap); }
     else if (mode === 'puzzle') { it.target = puzzleWord(w); it.tiles = mkTiles(it.target); it.placed = []; }
+    else if (mode === 'speak') it.sent = sentOf(w);
     return it;
   }
   function gapHtml(g, fill) {
@@ -1120,6 +1154,8 @@ var TIERE = (function () {
     keys: svg('<rect x="2.5" y="6" width="19" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M7.5 14h9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>', 26),
     flame: svg('<path d="M12 2.5c.8 3.6 5.5 5.6 5.5 10.8a5.5 5.5 0 0 1-11 0c0-2.2 1.1-3.6 2.3-4.8.1 1.8.9 2.8 1.9 3.1-.5-3.6.2-6.2 1.3-9.1z" fill="currentColor"/>', 34),
     gap: svg('<path d="M3 9h5M16 9h5M3 15h18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M10 9h4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0.1 5"/>', 26),
+    mic: svg('<rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>', 26),
+    duo: svg('<circle cx="8" cy="8" r="3" fill="currentColor"/><circle cx="16.5" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 19a5.5 5.5 0 0 1 11 0M14.5 19a4.5 4.5 0 0 1 7 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>', 26),
     memory: svg('<rect x="3" y="4" width="8" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="10" width="8" height="10" rx="2" fill="currentColor"/>', 26),
     puzzle: svg('<rect x="2.5" y="8" width="5" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="9.5" y="8" width="5" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="16.5" y="8" width="5" height="8" rx="1.5" fill="currentColor"/>', 26),
     star: '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 15,9 22,9.5 16.5,14 18.5,21 12,17 5.5,21 7.5,14 2,9.5 9,9" fill="currentColor"/></svg>',
@@ -1202,6 +1238,8 @@ var TIERE = (function () {
       '<button class="mode" data-a="start" data-m="cards"' + (nSel ? '' : ' disabled') + '><span class="ic">' + ICON.cards + '</span><span><strong>Karteikarten</strong><span class="d">Umdrehen und selbst prüfen</span></span></button>' +
       '<button class="mode" data-a="start" data-m="type"' + (nSel ? '' : ' disabled') + '><span class="ic">' + ICON.keys + '</span><span><strong>Tippen</strong><span class="d">Deutsch lesen, Englisch schreiben</span></span></button>' +
       '<button class="mode" data-a="start" data-m="listen"' + (nSel ? '' : ' disabled') + '><span class="ic">' + ICON.speaker(26) + '</span><span><strong>Hören</strong><span class="d">Anhören und die Bedeutung wählen</span></span></button>' +
+      '<button class="mode" data-a="start" data-m="speak"' + (nSel ? '' : ' disabled') + '><span class="ic">' + ICON.mic + '</span><span><strong>Sprechkarten<span class="newtag">Neu</span></strong><span class="d">Laut sagen, anhören, nachsprechen</span></span></button>' +
+      (DB.profiles.length > 1 ? '<button class="mode" data-a="start" data-m="duo"' + (nSel >= 4 ? '' : ' disabled') + '><span class="ic">' + ICON.duo + '</span><span><strong>Partnerrunde<span class="newtag">Neu</span></strong><span class="d">Zu zweit: einer spricht, einer prüft</span></span></button>' : '') +
       '<button class="mode" data-a="start" data-m="gap"' + (nGap ? '' : ' disabled') + '><span class="ic">' + ICON.gap + '</span><span><strong>Lückensatz<span class="newtag">Neu</span></strong><span class="d">' + (nGap ? 'Welches Wort fehlt im Satz?' : 'Für diese Kapitel gibt es keine Sätze') + '</span></span></button>' +
       '<button class="mode" data-a="start" data-m="puzzle"' + (nPuz ? '' : ' disabled') + '><span class="ic">' + ICON.puzzle + '</span><span><strong>Buchstaben-Puzzle<span class="newtag">Neu</span></strong><span class="d">' + (nPuz ? 'Buchstaben in die richtige Reihenfolge' : 'Für diese Kapitel gibt es keine Puzzle') + '</span></span></button>' +
       '<button class="mode" data-a="start" data-m="memory"' + (nMem ? '' : ' disabled') + '><span class="ic">' + ICON.memory + '</span><span><strong>Memory<span class="newtag">Neu</span></strong><span class="d">Paare finden · zählt nicht für die Serie</span></span></button>' +
@@ -1243,6 +1281,7 @@ var TIERE = (function () {
   function vSession() {
     var s = session;
     if (s.memory) return vMemory();
+    if (s.duo) return vDuo();
     var it = s.q[s.i], w = it.w, pct = Math.round(s.i / s.q.length * 100);
     var head = '<div class="shead"><button class="icon-btn" data-a="quit" aria-label="Beenden">' + ICON.back + '</button>' +
       '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><span style="width:' + pct + '%"></span></div>' +
@@ -1262,6 +1301,18 @@ var TIERE = (function () {
           '<div class="big' + (w.de.length > 20 ? ' long' : '') + '">' + esc(w.de) + '</div>' +
           (w.ex ? '<div class="ex"><b>Beispiel</b>' + esc(w.ex) + '</div>' : '') + speakBtn('Anhören') + '</section></div>' +
           '<div class="actions two"><button class="btn warm" data-a="again">Nochmal</button><button class="btn good" data-a="know">Gewusst</button></div>';
+      }
+    } else if (mode === 'speak') {
+      if (s.phase === 'front') {
+        body = '<div class="stage"><section class="card"><span class="tag">' + kindLabel(w) + '</span><p class="label">Sag es auf Englisch, laut!</p>' +
+          '<div class="big' + (w.de.length > 20 ? ' long' : '') + '">' + esc(w.de) + '</div></section>' +
+          '<p class="muted center">Dann aufdecken und vergleichen.</p></div>' +
+          '<div class="actions"><button class="btn primary" data-a="flip">Aufdecken</button></div>';
+      } else {
+        body = '<div class="stage"><section class="card"><span class="tag">' + kindLabel(w) + '</span><p class="label">So sagt man es. Sprich nach!</p>' +
+          '<div class="big' + (w.en.length > 20 ? ' long' : '') + '">' + esc(w.en) + '</div>' + ipaHtml(w) + speakBtn('Anhören') +
+          (it.sent ? '<div class="ex"><b>Satz zum Nachsprechen</b>' + esc(it.sent) + '</div><button class="speak" data-a="speak-sent">' + ICON.speaker(22) + '<span>Satz anhören</span></button>' : '') + '</section></div>' +
+          '<div class="actions two"><button class="btn warm" data-a="again">Nochmal üben</button><button class="btn good" data-a="know">Gut gesagt</button></div>';
       }
     } else if (mode === 'type') {
       var res = s.res;
@@ -1339,6 +1390,7 @@ var TIERE = (function () {
   }
 
   function vResult() {
+    if (session && session.duo) return vDuoResult();
     if (session && session.memory) return vMemResult();
     if (session && session.test) return vTestResult();
     var s = session, p = profile(), P = prog(), today = P.days[dayKey(new Date())] || 0;
@@ -1430,13 +1482,14 @@ var TIERE = (function () {
   function startSession(mode) {
     if (mode === 'memory') return startMemory();
     if (mode === 'mix') return startMix();
+    if (mode === 'duo') return startDuo();
     var q = buildQueue(false, mode), practice = false;
     if (!q.length) { q = buildQueue(true, mode); practice = true; }
     if (!q.length) return;
     session = {
       mode: mode, practice: practice, i: 0, right: 0, total: 0,
       q: q.map(function (w) { return mkItem(mode, w, false); }),
-      phase: mode === 'cards' ? 'front' : 'ask', res: null, auto: true
+      phase: (mode === 'cards' || mode === 'speak') ? 'front' : 'ask', res: null, auto: true
     };
     view = 'session'; render();
   }
@@ -1460,6 +1513,103 @@ var TIERE = (function () {
     var prev = null, used = {}, items = shuffle(q.slice()).map(function (w) { var m = pickMix(w, prev, used); prev = m; used[m] = (used[m] || 0) + 1; return mkItem(m, w, false); });
     session = { mode: 'mix', mix: true, practice: practice, i: 0, right: 0, total: 0, q: items, phase: items[0].sub === 'cards' ? 'front' : 'ask', res: null, auto: true };
     view = 'session'; render();
+  }
+
+  /* ---------- Sprechen: Sprechkarten (allein) und Partnerrunde (zu zweit) ---------- */
+  var sentCache = {};
+  function sentOf(w) {   /* ein englischer Beispielsatz zum Nachsprechen, nur wenn er das Wort enthält */
+    if (sentCache[w.id] !== undefined) return sentCache[w.id];
+    var core = coreOf(w), stem = core.slice(0, Math.max(3, core.length - 1)), out = null;
+    String(w.ex || '').split(/(?<=[.!?])\s+/).some(function (x) {
+      var t = x.replace(/^[–\-"“\s]+/, '').replace(/["”]+$/, '').trim();
+      if (!t || t.length > 80 || GERMAN.test(t) || /…|↔|–/.test(t)) return false;
+      if (t.toLowerCase().indexOf(stem) < 0) return false;
+      out = t; return true;
+    });
+    sentCache[w.id] = out; return out;
+  }
+  function nameOf(id) { var p = DB.profiles.find(function (x) { return x.id === id; }); return p ? p.name : ''; }
+  function otherId() { var o = DB.profiles.filter(function (x) { return x.id !== pid; })[0]; return o ? o.id : null; }
+  function recordFor(id, w, ok) {   /* wie record(), aber für ein bestimmtes Kind */
+    var P = prog(id); if (!P) return;
+    var c = P.cards[w.id] || { box: 1, due: 0, right: 0, wrong: 0 };
+    if (ok) { c.box = Math.min(5, c.box + 1); c.right++; } else { c.box = 1; c.wrong++; }
+    c.due = dueTs(INTERVALS[c.box]); P.cards[w.id] = c;
+    var k = dayKey(new Date()); P.days[k] = (P.days[k] || 0) + 1;
+    save(['prog-' + id]);
+  }
+  function queueFor(id, n, used) {   /* fällige, dann neue Wörter für dieses Kind */
+    var P = prog(id), now = Date.now(), due = [], fresh = [], rnd = {};
+    selectedWords().forEach(function (w) {
+      if (used[w.id]) return;
+      rnd[w.id] = Math.random();
+      var c = P.cards[w.id];
+      if (!c) fresh.push(w); else if (c.due <= now) due.push(w);
+    });
+    due.sort(function (a, b) { return (P.cards[a.id].box - P.cards[b.id].box) || (rnd[a.id] - rnd[b.id]); });
+    var q = due.slice(0, n);
+    return q.concat(fresh.slice(0, n - q.length));
+  }
+  function startDuo() {
+    var a = pid, b = otherId(), half = SESSION_SIZE / 2, used = {}, practice = false;
+    if (!b || selectedWords().length < 4) return;
+    var qa = queueFor(a, half, used); qa.forEach(function (w) { used[w.id] = 1; });
+    var qb = queueFor(b, half, used); qb.forEach(function (w) { used[w.id] = 1; });
+    function mkD(w, sp, ch, rec) { return { w: w, retry: false, sub: 'duo', speaker: sp, checker: ch, sent: sentOf(w), rec: rec }; }
+    var ia = qa.map(function (w) { return mkD(w, a, b, true); }), ib = qb.map(function (w) { return mkD(w, b, a, true); });
+    if (!ia.length && !ib.length) practice = true;
+    var fill = shuffle(selectedWords().filter(function (w) { return !used[w.id]; }));   /* Auffüller: üben, aber nicht speichern */
+    while (ia.length < half && fill.length) ia.push(mkD(fill.pop(), a, b, false));
+    while (ib.length < half && fill.length) ib.push(mkD(fill.pop(), b, a, false));
+    var items = [];
+    for (var i = 0; i < Math.max(ia.length, ib.length); i++) { if (ia[i]) items.push(ia[i]); if (ib[i]) items.push(ib[i]); }
+    if (!items.length) return;
+    var score = {}; score[a] = { r: 0, n: 0 }; score[b] = { r: 0, n: 0 };
+    session = { mode: 'duo', duo: true, practice: practice, i: 0, right: 0, total: 0, q: items, phase: 'front', res: null, auto: false, a: a, b: b, score: score, missed: [] };
+    view = 'session'; render();
+  }
+  function duoRec(ok) {
+    var s = session, it = s.q[s.i], sc = s.score[it.speaker];
+    sc.n++; s.total++; if (ok) { sc.r++; s.right++; } else s.missed.push(it.w);
+    sfx(ok ? 'ok' : 'bad');
+    if (it.rec && !s.practice) recordFor(it.speaker, it.w, ok);
+    nextItem();
+  }
+  function vDuo() {
+    var s = session, it = s.q[s.i], w = it.w, pct = Math.round(s.i / s.q.length * 100), sp = esc(nameOf(it.speaker)), ch = esc(nameOf(it.checker));
+    var head = '<div class="shead"><button class="icon-btn" data-a="quit" aria-label="Beenden">' + ICON.back + '</button>' +
+      '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><span style="width:' + pct + '%"></span></div>' +
+      '<span class="count">' + (s.i + 1) + '/' + s.q.length + '</span></div>' +
+      (s.practice ? '<p class="note">Übungsrunde · zählt nicht für die Serie</p>' : '') +
+      '<p class="roles"><b>' + sp + '</b> spricht · <b>' + ch + '</b> prüft</p>';
+    var body;
+    if (s.phase === 'front') {
+      body = '<div class="stage"><section class="card"><span class="tag">' + kindLabel(w) + '</span><p class="label">' + sp + ', sag es auf Englisch, laut!</p>' +
+        '<div class="big' + (w.de.length > 20 ? ' long' : '') + '">' + esc(w.de) + '</div></section>' +
+        '<p class="muted center">' + ch + ' deckt danach auf und prüft.</p></div>' +
+        '<div class="actions"><button class="btn primary" data-a="flip">Aufdecken</button></div>';
+    } else {
+      body = '<div class="stage"><section class="card"><span class="tag">' + kindLabel(w) + '</span><p class="label">Richtig ist:</p>' +
+        '<div class="big' + (w.en.length > 20 ? ' long' : '') + '">' + esc(w.en) + '</div>' + ipaHtml(w) + speakBtn('Anhören') +
+        (it.sent ? '<div class="ex"><b>Satz</b>' + esc(it.sent) + '</div><button class="speak" data-a="speak-sent">' + ICON.speaker(22) + '<span>Satz anhören</span></button>' : '') + '</section>' +
+        '<p class="center"><b>Hat ' + sp + ' es richtig gesagt?</b></p></div>' +
+        '<div class="actions two"><button class="btn warm" data-a="duo-no">Noch nicht</button><button class="btn good" data-a="duo-yes">Richtig</button></div>';
+    }
+    return head + body;
+  }
+  function vDuoResult() {
+    var s = session, sa = s.score[s.a], sb = s.score[s.b], ratio = s.total ? s.right / s.total : 0, stars = ratio >= 0.9 ? 3 : ratio >= 0.7 ? 2 : 1, sv = '';
+    for (var i = 1; i <= 3; i++) sv += '<span class="' + (i <= stars ? 'on' : '') + '">' + ICON.star + '</span>';
+    var txt = stars === 3 ? 'Super, ein starkes Team!' : stars === 2 ? 'Gut gemacht, ihr zwei!' : 'Weiter so, ihr werdet besser!';
+    var seen = {}, miss = s.missed.filter(function (w) { if (seen[w.id]) return false; seen[w.id] = 1; return true; }).map(function (w) { return '<span style="display:block;margin-top:6px"><b>' + esc(w.en) + '</b> = ' + esc(w.de) + '</span>'; }).join('');
+    return '<div class="stage"><section class="card result"><div class="stars" aria-hidden="true">' + sv + '</div>' +
+      '<h2 style="font-size:1.9rem">' + txt + '</h2>' +
+      '<p>Zusammen: <b>' + s.right + ' von ' + s.total + '</b> richtig</p>' +
+      '<p class="muted"><b>' + esc(nameOf(s.a)) + '</b> ' + sa.r + ' von ' + sa.n + ' · <b>' + esc(nameOf(s.b)) + '</b> ' + sb.r + ' von ' + sb.n + '</p>' +
+      (s.practice ? '<p class="muted">Übungsrunde: Sie zählt nicht für Fortschritt und Serie.</p>' : '') +
+      (miss ? '<div class="ex"><b>Das übt ihr noch</b>' + miss + '</div>' : '') + '</section></div>' +
+      '<div class="actions"><button class="btn primary" data-a="start" data-m="duo">Noch eine Runde</button>' +
+      '<button class="btn ghost" data-a="quit">Fertig</button></div>';
   }
 
   /* Memory: spielerisch, zählt wie der Mini-Test nicht für Kasten und Serie (Raten ist kein Beweis für Wissen) */
@@ -1512,7 +1662,7 @@ var TIERE = (function () {
   function nextItem() {
     var s = session; clearTimeout(s.timer); s.i++;
     if (s.i >= s.q.length) { view = 'result'; render(); return; }
-    s.phase = curMode(s) === 'cards' ? 'front' : 'ask'; s.res = null; s.auto = true; render();
+    var cm = curMode(s); s.phase = (cm === 'cards' || cm === 'speak' || cm === 'duo') ? 'front' : 'ask'; s.res = null; s.auto = true; render();
   }
 
   function keepScroll() { var y = 0; try { y = window.scrollY; } catch (e) {} render(); try { window.scrollTo(0, y); } catch (e) {} }
@@ -1575,7 +1725,10 @@ var TIERE = (function () {
         s.timer = setTimeout(function () { if (session === s && view === 'session') { s.up = []; s.lock = false; keepScroll(); } }, 1000);
       }
     },
-    flip: function () { session.phase = 'back'; render(); },
+    flip: function () { var s = session, m = curMode(s); s.phase = 'back'; if (m === 'speak' || m === 'duo') speak(spoken(s.q[s.i].w)); render(); },
+    'speak-sent': function () { var s = session, it = s && s.q[s.i]; if (it && it.sent) speak(it.sent); },
+    'duo-yes': function () { duoRec(true); },
+    'duo-no': function () { duoRec(false); },
     know: function () { record(true); nextItem(); },
     again: function () { record(false); nextItem(); },
     check: function () {
