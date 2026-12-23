@@ -101,11 +101,24 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--btn);touch-
 
 <section class="view" id="v-himmel" hidden>
 <h1>Heute am Himmel</h1>
-<p class="lead"><span id="hiDay"></span>. Such dir eine Uhrzeit aus und geh dann raus zum Vergleichen.</p>
-<div class="seg" role="group" aria-label="Tageszeit"><button id="hiA" type="button" aria-pressed="true">Abends</button><button id="hiM" type="button" aria-pressed="false">Morgens</button></div>
-<div class="sky"><canvas id="cSky" role="img" aria-label="Der Himmel von Osten über Süden bis Westen mit Mond und Planeten"></canvas></div>
-<div class="card slide"><label for="hiS">Uhrzeit<output id="hiO" for="hiS"></output></label><input type="range" id="hiS" min="0" max="54" step="1" value="24"><div class="ends"><span id="hi0"></span><span id="hi1"></span></div><p id="hiN" role="status"></p></div>
-<div class="sech" id="hiH"></div>
+<style>
+.jump{display:flex;gap:8px;margin-top:8px}
+.jump button{flex:1 1 auto;min-width:0;min-height:44px;padding:0 6px;background:var(--fill);border:0;border-radius:10px;color:var(--blue);font-size:15px;font-weight:600;white-space:nowrap}
+.plr{display:grid;grid-template-columns:16px 1fr;gap:12px;width:100%;padding:12px 16px;text-align:left;background:none;border:0;position:relative}
+.plr+.plr::before{content:"";position:absolute;top:0;left:44px;right:0;border-top:1px solid var(--sep)}
+button.plr:active{background:var(--fill)}
+.plr i{width:16px;height:16px;border-radius:50%;margin-top:4px}
+.plr b{display:block;font-weight:600;margin-bottom:2px}
+.plr em{display:block;margin-top:4px;font-style:normal;color:var(--blue)}
+@media(max-width:374px){.jump{gap:6px}.jump button{font-size:13px;padding:0 4px}#himmel .ends,.slide .ends:has(#hi0){font-size:11px}}
+#cSky{scroll-margin-top:calc(56px + env(safe-area-inset-top,0px))}
+</style>
+<p class="lead" id="hiDay"></p>
+<div class="sky" style="margin-top:14px"><canvas id="cSky" role="img" aria-label="Der Himmel von Osten über Süden bis Westen mit Mond und Planeten"></canvas></div>
+<div class="card slide"><label for="hiS"><output id="hiO" for="hiS" style="font-weight:600;color:var(--label);text-align:left"></output></label><input type="range" id="hiS" min="0" max="90" step="1" value="0"><div class="ends"><span id="hi0"></span><span id="hi1"></span></div>
+<div class="jump"><button id="hiJ" type="button">Jetzt</button><button id="hiA" type="button">Heute Abend</button><button id="hiM" type="button">Morgen früh</button></div>
+<p id="hiN" role="status" style="margin-top:10px"></p></div>
+<div class="sech">Planeten in dieser Nacht</div>
 <div class="rows" id="hiList"></div>
 <div class="card"><h2>Planet oder Stern?</h2><p style="margin-top:6px">Ein Planet sieht aus wie ein heller Stern. Der Trick: Sterne funkeln, Planeten leuchten meistens ganz ruhig. Bewegt sich der Punkt oder blinkt er, ist es ein Flugzeug oder ein Satellit.</p></div>
 <div class="card"><h2>Mit der Faust messen</h2><p style="margin-top:6px">Streck den Arm aus und mach eine Faust. Sie ist am Himmel ungefähr 10 Grad hoch. Stell sie auf den Horizont und zähle nach oben.</p><p>In der Stadt verdecken Häuser alles, was niedriger als anderthalb Fäuste steht. Darum zeigt die App es als versteckt. Die kleinen Punkte im Bild sind echte helle Sterne an ihrem richtigen Platz. Die bekanntesten haben ihren Namen dabei.</p></div>
@@ -952,33 +965,40 @@ var PK=[['Venus','#FFF6DC',5,-3,'Das hellste Pünktchen am ganzen Himmel. Viel h
 /* Helle Fixsterne: RA (h), Dek (Grad), Größe */
 var FS=[[6.752,-16.72,2.6],[5.278,46,2],[18.616,38.78,2],[14.261,19.18,2.1],[4.599,16.51,1.7],[5.919,7.41,1.8],[5.242,-8.2,1.9],[7.655,5.22,1.8],[10.139,11.97,1.5],[13.42,-11.16,1.6],[19.846,8.87,1.7],[20.69,45.28,1.6],[7.755,28.03,1.6],[7.577,31.89,1.5],[16.49,-26.43,1.7],[22.961,-29.62,1.5],[5.679,-1.94,1.3],[5.604,-1.2,1.3],[5.533,-.3,1.3],[5.418,6.35,1.3],[5.796,-9.67,1.2],[2.12,23.46,1.2],[23.063,28.08,1.1],[23.079,15.21,1.1],[.22,15.18,1],[.14,29.09,1.1],[5.438,28.61,1.3],[11.818,14.57,1.1],[17.582,12.56,1.1],[15.578,26.71,1.1],[3.791,24.1,1]];
 var FN=['Sirius','Capella','Wega','Arktur','Aldebaran','Beteigeuze','Rigel','Prokyon','Regulus','Spika','Atair','Deneb','Pollux','Kastor','Antares','Fomalhaut','','Oriongürtel','','','','','','','','','','','','','Plejaden'];
-var hiM='ab',hiT=0,hiD=null;
-function hmE(t){var s=hm(t);return s==='0:00'?'24:00':s;}
-function winOf(now,m){var p=parts(now),h=p.hour+p.minute/60;return m==='ab'?[atHour(now,0,16)+1800000,atHour(now,0,24)]:[atHour(now,h<8?0:1,7),atHour(now,h<8?0:1,8)];}
-function best(k,w){var P=PK[k],b=null,f=0,l=0,mx=-99,dark=false,early=hiM==='ab'&&w[1]-w[0]>7200000?w[1]-10800000:w[1];for(var t=w[0];t<=w[1];t+=600000){var h=planetAt(P[0],t),s=sunH(t);if(s<P[3]){dark=true;if(h.alt>mx)mx=h.alt;if(h.alt>=MINH){if(!f)f=t;l=t;if(!b||(h.alt>b.h.alt&&(t<=early||b.t>early)))b={t:t,h:h,late:t>early};}}}return{b:b,f:f,l:l,mx:mx,dark:dark};}
+var hiT=0,hiD=null,hiW=null,hiSel=-1;
+/* Eine Nacht: von Sonnenuntergang bis Sonnenaufgang, auf 10 Minuten gerundet */
+function sunCross(a,b,up,lim){var q=sunH(a);for(var t=a;t<b;t+=300000){var r=sunH(t+300000);if(up?q<lim&&r>=lim:q>=lim&&r<lim)return t+300000*(lim-q)/(r-q);q=r;}return null;}
+function nightOf(now){var rise=sunCross(atHour(now,0,2),atHour(now,0,12),true,-.8),d=now<rise?-1:0,s=sunCross(atHour(now,d,13),atHour(now,d,23),false,-.8),e=sunCross(atHour(now,d+1,2),atHour(now,d+1,12),true,-.8),z=600000;
+  return{set:s,rise:e,a:Math.floor(s/z)*z,b:Math.ceil(e/z)*z,nine:atHour(now,d,21),mid:atHour(now,d,24),seven:atHour(now,d+1,7),past:d<0};}
 function fist2(a){var n=Math.round(a/5)/2;return n===1?'eine Faust':n===1.5?'anderthalb Fäuste':(n%1?Math.floor(n)+'½':n)+' Fäuste';}
 function when(t){var p=parts(t);return(p.day<11?'Anfang ':p.day<21?'Mitte ':'Ende ')+new Intl.DateTimeFormat('de-DE',{month:'long',timeZone:ORT.tz}).format(t);}
 var nextC={};
-function nextEve(k,now){var key=dayKey(now)+k;if(key in nextC)return nextC[key];var r=null;for(var d=1;d<560&&!r;d+=3){var w=[atHour(now,d,17),atHour(now,d,24)];for(var t=w[0];t<=w[1];t+=2400000)if(sunH(t)<PK[k][3]&&planetAt(PK[k][0],t).alt>=MINH){r=t;break;}}return nextC[key]=r;}
-function nearMoon(h,t){var m=moonAt(t);if(m.alt<MINH)return'';var d=h.az-m.az,f=Math.sqrt(Math.pow(d*Math.cos(h.alt*RAD),2)+Math.pow(h.alt-m.alt,2));if(f<8)return' Er steht ganz nah beim Mond.';if(Math.abs(d)<6)return' Er steht '+(h.alt>m.alt?'über':'unter')+' dem Mond.';if(Math.abs(d)>120)return'';return' Vom Mond aus gesehen ist er '+(f>45?'weit ':'')+(d>0?'rechts.':'links.');}
-function plText(k,now){var P=PK[k],n=P[0],ab=hiM==='ab',w=winOf(now,hiM),r=best(k,w),she=n==='Venus';
-  if(r.b&&r.b.late){var e=planetAt(n,r.f),low=r.b.h.alt<MINH+4,set=r.l<w[1]-1200000,s2=(set&&r.l-r.f<1200000?'Nur ganz kurz gegen '+hmE(r.f)+' Uhr im '+dirName(e.az)+', knapp über den Häusern. ':'Erst spät: ab '+hmE(r.f)+' Uhr im '+dirName(e.az)+(low?', knapp über den Häusern':r.b.t>r.f+1200000?', um '+hmE(r.b.t)+' Uhr etwa '+fist2(r.b.h.alt)+' hoch':', etwa '+fist2(r.b.h.alt)+' hoch')+'. '+(set?'Um '+hmE(r.l)+' Uhr verschwindet '+(she?'sie':'er')+' hinter den Häusern. ':''))+P[4]+nearMoon(r.b.h,r.b.t);return[1,she?s2.replace(' Er steht',' Sie steht').replace('ist er','ist sie'):s2];}
-  if(r.b){var s='Am besten um '+hm(r.b.t)+' Uhr im '+dirName(r.b.h.az)+', etwa '+fist2(r.b.h.alt)+' hoch. '+(r.f>w[0]+900000&&r.f<r.b.t?'Zu sehen ab '+hm(r.f)+' Uhr. ':'')+P[4]+nearMoon(r.b.h,r.b.t);return[2,(she?s.replace(' Er steht',' Sie steht').replace('ist er','ist sie'):s)];}
-  var o=winOf(now,ab?'mo':'ab'),q=best(k,o),x;
-  if(!r.dark)x=ab?'Um Mitternacht ist es dafür noch zu hell.':'Um 7 Uhr ist es dafür schon zu hell.';
-  else if(r.mx>0)x='Steht zu tief. Häuser und Bäume verdecken '+(she?'sie':'ihn')+'.';
-  else{x='';if(ab){for(var t=w[1];t<w[1]+7*3600000;t+=600000)if(planetAt(n,t).alt>=MINH&&sunH(t)<P[3]){x='Kommt erst gegen '+(parts(t+900000).hour?parts(t+900000).hour+' Uhr':'Mitternacht')+' über die Häuser. Da schläfst du '+(parts(t+900000).hour>3?'noch.':'schon.');break;}}
-    if(!x)x=planetAt(n,w[0]).el<16?'Steht gerade in Richtung Sonne und ist darum unsichtbar.':ab?'Ist abends gerade nicht am Himmel.':'Ist morgens gerade nicht am Himmel.';}
-  if(n==='Merkur')return[0,x+' Merkur bleibt immer nah bei der Sonne und steigt bei uns nie hoch. In der Stadt ist er fast nicht zu finden, sogar viele Erwachsene haben ihn noch nie gesehen.'];
-  if(q.b)x+=ab?' Aber morgens um '+hm(q.b.t)+' Uhr kannst du '+(she?'sie':'ihn')+' sehen.':' Aber abends kannst du '+(she?'sie':'ihn')+' sehen.';
-  else{var z=nextEve(k,now);if(z)x+=' Abends wieder ab '+when(z)+(parts(z).year!==parts(now).year?' '+parts(z).year:'')+'.';else x+=' Abends kommt '+(she?'sie':'er')+' erst in mehr als einem Jahr wieder.';}
-  return[0,x];}
-function skyList(){var now=Date.now(),box=$('hiList');box.textContent='';$('hiH').textContent=hiM==='ab'?'Planeten heute Abend':parts(now).hour<8?'Planeten heute Morgen':'Planeten morgen früh';
-  PK.map(function(p,i){return[p,plText(i,now)];}).sort(function(a,b){return b[1][0]-a[1][0];}).forEach(function(e){var d=el('div','fact');d.style.cssText='display:grid;grid-template-columns:18px 1fr;gap:12px';var i=el('span');i.style.cssText='width:16px;height:16px;border-radius:50%;margin-top:4px;'+(e[1][0]?'background:'+{Venus:'#E8C27A',Jupiter:'#D9A877',Mars:'#D8693E',Saturn:'#C9AE6A',Merkur:'#B9AFA5'}[e[0][0]]:'border:2px solid var(--label2)');d.appendChild(i);var c=el('div');c.appendChild(el('b',null,e[0][0]+(e[1][0]?'':' (gerade nicht)')));c.appendChild(document.createTextNode(e[1][1]));d.appendChild(c);box.appendChild(d);});}
-function skyMode(m){hiM=m;press(['hiA','hiM'],m==='ab'?'hiA':'hiM');var now=Date.now(),w=winOf(now,m),s=$('hiS');s.max=Math.round((w[1]-w[0])/300000);hiT=now>=w[0]&&now<=w[1]?now:m==='ab'?atHour(now,0,18)+1800000:w[0];s.value=Math.round((hiT-w[0])/300000);$('hi0').textContent=hm(w[0])+' Uhr';$('hi1').textContent=hmE(w[1])+' Uhr';skyList();skyTime();}
-function skyTime(){var w=winOf(Date.now(),hiM);hiT=w[0]+$('hiS').value*300000;var s=sunH(hiT),v=[],mo=moonAt(hiT),lo=[];if(mo.alt>=MINH&&mo.illum>.02)v.push('Mond');else if(mo.alt>0&&mo.illum>.02)lo.push('Mond');
+function nextEve(k,now){var key=dayKey(now)+k;if(key in nextC)return nextC[key];var r=null;for(var d=1;d<560&&!r;d+=3){var e=atHour(now,d,24);for(var t=atHour(now,d,17);t<=e;t+=2400000)if(sunH(t)<PK[k][3]&&planetAt(PK[k][0],t).alt>=MINH){r=t;break;}}return nextC[key]=r;}
+function nearMoon(h,t){var m=moonAt(t);if(m.alt<MINH||m.illum<.02)return'';var d=h.az-m.az,f=Math.sqrt(Math.pow(d*Math.cos(h.alt*RAD),2)+Math.pow(h.alt-m.alt,2));if(f<8)return' Er steht ganz nah beim Mond.';if(Math.abs(d)<6)return' Er steht '+(h.alt>m.alt?'über':'unter')+' dem Mond.';if(Math.abs(d)>120)return'';return' Vom Mond aus gesehen ist er '+(f>45?'weit ':'')+(d>0?'rechts.':'links.');}
+/* Plan je Planet: Abend bis 21 Uhr, Morgen ab 7 Uhr, Spätabend bis Mitternacht, sonst Nacht */
+function plan(k,w){var P=PK[k],o={mx:-99,dark:false};function put(n,t,h){var b=o[n];if(!b)o[n]={f:t,l:t,t:t,h:h,fh:h};else{b.l=t;if(h.alt>b.h.alt){b.t=t;b.h=h;}}}
+  for(var t=w.a;t<=w.b;t+=600000)if(sunH(t)<P[3]){o.dark=true;var h=planetAt(P[0],t);if(h.alt>o.mx)o.mx=h.alt;if(h.alt>=MINH)put(t<=w.nine?'eve':t<=w.mid?'late':t<w.seven?'night':'morn',t,h);}return o;}
+function plText(k,now,w){var P=PK[k],n=P[0],she=n==='Venus',o=plan(k,w),L=[];
+  var at=function(b){return hm(b.t)+' Uhr im '+dirName(b.h.az)+', etwa '+fist2(b.h.alt)+' hoch.';};
+  if(o.eve)L.push([o.eve,'Abends am besten um '+at(o.eve)+(o.eve.f<o.eve.t&&o.eve.f>w.a+1800000?' Zu sehen ab '+hm(o.eve.f)+' Uhr.':'')]);
+  if(o.morn)L.push([o.morn,'Morgens am besten um '+at(o.morn)]);
+  if(o.late&&!o.eve){var b=o.late;L.push([b,'Spätabends ab '+hm(b.f)+' Uhr im '+dirName(b.fh.az)+'.']);}
+  if(!L.length&&o.night)L.push([o.night,'Nur mitten in der Nacht, am besten um '+at(o.night)]);
+  if(L.length){var s=L.map(function(x){return x[1];}).join(' ')+' '+P[4]+nearMoon(L[0][0].h,L[0][0].t);return{ok:1,rank:o.eve?3:o.morn?2:1,t:L[0][0].t,s:she?s.replace(' Er steht',' Sie steht').replace('ist er','ist sie'):s};}
+  var x=o.mx>0?'Steht zu tief. Häuser und Bäume verdecken '+(she?'sie':'ihn')+'.':planetAt(n,w.mid).el<20?'Steht gerade in Richtung Sonne und ist darum unsichtbar.':'Ist gerade nur am Tag über uns und darum unsichtbar.';
+  if(n==='Merkur')x+=' Merkur bleibt immer nah bei der Sonne und steigt bei uns nie hoch. In der Stadt ist er fast nicht zu finden, sogar viele Erwachsene haben ihn noch nie gesehen.';
+  else{var z=nextEve(k,now);x+=z?' Abends wieder ab '+when(z)+(parts(z).year!==parts(now).year?' '+parts(z).year:'')+'.':' Abends kommt '+(she?'sie':'er')+' erst in mehr als einem Jahr wieder.';}
+  return{ok:0,rank:0,s:x};}
+var PC={Venus:'#E8C27A',Jupiter:'#D9A877',Mars:'#D8693E',Saturn:'#C9AE6A',Merkur:'#B9AFA5'};
+function skyList(now){var box=$('hiList');box.textContent='';PK.map(function(p,i){return[p,plText(i,now,hiW),i];}).sort(function(a,b){return b[1].rank-a[1].rank;}).forEach(function(e){var r=e[1],d=el(r.ok?'button':'div','plr');if(r.ok){d.type='button';d.onclick=function(){hiSel=e[2];skyTo(r.t);tick(0);$('cSky').scrollIntoView({block:'start'});};}
+    var i=el('i');if(r.ok)i.style.background=PC[e[0][0]];else i.style.border='2px solid var(--label2)';d.appendChild(i);var c=el('span');c.appendChild(el('b',null,e[0][0]+(r.ok?'':' (gerade nicht)')));c.appendChild(document.createTextNode(r.s));if(r.ok)c.appendChild(el('em',null,'Um '+hm(r.t)+' Uhr zeigen ›'));d.appendChild(c);box.appendChild(d);});}
+function skyTo(t){$('hiS').value=Math.round((t-hiW.a)/600000);skyTime();}
+function dusk(w){var t=w.a;while(t<w.mid+7200000&&sunH(t)>-10)t+=600000;return t;}
+function dawn(w){if(w.seven<=w.b-600000&&sunH(w.seven)<-3)return w.seven;var t=w.b;while(t>w.mid&&sunH(t)>-10)t-=600000;return t;}
+function skyTime(){hiT=hiW.a+$('hiS').value*600000;var s=sunH(hiT),v=[],mo=moonAt(hiT),lo=[];if(mo.alt>=MINH&&mo.illum>.02)v.push('Mond');else if(mo.alt>0&&mo.illum>.02)lo.push('Mond');
   hiD={sun:s,moon:mo,p:PK.map(function(p){var h=planetAt(p[0],hiT);h.ok=s<p[3];if(h.ok&&h.alt>=MINH)v.push(p[0]);else if(h.ok&&h.alt>0)lo.push(p[0]);return h;}),st:FS.map(function(f){var a=starAt(f[0],f[1],hiT/86400000+2440587.5);a.r=f[2];return a;})};
-  $('hiO').textContent=hmE(hiT)+' Uhr';$('hiN').textContent=(v.length?'Zu sehen: '+v.join(', ')+'.':s>-3?'Es ist noch zu hell für Planeten.':'Gerade ist kein Planet zu sehen.')+(v.length&&s>-3?' Für Planeten ist es noch zu hell.':'')+(lo.length?' Hinter den Häusern versteckt: '+lo.join(', ')+'.':'');}
+  var out=new Intl.DateTimeFormat('de-DE',{weekday:'long',timeZone:ORT.tz}).format(hiT)+', '+hm(hiT)+' Uhr';$('hiO').textContent=out;$('hiS').setAttribute('aria-valuetext',out);
+  $('hiN').textContent=(v.length?'Zu sehen: '+v.join(', ')+'.':s>-3?'Es ist noch zu hell für Planeten.':'Gerade ist kein Planet zu sehen.')+(v.length&&s>-3?' Für Planeten ist es noch zu hell.':'')+(lo.length?' Hinter den Häusern versteckt: '+lo.join(', ')+'.':'');}
 var HAUS=(function(){var r=rng(77),a=[],X=-4;while(X<404){var b=16+r()*20;a.push([X,b,.45+r()*.55,r()<.45,r()]);X+=b;}return a;})();
 function drawSky(){var x=fit($('cSky'));if(!x||!hiD)return;var G=268,px=function(az){return 200+(az-180)/125*200;},py=function(al){return G-al/72*252;},d=hiD,s=d.sun,n=Math.max(0,Math.min(1,(-s-1)/11));
   var mixc=function(a,b){return'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-v)*n);}).join(',')+')';},g=x.createLinearGradient(0,0,0,G);g.addColorStop(0,mixc([70,130,205],[6,9,30]));g.addColorStop(.75,mixc([150,195,235],[14,20,56]));g.addColorStop(1,mixc([255,205,150],[34,38,84]));x.fillStyle=g;x.fillRect(0,0,400,300);
@@ -987,7 +1007,7 @@ function drawSky(){var x=fit($('cSky'));if(!x||!hiD)return;var G=268,px=function
   if(s<-6)d.st.forEach(function(a){if(a.alt<2||a.az<52||a.az>308)return;x.globalAlpha=.75*Math.min(1,(-s-6)/5);disc(x,px(a.az),py(a.alt),a.r*.8,'#fff');});x.globalAlpha=1;
   var L=[],m=d.moon;if(m.alt>-3&&m.illum>.02&&m.az>52&&m.az<308)L.push(['Mond',px(m.az),py(m.alt),13,m.alt]);
   if(L.length){x.save();x.translate(L[0][1],L[0][2]);disc(x,0,0,13,n>.5?'#2A2E4C':'rgba(120,150,190,.6)');var e=m.elong,c=Math.cos(e*RAD);if(e>180)x.scale(-1,1);x.beginPath();x.arc(0,0,13,-Math.PI/2,Math.PI/2);x.ellipse(0,0,Math.abs(c)*13,13,0,Math.PI/2,-Math.PI/2,c>0);x.fillStyle='#F4F0E2';x.fill();x.restore();}
-  d.p.forEach(function(h,i){if(!h.ok||h.alt<-3||h.az<52||h.az>308)return;var X=px(h.az),Y=py(h.alt),p=PK[i];x.globalAlpha=.25;disc(x,X,Y,p[2]*2.1,p[1]);x.globalAlpha=1;disc(x,X,Y,p[2],p[1]);L.push([p[0],X,Y,p[2]+3,h.alt]);});
+  d.p.forEach(function(h,i){if(!h.ok||h.alt<-3||h.az<52||h.az>308)return;var X=px(h.az),Y=py(h.alt),p=PK[i];x.globalAlpha=.25;disc(x,X,Y,p[2]*2.1,p[1]);x.globalAlpha=1;disc(x,X,Y,p[2],p[1]);if(i===hiSel){x.beginPath();x.arc(X,Y,12,0,7);x.lineWidth=2;x.strokeStyle='#FFD60A';x.stroke();}L.push([p[0],X,Y,i===hiSel?13:p[2]+3,h.alt]);});
   /* Beschriftung ohne Überdeckung */
   var used=[20,40,60].map(function(a){var r=d.moon.alt>0&&px(d.moon.az)<80;return r?[342,py(a)-16,398,py(a)-2]:[2,py(a)-16,58,py(a)-2];}),hit=function(b,o){return L.some(function(q){return q!==o&&q[1]+q[3]>b[0]&&q[1]-q[3]<b[2]&&q[2]+q[3]>b[1]&&q[2]-q[3]<b[3];})||used.some(function(u){return u[2]>b[0]&&u[0]<b[2]&&u[3]>b[1]&&u[1]<b[3];});};
   x.font='600 16px -apple-system,"Helvetica Neue",Arial,sans-serif';L.forEach(function(o){if(o[4]<MINH)return;var w=x.measureText(o[0]).width/2+2,r=o[3],best=null;
@@ -1000,8 +1020,12 @@ function drawSky(){var x=fit($('cSky'));if(!x||!hiD)return;var G=268,px=function
   var top=G-py(MINH);HAUS.forEach(function(b){var h=top*b[2],y=G-h;x.fillStyle=n>.5?'#141833':'#4E5B78';x.fillRect(b[0],y,b[1]+.5,h);if(b[3]&&h<top-9){x.beginPath();x.moveTo(b[0]-1,y);x.lineTo(b[0]+b[1]/2,y-8);x.lineTo(b[0]+b[1]+1,y);x.fill();}
     for(var wy=y+7,j=0;wy<G-8;wy+=10,j++)for(var wx=b[0]+5,k=0;wx<b[0]+b[1]-6;wx+=8,k++)if((j*7+k*3+Math.floor(b[4]*9))%4===0){x.fillStyle=n>.5?'#FFD27A':'#B9C6DA';x.fillRect(wx,wy,3.4,4.4);}});
   x.fillStyle=n>.5?'#0C0F24':'#3C4660';x.fillRect(0,G,400,32);[[90,'Ost'],[135,'Südost'],[180,'Süd'],[225,'Südwest'],[270,'West']].forEach(function(o){text(x,o[1],px(o[0]),285,14,'#E3E6FA');});}
-function skyShort(now){var a=[],w=winOf(now,'ab');if(now>w[1])w=null;if(w)PK.forEach(function(p,i){if(best(i,w).b)a.push(p[0]);});return a;}
-function skyPage(){var now=Date.now();$('hiDay').textContent=new Intl.DateTimeFormat('de-DE',{weekday:'long',day:'numeric',month:'long',timeZone:ORT.tz}).format(now);var h=parts(now).hour;skyMode(h<8?'mo':'ab');}
+function skyShort(now){var w=nightOf(now),a=[],m=[];PK.forEach(function(p,i){var o=plan(i,w);if(o.eve&&now<o.eve.l)a.push(p[0]);else if(o.morn&&now<o.morn.l)m.push(p[0]);});return(a.length?' Abends: '+a.join(', ')+'.':'')+(m.length?' Morgens: '+m.join(', ')+'.':'');}
+function skyPage(){var now=Date.now(),w=hiW=nightOf(now),s=$('hiS'),p=parts(w.set),q=parts(w.rise),mn=function(t){return new Intl.DateTimeFormat('de-DE',{month:'long',timeZone:ORT.tz}).format(t);};hiSel=-1;
+  $('hiDay').textContent='Nacht vom '+p.day+'.'+(p.month!==q.month?' '+mn(w.set):'')+' auf den '+q.day+'. '+mn(w.rise);s.max=Math.round((w.b-w.a)/600000);$('hi0').textContent='Sonnenuntergang '+hm(w.set);$('hi1').textContent='Sonnenaufgang '+hm(w.rise);
+  var on=now>=w.a&&now<=w.b;$('hiA').textContent=w.past?'Gestern Abend':'Heute Abend';$('hiM').textContent=w.past?'Heute früh':'Morgen früh';
+  $('hiJ').onclick=function(){var n=Date.now(),day=n<w.a;hiSel=-1;skyTo(day?w.a:n);if(day)$('hiN').textContent='Jetzt ist es '+hm(n)+' Uhr und noch Tag. Der Regler steht darum am Anfang der Nacht, beim Sonnenuntergang.';tick(0);};$('hiA').onclick=function(){hiSel=-1;skyTo(dusk(w));tick(0);};$('hiM').onclick=function(){hiSel=-1;skyTo(dawn(w));tick(0);};
+  skyTo(on?now:dusk(w));skyList(now);}
 
 /* ===== Quiz ===== */
 function mix(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
@@ -1035,8 +1059,8 @@ var T=[
 function home(){[['topics',T.slice(0,6)],['topics2',T.slice(6)]].forEach(function(g){var b=$(g[0]);b.textContent='';g[1].forEach(function(t){
     var n=t[0]==='quiz'?10:5,k=DB.best[t[0]],r=el('button','topic');r.type='button';r.innerHTML='<svg class="i" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" fill="'+t[3]+'"/>'+t[4]+'</svg><span><b>'+t[1]+'</b><small>'+t[2]+'</small></span>';
     r.appendChild(el('em',null,(k?'★ '+k+' von '+n+'  ':'')+'›'));r.onclick=function(){go(t[0]);};b.appendChild(r);});});
-  var now=Date.now(),s=sky(now);$('homeMoon').innerHTML=moonSvg(s.elong);$('homePhase').textContent=phaseName(now);var pl=skyShort(now),tn=tonight(now).short;$('homeTip').textContent='Mond: '+tn.replace('Gerade nicht','gerade nicht').replace('Heute schwer','schwer')+(pl.length?'. Planeten: '+pl.join(', '):'');}
-var cur='',moonDay2=dayKey(Date.now());
+  var now=Date.now(),s=sky(now);$('homeMoon').innerHTML=moonSvg(s.elong);$('homePhase').textContent=phaseName(now);var pl=skyShort(now),tn=tonight(now).short;$('homeTip').textContent='Mond: '+tn.replace('Gerade nicht','gerade nicht').replace('Heute schwer','schwer')+'.'+pl;}
+var cur='';
 function go(v){if(('#'+v)===location.hash||(!location.hash&&v==='start'))show(v);else location.hash=v;}
 function show(v){if(!$('v-'+v))v='start';cur=v;Array.prototype.forEach.call(document.querySelectorAll('.view'),function(s){s.hidden=s.id!=='v-'+v;});
   $('nav').hidden=v==='start';var t=T.filter(function(x){return x[0]===v;})[0];$('navt').textContent=v==='himmel'?'Heute am Himmel':t?t[1].replace('Unser Sonnen','Sonnen'):'';$('toQuiz').style.visibility=v==='quiz'||v==='himmel'?'hidden':'';
@@ -1057,9 +1081,9 @@ $('tel').oninput=function(){setTel();tick(0);};$('luft1').onclick=function(){set
 $('wo').onclick=function(){woOn=!woOn;woText();tick(0);};
 $('sq').oninput=function(){squeeze();tick(0);};$('zoom').oninput=function(){setZoom(+this.value);tick(0);};
 $('zin').onclick=function(){setZoom(Math.ceil(zGoal-.01)-1,true);};$('zout').onclick=function(){setZoom(Math.floor(zGoal+.01)+1,true);};
-$('todayBtn').onclick=function(){go('himmel');};$('toSky').onclick=function(){go('himmel');};$('hiA').onclick=function(){skyMode('ab');tick(0);};$('hiM').onclick=function(){skyMode('mo');tick(0);};$('hiS').oninput=function(){skyTime();tick(0);};$('back').onclick=function(){go('start');};$('toQuiz').onclick=function(){$('q-'+cur).scrollIntoView({block:'start'});};
+$('todayBtn').onclick=function(){go('himmel');};$('toSky').onclick=function(){go('himmel');};$('hiS').oninput=function(){skyTime();tick(0);};$('back').onclick=function(){go('start');};$('toQuiz').onclick=function(){$('q-'+cur).scrollIntoView({block:'start'});};
 window.addEventListener('hashchange',route);
-document.addEventListener('visibilitychange',function(){if(document.hidden)return;if(cur==='start')home();if(cur==='himmel'){moonPage();if(dayKey(Date.now())!==moonDay2){moonDay2=dayKey(Date.now());skyPage();}}});
+document.addEventListener('visibilitychange',function(){if(document.hidden)return;if(cur==='start')home();if(cur==='himmel'){moonPage();if(!hiW||nightOf(Date.now()).a!==hiW.a)skyPage();}});
 setInterval(function(){if(cur==='himmel'&&!document.hidden)moonPage();},300000);
 route();requestAnimationFrame(frame);
 </script>
