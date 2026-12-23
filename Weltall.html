@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Unsere Reise durchs All</title>
-<meta name="claude:search" content="Eine Lern-App über das Weltall für Kinder ab etwa 10 Jahren. Fünf Kapitel mit Animationen zum Ausprobieren: Bewegung der Erde bis zum Großen Attraktor, Mond mit heutiger Mondphase und Auf- und Untergangszeiten, Sonnensystem, Schwarze Löcher, Größe des Universums. Jedes Kapitel hat ein Quiz, dazu ein großes Quiz. Gestaltet wie eine iPhone-App, hell und dunkel.">
+<meta name="claude:search" content="Eine Lern-App über das Weltall für Kinder ab etwa 10 Jahren. Sechs Kapitel mit Animationen zum Ausprobieren: Bewegung der Erde bis zum Großen Attraktor, Mond mit heutiger Mondphase und Auf- und Untergangszeiten, Sonnensystem, Schwarze Löcher, Größe des Universums, Teleskope. Jedes Kapitel hat ein Quiz, dazu ein großes Quiz. Gestaltet wie eine iPhone-App, hell und dunkel.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Weltall">
@@ -264,7 +264,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--btn);touch-
 <h2>Das Sonnensystem auf dem Fußballplatz</h2>
 <div class="card"><p>Stell dir vor, die Sonne ist ein Fußball. Dann ist die Erde nur so groß wie ein Pfefferkorn. So weit müsstest du vom Ball weglaufen:</p></div>
 <div class="rows" id="walk"></div>
-<div class="card"><p class="small">Bis zum Mars schafft ihr es auf einem Fußballplatz. Der nächste Stern wäre in diesem Modell ein weiterer Ball, etwa 6.300 Kilometer entfernt.</p></div>
+<div class="card"><p class="small">Bis zum Mars schafft ihr es auf einem Fußballplatz. Der nächste Stern (Proxima Centauri) wäre in diesem Modell kleiner als ein Tischtennisball und etwa 6.300 Kilometer entfernt. In Wirklichkeit sind es 4,2 Lichtjahre, also rund 40 Billionen Kilometer.</p></div>
 <h2>Warum gibt es Sommer und Winter?</h2>
 <div class="seg" role="group" aria-label="Monat"><button id="jun" type="button" aria-pressed="true">Juni</button><button id="dez" type="button" aria-pressed="false">Dezember</button></div>
 <div class="sky"><svg viewBox="0 0 400 210" role="img" aria-label="Die schiefe Erde im Juni und im Dezember">
@@ -289,17 +289,45 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--btn);touch-
 <div class="card slide" id="holeB" hidden><label for="aim">Zielen<output id="aimo" for="aim"></output></label><input type="range" id="aim" min="0" max="16" step="0.1" value="8"><div class="ends"><span>genau in die Mitte</span><span>weit vorbei</span></div><p id="aimt" role="status"></p></div>
 <div class="card" id="holeC" hidden><button class="go" id="swap" type="button" style="margin-top:0">Sonne gegen Schwarzes Loch tauschen</button><p id="swapt" role="status" style="margin-top:12px"></p></div>
 
+<h2>So sieht ein echtes aus</h2>
+<div class="sky"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wgARCAJYAyADASIAAhEBAxEB/8QAGwABAQADAQEBAAAAAAAAAAAAAAECAwQFBgf/xAAZAQEBAQEBAQAAAAAAAAAAAAAAAQIDBAX/2gAMAwEAAhADEAAAAfy4TQAAQFABAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQCgoAIACABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASiqEoKBFgWICBQIFgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASrLKss2CgsUsUkWWRSQIFyCAAAgAAKAAAAAFgAAAAAAAAAQFAAAAAAAAAAAAAAABFStLLNBN0NlSxSxSYspc4qZguQRLAVIoiiKIUlAAACCwEBAoAAAAAICgAAAAAAAAAAAAAAAAAhYW2JuibtlnRZWipSjGZExmUucVlzFMwBRFEURRFEVZFSxSQWAkWMhYCBQAAAAAAAAAAAAAAAAAAAAAAAAQsrdS56WyzoqzSytFCUYzKJjMpcxSRVRURkXFkMWQxZRIoiiTKWRYkWMhcRZcggWAAAAAAAAAAAAAAAAAAAAAAAAALE1RN3LGzpcscs9LZVBQJKlxVZFqY3JNYtla13ZZrU22XS3Q1TbLnU2SzCZxnGZLnGZS5xWXCWXAMxYyFgIFAAAAAAAAAAAAAAAAAAAAAAABKsTVss6ZXGzpncU1khqwlFWLkuOVzzvDLPLO9eWyzeu7MprU2pdU3Q0zdLnTjums6ZtxuNWO3HWNczx1zxmUvPFZcRZcAzFlyCAgUAAAAAAAAAAAAAAAAAAAAACBKsNUTduNm8rim8krSyy2zKdLnNmOrLLZz7YZ7M8ddWW3LO9N22a0tw0zdK0478bnRjvx1jThvx1jRhux1y0Y7cd8tUzx3xxlXGKy4iy4SmYLkGQoAAAAAAAAAAAAAAAAAAAAAAJQWpZpZZoG7ZZplMpu5zbjtds3cvU23dx9OGezPlvVltudaW3E1zZjZhM5qYTOVrx3Y6mnDfhrGjX0a+nLRr3698NOG7Dpx1TPHXGSrnFZcRZcRTEFyFgAQFAAAAAAAAAAAAAAAAAABANKSg0ss0K0ss1c8dme2W7Hdy9OXRj0ef1t7f5+2GezPlrTN2Bqw2atzHBh0zlMJqbGGS0suOG2WaNfRr6Y59XTq6cefDfr68NOO3DfDCZ4654zKXGKy4ixzizWAQLAAAAAAAAAAAAAAAAAAAAgFWWaFalJopqVZplM5u7Jt5+jPfj0cPXn04dXl73dd/m667ux560at/P0zp0Z83p4tWGr0cdznus9OfNszvpz07eXbJlcb1YdGFnLr6dXXnza+jX15c+G7Dr59WOzHfLXM8dcsZV54i85KuILgLAAAAAAAAAAAAAAAAAAAAgVoXO1VuKmxVltmmybcd7um/j6c+nHq8vpz6p2ePrju27fNvm19mheLj7eD1cuTk3cnv8eOtj6PPWKtm3Rszvr6OXr83q3Zt3n76cOrGOPV26OuePV16O2ObX0ae/n1YbMOnDXjnhvljMprljLLzgvKLLkLkAAAAAAAAAAAAAAAAAAABZZpZc9LZZ0pZstaZM89btx3c++fTr6vN69nbq7/F1z7Z2eK4bOjPhng5vT4978rzPW8r3c/M4+vj+p8/CXHtyJTLZhtzvp7ebv8AH7d2+9Xi9XPj3Y8753P6XN2x5/P3c3p58enp0+nlo1btXfza8M8N8MZcd8pLLygvNLLgLkAAAAAAAAAAAAAAAAAAABZZpZc7tlnW2WbuUynS7Mdmeue/Xv4+nd16Ozx+vp9Dl9H5++nt1d/l8zPpy15vN4fY8+enw/I97x/X28Pi9Hg+v87TM8e3HHJVvRr7eXXf6en0/m/Qy6surw9ebHu14nm8nqcfZ5fJ6HF7ufFo6ub18+fVu0+jzasM8Ovmxxs3xkS8hLzC4CwAAAAAAAAAAAAAAAAAAAIWFtxs3klnW5Y2dM8sM89Nm3Vtz229Gjo4erp7ePt8Pq7/AEfP9L599D0eD0eHh68271+Dh871+Dj6vC8f6HyZ9D57zfd8763l8vHs1+vzc+e/ozrX6T0/F7HpPQ+d6Mejdux5eTT382HncXpcHT0+Zw+hwe+cXL18vt5c+ndo9Pm1688OvlxxuO+CJrmWOYXAUAAAAAAAAAAAAAAAAAAAAAsZ1bLOtyxs6Z5YZZ67tunZjv0b+bfx9PZ28HZ4vX6foeV3/P17Ho+P6Hn8Xr7/AD+n0eDPi6+dvy/M9rh8/wBDweD3+T09fCw9qejHk9Xo9XPXH6HR2+a6u3Z1Xx6s9+OvNycvZw8e3F5/b5+vdw+f28PvvJy9PL7uejTt0+jza9eeHbyY42b4QXnBeYXIAAAAAAAAAAAAAAAAAAAAAAS1E3lccp0yywyz227dG3Hffv5t3P0dfXwdPl9fpd3k9vh6+z3eL2+Pn7XX43XjyeljzbLxx5urHPTz9PpR38vL087fO6O7fvjx9XTv9Hk0bd2Hbhq0bePx9dXBv8/l7dHn9HB19nNw9HH9DOjm383s5atO3T38uvDPDt5sZZrhBcQXmFyAAAAAAAAAAAAAAAAAAAAAAECzSw6ZZYZZ67M9Wee+/bz7Offq6OLdx9Pf1eb0eXv6vZ4/V5N+z1eP0+TPs7/J6efD0s+LocejPX0a5NufR6vPr3bNv0fNgujWbzY8nyvTeOcPn9jgvFr248OfH7Na+XZzezGGjZo9PHDVs19vPrxzw6efGZY64wXnFjAXAUAAAAAAAAAAAAAAAAAAAAAALLLLN242dM8sMs9tmzTlnt0bOfZz79W7i3cfR39Hm7/P19Tp8np82vW6fI6fNfY6vH6vPz9jq8fqnm9fo8nf18vpvPx68u7m5efl16OTRyc/Tt4tfH09Wzjw5PXrPlmj14aWrviastffhNeWO+OOOWOuOMymueMq8pLLgLgLAAAAAAAAAAAAAAAAAAAAAFlJYlomlibyuNnTLPXZ0256cs9t+znzx26tvJny7d2/z93Hr6XR5e/z79bp8jo82/Z6fF6PPPZ2+Ps58/WnlyZ9Dn4tG99XLz83fW7l08/qzt58NPp556cdfbOWEw6c7ix3yY2a54zLG88ZlLnGZS88VmuSWXAMhQAAAAAAAAAAAAAAAAAAACyxFLKSg3bE3klm7lhZvZddnTdnozx16NvLnz7dm3i28u3fu8/bx6elu8zZx36mfmZ8tejjwYp26eTX0z0aNOntjbp16+/LPVjh15ZY447xlMVzZGsCXKJcyUzjMpc4yy8ksvMLgKAAAAAAAAAAAAAAAAAAAAAWWUFCaWWbWVqpZqoayywTW3PTlnrv2c2eO3Ts5c+fXr2ceXPp23kud9ePNI6NenDedmvDDpyz144dOWeOOOuWUi5rG2VjUsLEREEhLiSy80svMLgKAAAAAAAAAAAAAAAAAAAAAWJalAmllmgbomlhalW3EueWtN7stNz06Mue530tFm9zTDbjrlznjhjcZ4zHXPKSXGTEZILYKgQES5sS4QYSy8wuQoAAAAAAAAAAAAAAAAAAAAAIWVQUJqpZqhoFBQFxsW4ms7gmtjAubBLkwWZSS5qGbIsyY2KhcmIykFSJYXJDIlzYXIXIAAAAAAAAAAAAAAAAAAAAAAARULRNLC0TSwtQoAAFItQVBUBCVCVCVBULUFQWCCXNSpBYFyAAAAAAEBQAAAAAAAAAAAAAAAAARUrQSrC1LKCgAAAoiWAFgIQVCVBUFQUAlWCAgWAAAAAAAAAAAAAAAAAAAAAAAAAABCwqyqChAS1BQopAEIFhFlgAgAAAFSiWAAWAAAAAAAAAAAAAAAAAAAAAAAAAAAABAKAsLURQtSygAQWBYggAWAAAALEAABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQC1C1LKAAFhCAgUAAAAACAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAACgVAAFgICgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBQAQB//xAAhEAADAQADAAMBAQEBAAAAAAAAAQIRAxJgEBMgUDCgsP/aAAgBAQABBQL/ALN8M+MM87hhhhhhhhhhhnl8MMMMMMMMMMMMMM8rhhhhhhhhhhhhhnxnlMMMMMMMMMMMMMMMMMM8nhhhhhhhhhhhhhhhhhhnkEJCQkYYYYYZ/jhnkEJCQkJCRhhn+uDQ141CQkJCRhhn+2DQ/FoQhISEhIwz4YxjZpppv7Y/h+JSEhIlEoSEjDBjGNjZpppon+cMGhoaH4dCEiUSiUJCRhgyimUxs0000TEL4wwwaGhoY/CoQkSiUTJMik6mDRRZTKY3+UxCEYYNDQ0NDQ/CpCQkSiZJkmRSdRopFFllP9IkkQkdTqNDQ0ND8IhISJRKJkmSZFJ1GikWchY/0iSUShSdTqORoaGhjGPwKESiUQiJJkmRSdSpLRyI5Cx/qSEQiZFJ1HI5KRSKQxj8ChCJRKIRCIRMik6lSWjkRyo5B/lEo45IkmRSdRyVJSKRQxj8ChCJJRCIRCJkUnUqTkRyo5UciK/KREnHBEkwKTqOSkWi0UUMY/AoRJBBBBCJRhSORHKjlk5JKRnykRBxwccEQTApOpSKRZZRRQxj/voRJJBBxnGQT8Ui0ciOSTkkuBwdBQTxkcZx8ZHGRBMHUaKRZZZZQxjH/fQhEkkEMhkMhmlFotHJJcFQPjPqFxE8RHERxkQTApMKKLLLLKKGMf8AfQhEkkMhkURRNCo0opFyVA+MfEfULhJ4ieInjJgUmDKLLZZZZRQxj/vIQhEkshkURRFE0KjsMZSHB9Z9R9QuIniJ4yYFBgymUy2Wy2WyihjGP+8hCEJkslk0TRNk2KxUb8YdTodBcYuMXGKBQYMplUXRdFstlsplDGPwC+ExMTJZNE0TZNk2KxUb84KRQKBQdfhsqiqKoui6LotlMpjGMfgkITExUTRNE2TZNioVCYmIQhfDoqyqKsqy7LsqiqKopjYxj8ImJiYmKhUTRNE2TZNE0TRNCoVHc7jsqyrLsqyrKsqiqKY2NjH4XTRMTFQqFQqJomybJsmybFYrPsPsHyFchXIVyFWVZVlUOhsbG/E6JiYmKhUTZNE2TZNk2LkFyH2H2D5CuQrkKsqyrHQ6Gxs3xW/GmiYqFQqFYrFYrFyH2H2H2D5B8hXIVY7HQ6HQ2b4zTTRMTFQqFQqFYrFZ3O53HyDsdjodDobNNN8dppomJioVCoVHc7nc7ncdjodGjZvxvktNNFR2Ox2Ox2Ox2NGzTTTfKaaaaaadjsdjsdjTTTTfLaaaaaaaaaaaab5vTTTTTTTTfQab/wCAD//EACMRAAMBAAICAgMAAwAAAAAAAAABAhEDEhBAIFATITEEcID/2gAIAQMBAT8B/wBR4Z9jhhhn1i84YYYYZ9WhecMMMMMMMMMMMMMMM99CF8MMMMMMMMMMMMM8Z7yEL5Z4www6nUwwwwz6BCfyww6nQ6HQ6HQ6HUwwaGveQhP44KRSdTqdTqdTqNDkaGMa91CEzfKJQpFJ1Op1Op1HI5HJSGvg/dXlEoiRSJGGecMHI5KkcjRg0Ne+iUcckoXw034NFSVI0NGDQ/bwzwkRJEiF4ZVDs7ioT8sqSkNDQxj9dCEjDBImSJJQl5ouh0aTRDEYNDRUlIYxj9dCF5lEIlCRp3EzkLfmTiEjBoZSKGMYx+shCEIkhCXjks/IcVl/w5F5hacc4advDGWUMY/YQhCJIEUco6OGxftHJA4Jg4+MdJFcpNiYxllDGP2EIQiSBDOSSpOP9HHQ1p+MXHg7w5OU76QR/BjLKGMfsoTEyWQyX4qSuM64S8FyD5iv8gvnO+ko45EMosoY/aQhMlksmhPw5K4xyNl2yrYk2RxkcZM4PxTKKGMftIRLEyaJo03xUF8ZXEfhJ4SOImcGxsbKZQxjH7aExMVE0KhMTNHOj4j8IuNH8HQ2Oh0NjH4Yx+0heExUKybFQmab40bHQ6HRpvwYx+2vOioVE2KxWdzuOh0Oh0aab8GMftr46KhUKzudzsOx0aab8NGxj+h007HY7HY00000000036bTTTTTTTTTTTTfptNNNNN8aaab/wBQf//EACIRAAMBAQADAAICAwAAAAAAAAABAhEDEBJQE0AhMRSAkP/aAAgBAgEBPwH/AHX000000035Wmmmmmmmmm/IbGx0ex7GmmmmiYn8ZsbHQ6PY00000TExMXxGUymVQ6NEJGedExMTN+G2Wy6Ko9iSUKT1HIzRMTExP4TZVF0XY7FRzIQl4aLGz2JoliYvgMZdHSy6NJZxOflnRlUexFksliF++yjozqxikzDhRzfm6O3Qqj2Io5skkX77LOh08RP8HRHKsOXQVlWdexd6Z4k5EEi/fZR0R0QznZb03COuH5yu470mSp8QciCRfvsaOiOklT43z/IubI4Dj1RdeOcnNEEi/fYypLgvmVHlHOEzlwn+2dOkR/R16+3iZ05wRJKF8FjRUlQVzL5jnPE3h/kUV0b8TGkcyIJQkL4WDQ5KgvmVzHBh6ignkRzJgUiRnxMGhyVJUD5j5H4hciYFApMM+Pg0ORweh6CgUiRnysMMMMMMM+bhhhn/AAM//8QAFBABAAAAAAAAAAAAAAAAAAAAwP/aAAgBAQAGPwJqZ//EACIQAQEAAgICAgMBAQAAAAAAAAEAEBEgMGBhIVAxQHGggP/aAAgBAQABPyH/ABo6/wCndWrVq1ateMa56tWrVrGrXjOrVq1k1k1atWrVrxTVq12gAatWvBzs1kO0ABq1J4Rvo1BGQdIAcCYJJJJ4cEEQhCnT4GMYxiSSSeGEEEQhSnT0GMYxjEkknwoghwBKU4Bq1atWrUkkxiSSSSSeDkQQ5AKZ2rUzx1JJJOQJJJJ4MQQQ41pnJMyy2+OpJJwBJJJJa8FIQjxrTEkMFgY5G86tSQhJCSSSTwMIOgpdIwYPMuMpiDGNTHgAEkkk+A6ghDohduFcBXGUwFgGDHgAEJJJw/fhCHOUI4MXCRbduHE8R0CwCSSSZy/dhB2FtGQzlgXgTwEch4tASSTM/e6gh2EduY4LF4GJ4yHiuhCGDOX7Q5BBCHQKRvCIczwIdc3ZQxwZn7c4kEIR5k7fHPx4ngvynGohfN1H8OEczMz9yZMBGHKrvin4cpXGmcagtz152lDDhmeO/tTBEcUMY5F+PLUvnmagtts5KS5MIR5QZn7giI6wT18fp1yxsgII9Bx+6IiMjxc+NQfC+WDfh9WP038XqvVejittHX6j92RHBqfM6h4M7s5/N6sfq41zisTnLkZn7kiMFKcukQfLccO6cBywN8b4cS/8uJyxeRn7gyZFPrnup/mdpwF9F6L1Zz4y10sCgp5GZ+6IiUPYUjDJRgjjbzWQLX1HqOOeRmfuTJDDKXdcIH9MYEJAdg0nTOWDM/eERDD+iD2oKtkb78r7en7WlKZ8AIYYh+gEvQA09oC8bBZmZ8AGGGGO0CYip7L+598Pt6RTkYss4fAhhhiDEOilVe/Ae9/U32Xu6BoFiy2+D4HuGIQ6wh4v+59+gZhaxm7fhQ24hDmEBMhjwCOK1Zm7dvwrdu3DDEKYhCGe1jitaxi27fh24YYhCFKcYMa1jGLbt2/EN24hCEOP2MYzctvxXcNvqGG7du3278J3bt27dvJu3bt9e/Ed27du35Jv/Zz/AP/aAAwDAQACAAMAAAAQ++8+88+8++++++++++++++88+++++++++++++++++++++++++++++88+88++88888+++++++88+++++++++++++++++++++++++++++++++++087+++8++++++++++++++++++++++++++++++++++++++++++8/+O8Ty371++++++++++++++++++++++++++++++++++++++++864NOPmnfoS188sc8sc899988++++++++88+++++++++++++++8+rqPP+/F4ONNzyzyzyeNNNe58++++++88++++++++++++++++8/Yp9N3+vh7JBWLDDT7jBNC8c/8APvvvvvvPvvvvvvvvvvvvvvvvPrJNaqFAWw7O3ggggogUs7Sd/v0vvvvvPPvvvvvvvvvvvvvvvvPP6Hqs7NSIlQgDktQBzglZJgZW3eNvvvvvvvvvvvvvvvvvvvvvvtJMLa6faeoi5sAOonbHmlLQQZ/v3PvvvvvvvvvvvvvvvvvvvvvlCpslw8FuuKo5ST3i2DfNMpBQZdvvvvvvvvvvvvvvvvvvvvvvvlfxFPpkI/Dk4aSeQFPGG+oWpIUmF/PvPPvvvvvvvvvvvvvvvvvvPnGK/Is8wSB6Bl8RAPFH8NyrJIyfPvvPvvvvvvvvvvvvvvvvPP8AyNSpg76WKjqEPq7q5vxaDcFSyfXajTz7777777777777777z6Shm9HojdUhjYuNzjVeyK8rkGUsti2x777777777777777777z/hqHYnfpNZrDZ/oMbWsN2QYU8RAynD377777777777777777772j79JFAkAKWLV/2l/FRzLxvtwsTWgT377777777777777777772j/wD3i9jAODgEYMnm9xKyDNj2rIdkp9++++++++++++++++++o+lpQ0LMi3ZmJb7PByJw1/goxVbfMnl8+++++++++++++++++++89vyjfGfjW/XIff8AMvMe5SWQLmmINffPvvvvvvvvvvvvvvvvvvvnODGf6sZeEYaWSBiBRpxMu5V9KaGPPvvvvvvvvvvvvvvvvvvvvvLsxP2BrfbFy2uMHSTpeUdp8NJKJt/vvvvvvvvvvvvvvvvvvvvvPO6zUxUOCmvPzj93u8RWI9XD4C1tvfvvvvvvvvvvvvvvvvvvvvKLgp37fNFyDjCdK0MbcXJBnJ+s4UP/AD7777777777777777777yrONSVO9TqNpLVp0kIFGQrqQzrC5bfz7777777777777777777zyoBD7ltSUAzOdJsL1wbLmpATqf8AXX8++++++++++++++++++++8uJCrUWmaAkUNQk5mWHO3zu6UFaXf+++++++++++++++++++++8/oA8eABAQr2GFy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" width="800" height="600" alt="Echtes Bild eines Schwarzen Lochs: ein leuchtend orangener, unscharfer Ring um einen dunklen Fleck" style="display:block;width:100%;height:auto"></div>
+<p class="small" style="margin:6px 4px 12px;font-size:13px">Bild: <a href="https://www.eso.org/public/images/eso1907a/" style="color:var(--blue)">EHT Collaboration</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.de" style="color:var(--blue)">CC BY 4.0</a>, Ausschnitt</p>
+<div class="card"><p>Das ist das erste Foto eines Schwarzen Lochs, das es je gab. Es wurde 2019 gezeigt. Der dunkle Fleck in der Mitte ist der Schatten des Schwarzen Lochs, ringsherum leuchtet heißes Gas.</p><p>Es sitzt nicht bei uns, sondern in einer anderen Galaxie. Die Galaxie heißt M87. Das Schwarze Loch in ihrer Mitte heißt M87*, mit Sternchen. Sein Spitzname ist Pōwehi. Das ist Hawaiianisch und bedeutet ungefähr „geschmückte dunkle Quelle“.</p><p>Warum ist es so unscharf? Es ist etwa 55 Millionen Lichtjahre weit weg. Das ist so schwer, wie von der Erde aus einen Donut auf dem Mond zu fotografieren. Dafür haben Teleskope auf der ganzen Welt zusammengearbeitet, als wären sie ein einziges, so groß wie die Erde.</p><p>Vergleiche es mit unserer Animation oben. Was ist gleich, was ist anders?</p></div>
+<h2>Zwei berühmte Riesen</h2>
+<style>
+.duo{width:100%;border-collapse:collapse;table-layout:fixed;background:var(--card);border-radius:12px;overflow:hidden}
+.duo td,.duo th{padding:0 16px;text-align:left;vertical-align:top;font-weight:400}
+.duo td+td,.duo thead th+th{padding-left:4px}
+.duo thead th{padding-top:14px;padding-bottom:12px;font-weight:600;line-height:1.3}
+.duo thead small{display:block;font-weight:400;font-size:15px;color:var(--label2)}
+.duo tbody th{padding-top:9px;border-top:1px solid var(--sep);font-size:13px;color:var(--label2)}
+.duo tbody td{padding-bottom:10px;line-height:1.3}
+</style>
+<table class="duo"><thead><tr><th scope="col">Sagittarius A*<small>unser Riese</small></th><th scope="col">M87*<small>genannt Pōwehi</small></th></tr></thead><tbody><tr><th colspan="2" scope="colgroup">Wo sitzt er?</th></tr><tr><td>Mitte der Milchstraße</td><td>Mitte der Galaxie M87</td></tr><tr><th colspan="2" scope="colgroup">Wie schwer?</th></tr><tr><td>4 Millionen Sonnen</td><td>6,5 Milliarden Sonnen</td></tr><tr><th colspan="2" scope="colgroup">Wie weit weg?</th></tr><tr><td>26.000 Lichtjahre</td><td>55 Millionen Lichtjahre</td></tr><tr><th colspan="2" scope="colgroup">Wie groß?</th></tr><tr><td>passt in die Bahn des Merkur</td><td>viel größer als die Bahn des Neptun</td></tr><tr><th colspan="2" scope="colgroup">Erstes Bild</th></tr><tr><td>2022</td><td>2019</td></tr></tbody></table>
+<div class="card" style="margin-top:12px"><p>M87* ist viel größer, aber auch viel weiter weg. Darum sehen beide von der Erde aus fast gleich groß aus. Das ist wie bei einer Murmel in deiner Hand und einem Heißluftballon in der Ferne.</p></div>
+
 <h2>Mach die Erde zum Schwarzen Loch</h2>
 <div class="sky"><canvas id="cSq" role="img" aria-label="Die Erde wird zusammengedrückt"></canvas></div>
 <div class="card slide"><label for="sq">Zusammendrücken<output id="sqo" for="sq"></output></label><input type="range" id="sq" min="0" max="100" step="1" value="0"><p id="sqt" role="status"></p></div>
-<div class="sech">Zahlen</div>
-<div class="rows"><div class="row"><span>Das Schwarze Loch in unserer Milchstraße</span><strong>4 Millionen Sonnen schwer</strong></div><div class="row"><span>So weit ist es weg</span><strong>etwa 26.000 Lichtjahre</strong></div><div class="row"><span>Das nächste, das wir kennen</span><strong>etwa 1.560 Lichtjahre</strong></div><div class="row"><span>Erstes Foto</span><strong>2019</strong></div></div>
+<h2>Wo gibt es Schwarze Löcher?</h2>
+<div class="sky"><canvas id="cWo" role="img" aria-label="Eine Galaxie mit ihren verborgenen Schwarzen Löchern"></canvas></div>
+<div class="card"><button class="go" id="wo" type="button" style="margin-top:0"></button><p id="wot" role="status" style="margin-top:12px"></p></div>
+<div class="sech">Wie viele sind es?</div>
+<div class="rows"><div class="row"><span>In der Milchstraße, geschätzt</span><strong>100 Millionen</strong></div><div class="row"><span>Davon bisher gefunden</span><strong>nur rund 70</strong></div><div class="row"><span>Im sichtbaren Universum, geschätzt</span><strong>40 Trillionen</strong></div><div class="row"><span>Das nächste, das wir kennen</span><strong>etwa 1.560 Lichtjahre weg</strong></div></div>
+<div class="card"><p>40 Trillionen ist eine 40 mit 18 Nullen: 40.000.000.000.000.000.000. Gezählt hat sie niemand. Forschende rechnen aus, wie viele riesige Sterne es je gab und wie viele davon zu Schwarzen Löchern wurden.</p></div>
+<div class="sech">Zwei Arten</div>
+<div class="rows">
+<div class="fact"><b>Die kleinen</b>Sie sind übrig gebliebene Sterne und meist 5 bis 30 Sonnen schwer. Sie sind überall in den Galaxien verteilt. Auf ungefähr tausend Sterne kommt eines.</div>
+<div class="fact"><b>Die Riesen</b>Sie wiegen Millionen oder sogar Milliarden Sonnen. Fast jede große Galaxie hat so einen Riesen genau in der Mitte. Ob auch die meisten kleinen Galaxien einen haben, wird noch erforscht.</div>
+<div class="fact"><b>Der größte Riese, den wir kennen</b>Er heißt TON 618 und wiegt etwa 40 bis 66 Milliarden Sonnen. So genau kann man das aus der Ferne nicht messen.</div>
+<div class="fact"><b>Wie findet man etwas Unsichtbares?</b>Man sieht Sterne um eine leere Stelle kreisen. Oder heißes Gas leuchtet, kurz bevor es hineinfällt.</div>
+<div class="fact"><b>Ein ungelöstes Rätsel</b>Wie sind die Riesen so schnell so schwer geworden? Schon kurz nach dem Urknall gab es welche. Vielleicht findest du es einmal heraus.</div>
+</div>
 <div class="sech">Gut zu wissen</div>
 <div class="rows">
 <div class="fact"><b>Kein Staubsauger</b>Ein Schwarzes Loch saugt nicht alles ein. Aus der Ferne zieht es genauso wie ein Stern, der gleich schwer ist. Gefährlich wird es nur ganz nah dran.</div>
 <div class="fact"><b>Wie sie entstehen</b>Wenn ein riesiger Stern keinen Brennstoff mehr hat, stürzt sein Inneres zusammen. Unsere Sonne ist dafür viel zu leicht. Sie wird nie ein Schwarzes Loch.</div>
 <div class="fact"><b>Spaghettisierung</b>So heißt das wirklich. Wer mit den Füßen voran hineinfällt, wird an den Füßen stärker gezogen als am Kopf und lang gezogen wie eine Nudel.</div>
-<div class="fact"><b>Das Zentrum der Milchstraße</b>Unsere Sonne kreist um ein Zentrum, in dem ein riesiges Schwarzes Loch sitzt. Es heißt Sagittarius A*. Seit 2022 gibt es auch davon ein Bild.</div>
 <div class="fact"><b>Müssen wir Angst haben?</b>Nein. Alle Schwarzen Löcher, die wir kennen, sind viel zu weit weg.</div>
 </div>
 <h2>Teste dein Wissen</h2><div class="card quiz" id="q-loecher"></div>
@@ -329,9 +357,48 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--btn);touch-
 <h2>Teste dein Wissen</h2><div class="card quiz" id="q-universum"></div>
 </section>
 
+<section class="view" id="v-teleskope" hidden>
+<h1>Teleskope</h1>
+<p class="lead">Riesige Augen, mit denen wir ins All schauen. Auf der Erde und im Weltraum.</p>
+<h2 style="margin-top:20px">Bau dir ein größeres Auge</h2>
+<div class="sky"><canvas id="cTel" role="img" aria-label="Der Saturn, gesehen mit verschiedenen Teleskopen"></canvas></div>
+<div class="card slide"><label for="tel"><span id="teln"></span><output id="telo" for="tel"></output></label><input type="range" id="tel" min="0" max="6" step="1" value="0"><div class="ends"><span>dein Auge</span><span>das größte der Welt</span></div><p id="telt" role="status"></p></div>
+<div class="card"><p>Ein Teleskop ist wie ein Eimer für Licht. Je größer sein Spiegel ist, desto mehr Licht fängt er ein. Dann siehst du schwächere Sterne und feinere Einzelheiten.</p></div>
+
+<h2>Auf der Erde oder im All?</h2>
+<div class="seg" role="group" aria-label="Standort"><button id="luft1" type="button" aria-pressed="true">Auf der Erde</button><button id="luft2" type="button" aria-pressed="false">Im All</button></div>
+<div class="sky"><canvas id="cAir" role="img" aria-label="Sternenlicht trifft auf ein Teleskop"></canvas></div>
+<div class="card"><p id="luftT" role="status"></p></div>
+<div class="rows" id="luftR" style="margin-top:12px"></div>
+
+<h2>Licht, das wir nicht sehen</h2>
+<div class="seg" role="group" aria-label="Art des Lichts"><button id="li0" type="button" aria-pressed="true">Sichtbar</button><button id="li1" type="button" aria-pressed="false">Wärme</button><button id="li2" type="button" aria-pressed="false">Radio</button><button id="li3" type="button" aria-pressed="false">Röntgen</button></div>
+<div class="sky"><canvas id="cLi" role="img" aria-label="Dieselbe Stelle am Himmel in verschiedenem Licht"></canvas></div>
+<div class="card"><p id="liT" role="status"></p></div>
+
+<div class="sech">Berühmte Teleskope auf der Erde</div>
+<div class="rows">
+<div class="fact"><b>Very Large Telescope, Chile</b>Vier Teleskope mit je 8 Meter breiten Spiegeln. Sie stehen auf einem Berg in der Wüste, weil es dort fast nie Wolken gibt.</div>
+<div class="fact"><b>Extremely Large Telescope, Chile</b>Es wird gerade gebaut. Sein Spiegel wird 39 Meter breit, so breit wie ein Fußballtor fünfmal nebeneinander. Er besteht aus 798 Teilen. Anfang 2029 soll es zum ersten Mal in den Himmel schauen.</div>
+<div class="fact"><b>Radioteleskop Effelsberg, Deutschland</b>Eine Schüssel in der Eifel, 100 Meter breit. Sie sieht kein Licht, sie empfängt Radiowellen aus dem All. Das geht auch am Tag und bei Wolken.</div>
+<div class="fact"><b>Event Horizon Telescope</b>Viele Radioteleskope auf der ganzen Erde arbeiten zusammen. So entstand das Foto von M87*, das du bei den Schwarzen Löchern siehst.</div>
+</div>
+<div class="sech">Berühmte Teleskope im All</div>
+<div class="rows">
+<div class="fact"><b>Hubble</b>Seit 1990 im All und so groß wie ein Bus. Es kreist in etwa 470 Kilometern Höhe und ist in gut anderthalb Stunden einmal um die Erde. Astronauten haben es fünfmal besucht und repariert.</div>
+<div class="fact"><b>James Webb</b>Es startete an Weihnachten 2021. Sein goldener Spiegel war so groß, dass er für die Rakete zusammengefaltet wurde. Es steht 1,5 Millionen Kilometer von uns entfernt, viermal so weit wie der Mond. Ein Schirm, groß wie ein Tennisplatz, hält es eiskalt.</div>
+<div class="fact"><b>Roman</b>Das neueste: Es startete im August 2026. Sein Spiegel ist so groß wie der von Hubble, aber es sieht mit jedem Bild ein viel größeres Stück Himmel. Benannt ist es nach Nancy Grace Roman, die mitgeholfen hat, dass es Hubble überhaupt gibt.</div>
+</div>
+
+<h2>Probier es selbst</h2>
+<div class="card"><p>Ein Fernglas reicht schon. Stütze die Arme auf, dann wackelt es weniger. Damit siehst du:</p><p>Krater auf dem Mond, am besten bei Halbmond.</p><p>Die vier großen Monde von Jupiter als winzige Punkte neben ihm. Galileo Galilei hat sie 1610 mit einem kleinen Fernrohr entdeckt.</p></div>
+<div class="card" style="border:2px solid var(--red)"><p><b>Ganz wichtig:</b> Schau nie mit einem Fernglas oder Fernrohr in die Sonne! Das kann deine Augen sofort und für immer verletzen. Warte, bis die Sonne ganz untergegangen ist.</p></div>
+<h2>Teste dein Wissen</h2><div class="card quiz" id="q-teleskope"></div>
+</section>
+
 <section class="view" id="v-quiz" hidden>
 <h1>Das große Quiz</h1>
-<p class="lead">Zehn Fragen aus allen fünf Themen. Jede Runde ist anders.</p>
+<p class="lead">Zehn Fragen aus allen sechs Themen. Jede Runde ist anders.</p>
 <div class="card quiz" id="q-quiz" style="margin-top:16px"></div>
 </section>
 </main>
@@ -347,6 +414,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--btn);touch-
 .right .tag{color:var(--green)}.wrong .tag{color:var(--red)}
 .fb{margin-top:10px}
 .stars{font-size:32px;line-height:1.1;color:var(--orange);letter-spacing:3px}
+#q-quiz .stars{font-size:22px;letter-spacing:1px}
 </style>
 <script>
 /* ===== Mond und Sonne für unsere Gegend (Reihen nach Jean Meeus, gekürzt) ===== */
@@ -430,7 +498,10 @@ loecher:[
 {q:'Wird unsere Sonne einmal ein Schwarzes Loch?',o:['Nein, sie ist viel zu leicht','Ja, in hundert Jahren','Ja, nächste Woche','Sie ist schon eines'],e:'Dafür müsste sie viel schwerer sein.'},
 {q:'Was sitzt in der Mitte unserer Milchstraße?',o:['Ein riesiges Schwarzes Loch','Die Sonne','Der Planet Jupiter','Gar nichts'],e:'Es heißt Sagittarius A* und wiegt so viel wie 4 Millionen Sonnen.'},
 {q:'Wie heißt es, wenn etwas beim Hineinfallen lang gezogen wird?',o:['Spaghettisierung','Pizzafizierung','Schwerelosigkeit','Mondfinsternis'],e:'Das Wort benutzen auch echte Forschende.'},
-{q:'Wann wurde das erste Foto eines Schwarzen Lochs gezeigt?',o:['2019','1969','1819','2006'],e:'Dafür haben Teleskope auf der ganzen Erde zusammengearbeitet.'}],
+{q:'Wann wurde das erste Foto eines Schwarzen Lochs gezeigt?',o:['2019','1969','1819','2006'],e:'Dafür haben Teleskope auf der ganzen Erde zusammengearbeitet.'},
+{q:'Wo sitzt in fast jeder großen Galaxie ein riesiges Schwarzes Loch?',o:['Genau in der Mitte','Ganz am Rand','Neben jeder Sonne','Zwischen Erde und Mond'],e:'In unserer Milchstraße ist das Sagittarius A*.'},
+{q:'Wie viele Schwarze Löcher gibt es wohl in der Milchstraße?',o:['Etwa 100 Millionen','Genau eines','Etwa 70','Etwa tausend'],e:'Das ist eine Schätzung. Gefunden hat man erst rund 70.'},
+{q:'Wie kann man ein Schwarzes Loch finden, obwohl es unsichtbar ist?',o:['Sterne kreisen um eine leere Stelle','Es macht laute Geräusche','Es blinkt wie ein Leuchtturm','Man sieht es mit dem Fernglas'],e:'Auch heißes Gas, das um das Loch kreist, verrät es.'}],
 universum:[
 {q:'Wie alt ist das Universum?',o:['13,8 Milliarden Jahre','2.026 Jahre','65 Millionen Jahre','Eine Million Jahre'],e:'So lange ist der Urknall her.'},
 {q:'Wie alt ist das Sonnenlicht, das du gerade siehst?',o:['Gut 8 Minuten','Eine Sekunde','Ein Tag','Ein Jahr'],e:'So lange braucht das Licht von der Sonne bis zu uns.'},
@@ -439,7 +510,17 @@ universum:[
 {q:'Wie weit ist der nächste Stern nach der Sonne weg?',o:['Gut 4 Lichtjahre','4 Kilometer','4 Lichtsekunden','4 Millionen Lichtjahre'],e:'Er heißt Proxima Centauri.'},
 {q:'Warum sehen wir Andromeda so, wie sie früher war?',o:['Ihr Licht war lange unterwegs','Unsere Fernrohre sind zu alt','Dort läuft die Zeit rückwärts','Sie bewegt sich nicht'],e:'Das Licht brauchte 2,5 Millionen Jahre bis zu uns.'},
 {q:'Woher stammt das Eisen in deinem Blut ursprünglich?',o:['Aus Sternen','Vom Mond','Aus dem Meer','Aus Blitzen'],e:'Eisen entsteht in Sternen und wird ins All geschleudert, wenn sie explodieren.'},
-{q:'Was war der Urknall?',o:['Der Beginn der Ausdehnung des Raums','Ein lauter Donner auf der Erde','Der Einschlag eines Kometen','Die Geburt der Sonne'],e:'Es war keine Explosion an einem Ort. Der Raum selbst wurde größer.'}]
+{q:'Was war der Urknall?',o:['Der Beginn der Ausdehnung des Raums','Ein lauter Donner auf der Erde','Der Einschlag eines Kometen','Die Geburt der Sonne'],e:'Es war keine Explosion an einem Ort. Der Raum selbst wurde größer.'}],
+teleskope:[
+{q:'Warum baut man Teleskope mit so großen Spiegeln?',o:['Sie fangen mehr Licht ein','Sie sind dann leichter','Man kann sich darin sehen','Sie halten Wolken ab'],e:'Ein Teleskop ist wie ein Eimer für Licht. Je größer, desto mehr passt hinein.'},
+{q:'Warum schickt man Teleskope ins All?',o:['Dort stört keine Luft','Dort sind die Sterne viel näher','Dort ist es wärmer','Dort ist es billiger'],e:'Die Luft flimmert und macht Bilder unscharf. Den Sternen kommt man dabei kaum näher.'},
+{q:'Warum stehen viele große Teleskope auf Bergen in der Wüste?',o:['Dort ist die Luft klar und trocken','Dort ist es immer dunkel','Damit niemand sie findet','Weil Spiegel Hitze mögen'],e:'In der Wüste gibt es kaum Wolken, und oben auf dem Berg ist weniger Luft im Weg.'},
+{q:'Was ist beim James-Webb-Teleskop besonders?',o:['Es sieht Wärmestrahlung','Es fliegt zum Jupiter','Es steht auf dem Mond','Es macht nur Fotos der Erde'],e:'Damit schaut es durch Staubwolken hindurch.'},
+{q:'Wohin darfst du nie mit einem Fernglas schauen?',o:['In die Sonne','Zum Mond','Zum Jupiter','Zu den Sternen'],e:'Das kann deine Augen sofort und für immer verletzen.'},
+{q:'Was hat Galileo Galilei 1610 mit seinem Fernrohr entdeckt?',o:['Vier Monde beim Jupiter','Ein Schwarzes Loch','Den Planeten Neptun','Den Mond der Erde'],e:'Du kannst sie heute schon mit einem Fernglas finden.'},
+{q:'Welches Teleskop kreist seit 1990 um die Erde?',o:['Hubble','Effelsberg','Roman','Das Very Large Telescope'],e:'Hubble ist so groß wie ein Bus und in gut anderthalb Stunden einmal herum.'},
+{q:'Wie entstand das Foto des Schwarzen Lochs M87*?',o:['Teleskope auf der ganzen Erde arbeiteten zusammen','Eine Rakete ist hingeflogen','Jemand hatte ein sehr gutes Handy','Es wurde nur gemalt'],e:'Zusammen waren sie wie ein Teleskop, so groß wie die Erde.'},
+{q:'Was fängt ein Radioteleskop auf?',o:['Radiowellen aus dem All','Geräusche von Sternen','Regenwasser','Sternschnuppen'],e:'Radiowellen sind eine Art Licht, das unsere Augen nicht sehen. Geräusche kommen durchs leere All nicht zu uns.'}]
 };
 /* ===== Grundlagen ===== */
 var NS='http://www.w3.org/2000/svg',KEY='weltall-v1';
@@ -741,6 +822,13 @@ function shoot(){var b=+$('aim').value,X=-32,Y=b,vx=1,vy=0,h2=b*b,p=[],cap=false
   var ang=Math.abs(Math.atan2(vy,vx))/RAD;ray={p:p,cap:cap,t0:hT,b:b,ang:ang};
   $('aimo').textContent=cap?'verschluckt':'vorbei';
   $('aimt').textContent=cap?'Zu nah! Das Licht wird eingefangen und kommt nie wieder heraus.':b<6.6?'Ganz knapp! Das Licht wird stark herumgerissen und fliegt in eine andere Richtung weiter.':b<11?'Das Licht kommt vorbei, aber seine Bahn wird deutlich gebogen.':'Weit genug weg: Das Licht fliegt fast gerade weiter.';}
+/* Galaxie mit verborgenen Schwarzen Löchern: 50 Punkte, jeder steht für etwa 2 Millionen */
+var woOn=false,woA=0,WOP=(function(){var r=rng(23),a=[];for(var i=0;i<50;i++){var q=.14+.82*r(),th=(i%4)*1.5708-3.4*q+(r()-.5)*1.1;a.push([q*Math.cos(th),q*Math.sin(th)]);}return a;})();
+function drawWo(dt){woA=STILL?(woOn?1:0):Math.max(0,Math.min(1,woA+(woOn?dt:-dt)*1.6));var x=fit($('cWo'));if(!x)return;sky0(x);var R=132;x.save();x.translate(200,150);x.rotate(hT*.06);
+  x.base=1-.6*woA;x.globalAlpha=x.base;spiral(x,R);x.globalAlpha=woA;
+  WOP.forEach(function(p){disc(x,p[0]*R,p[1]*R,3.4,'#000');x.beginPath();x.arc(p[0]*R,p[1]*R,3.6,0,7);x.lineWidth=1.8;x.strokeStyle='#FFB25C';x.stroke();});
+  if(woA>0){x.globalAlpha=woA*.35;disc(x,0,0,22,'#FFB25C');x.globalAlpha=woA;disc(x,0,0,12,'#000');x.beginPath();x.arc(0,0,13,0,7);x.lineWidth=3;x.strokeStyle='#FFE0A3';x.stroke();}x.restore();x.globalAlpha=1;}
+function woText(){$('wo').textContent=woOn?'Wieder verstecken':'Sichtbar machen';$('wot').textContent=woOn?'In der Mitte sitzt der Riese. Die kleinen Ringe sind Schwarze Löcher aus gestorbenen Sternen. Jeder Ring steht hier für etwa 2 Millionen davon.':'So sieht eine Galaxie wie unsere von oben aus. Wo verstecken sich die Schwarzen Löcher? Rate erst, dann tippe.';}
 function holeMode(m){hMode=m;press(['h1','h2','h3'],m);$('holeA').hidden=m!=='h1';$('holeB').hidden=m!=='h2';$('holeC').hidden=m!=='h3';if(m==='h2')shoot();}
 function swapText(){$('swap').textContent=isHole?'Sonne zurückholen':'Sonne gegen Schwarzes Loch tauschen';$('swapt').textContent=isHole?'Überraschung: Die Erde kreist einfach weiter! Das Schwarze Loch ist genauso schwer wie die Sonne und zieht genauso stark. Dunkel und eiskalt würde es allerdings.':'Was glaubst du: Was passiert mit der Erde? Überlege erst, dann tippe.';}
 var CMP=[[12742,'die echte Erde'],[3475,'der Mond'],[870,'Deutschland von Nord nach Süd'],[60,'eine halbe Stunde Autobahn'],[5,'ein kleiner Ort'],[.33,'der Eiffelturm'],[.1,'ein Fußballplatz'],[.01,'ein Haus'],[.0014,'ein Kind'],[.00022,'ein Fußball'],[.00004,'ein Tischtennisball'],[.0000178,'eine Murmel']];
@@ -780,10 +868,55 @@ var ST=[[4.4,'Alpha Centauri','Er steht am Südhimmel, von Deutschland aus sieht
 function birthday(){var a=+$('age2').value,b=ST[0];$('age2o').textContent=a+' Jahre';ST.forEach(function(s){if(Math.abs(s[0]-a)<Math.abs(b[0]-a))b=s;});
   $('star').textContent=b[1]+' ist '+de(b[0],b[0]%1?1:0)+' Lichtjahre weg. Das Licht, das heute bei dir ankommt, ist ungefähr zu der Zeit losgeflogen, als du geboren wurdest. '+b[2];}
 
+/* ===== Teleskope ===== */
+/* Name, Spiegel in mm, Bildpunkte für Saturn, Breite im Bild, Text */
+var TEL=[['Dein Auge',7,0,5,'Saturn ist für dein Auge nur ein heller Punkt. Schieb den Regler weiter.'],
+['Fernglas',50,7,15,'Etwas größer, aber die Ringe erkennst du noch nicht. Saturn sieht aus wie ein kleines Ei.'],
+['Kleines Fernrohr',100,30,240,'Jetzt sind die Ringe zu sehen! So ein Fernrohr gibt es für zu Hause.'],
+['Sternwarte',1000,64,240,'Mit einem 1-Meter-Spiegel kommen Streifen und die Lücke im Ring zum Vorschein.'],
+['Hubble',2400,120,240,'Hubble schaut aus dem All, ganz ohne Luft davor. Darum ist sein Bild so scharf.'],
+['James Webb',6500,190,240,'Der goldene Spiegel ist 6,5 Meter breit, größer als viele Wohnzimmer.'],
+['Extremely Large Telescope',39000,400,240,'39 Meter! Es wird noch gebaut. Dann ist es das größte Auge der Welt für sichtbares Licht.']],tSel=0,off=null;
+function saturn(x,w){x.save();x.scale(w/240,w/240);var ring=function(a,b){[[112,'#BBA476',9],[99,'#E3CF9F',12],[84,'#A58F66',8]].forEach(function(r){x.beginPath();x.ellipse(0,0,r[0],r[0]*.32,0,a,b);x.lineWidth=r[2];x.strokeStyle=r[1];x.stroke();});};
+  ring(Math.PI,2*Math.PI);x.save();x.beginPath();x.ellipse(0,0,60,55,0,0,7);x.clip();x.fillStyle='#E9D3A0';x.fillRect(-60,-60,120,120);[[-46,12,'#CDB27A'],[-26,8,'#F5E6C0'],[-10,9,'#D3B680'],[10,7,'#F2DFB4'],[26,10,'#C8AA70'],[44,14,'#B99A62']].forEach(function(b){x.fillStyle=b[2];x.fillRect(-60,b[0],120,b[1]);});x.restore();ring(0,Math.PI);x.restore();}
+function drawTel(){var x=fit($('cTel'));if(!x)return;sky0(x);var t=TEL[tSel];if(!t[2]){disc(x,200,150,2.4,'#FFF0CF');return;}
+  if(!off)off=document.createElement('canvas');var n=t[2];off.width=n;off.height=n;var o=off.getContext('2d');o.translate(n/2,n/2);saturn(o,n*.96);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.save();x.translate(200,150);x.rotate(-.2);x.drawImage(off,-t[3]/2,-t[3]/2,t[3],t[3]);x.restore();}
+function setTel(){tSel=+$('tel').value;var t=TEL[tSel],k=t[1]/7,m=k*k;$('teln').textContent=t[0];$('telo').textContent=t[1]<1000?de(t[1]/10,t[1]<10?1:0)+' cm breit':de(t[1]/1000,t[1]%1000?1:0)+' m breit';
+  var s=m<2?'':m<1e3?de(Math.round(m/10)*10):m<1e6?de(Math.round(m/1e4)*1e4):de(Math.round(m/1e6))+' Millionen';$('telt').textContent=t[4]+(s?' Es sammelt etwa '+s+(m<1e6?'-mal':' Mal')+' so viel Licht wie dein Auge.':'');}
+var inSpace=false;
+function drawAir(){var x=fit($('cAir'));if(!x)return;sky0(x);var t=hT,i;
+  /* Lufthülle und Boden */
+  var g=x.createLinearGradient(0,120,0,300);g.addColorStop(0,'rgba(74,144,226,0)');g.addColorStop(1,'rgba(74,144,226,.55)');x.fillStyle=g;x.fillRect(0,120,400,180);
+  x.fillStyle='#2F5D46';x.beginPath();x.moveTo(0,300);x.lineTo(0,272);x.lineTo(70,262);x.lineTo(112,226);x.lineTo(148,226);x.lineTo(196,264);x.lineTo(400,274);x.lineTo(400,300);x.fill();
+  disc(x,130,226,20,'#E9EDF5');x.fillStyle='#2F5D46';x.fillRect(108,226,44,22);x.fillStyle='#E9EDF5';x.fillRect(112,224,36,10);x.fillStyle='#1B2340';x.save();x.translate(130,222);x.rotate(.3);x.fillRect(-4,-22,8,22);x.restore();
+  /* Satellit */
+  x.save();x.translate(120,72);x.rotate(-.35);x.fillStyle='#4C78C8';x.fillRect(-10,-30,20,16);x.fillRect(-10,14,20,16);x.fillStyle='#D9DEE8';x.fillRect(-26,-11,52,22);x.fillStyle='#1B2340';x.fillRect(22,-9,6,18);x.restore();
+  text(x,'Luft',30,206,15,'#CFE2FF');text(x,'All',30,30,15,'#C3C6EA');
+  /* Strahl vom Stern */
+  var sx=inSpace?232:196,sy=inSpace?30:24;disc(x,sx,sy,4,'#FFF7D6');x.strokeStyle='#FFE27A';x.lineWidth=2.4;x.beginPath();
+  var ex=inSpace?148:138,ey=inSpace?62:200;for(i=0;i<=40;i++){var f=i/40,px=sx+(ex-sx)*f,py=sy+(ey-sy)*f;if(!inSpace&&py>125)px+=Math.sin(f*34+t*9)*(py-125)*.07;if(i)x.lineTo(px,py);else x.moveTo(px,py);}x.stroke();
+  /* Bild im Teleskop */
+  x.save();x.beginPath();x.arc(312,140,62,0,7);x.fillStyle='#04050F';x.fill();x.lineWidth=3;x.strokeStyle='#C3C6EA';x.stroke();x.clip();
+  if(inSpace){[[-24,-18,3],[14,10,4.2],[22,14,2.6],[-8,28,2],[30,-26,2],[-34,16,1.8],[4,-34,2.2]].forEach(function(s){disc(x,312+s[0],140+s[1],s[2],'#FFF7D6');});}
+  else{[[-24,-18,3],[18,12,5]].forEach(function(s,k){for(var j=0;j<9;j++){x.globalAlpha=.16;disc(x,312+s[0]+Math.sin(t*11+j*2.1+k)*4.5,140+s[1]+Math.cos(t*9+j*1.7+k)*4.5,s[2]+3,'#FFF7D6');}});x.globalAlpha=1;}
+  x.restore();text(x,inSpace?'gestochen scharf':'flimmert',312,222,16);}
+function setAir(s){inSpace=s;press(['luft1','luft2'],s?'luft2':'luft1');$('luftT').textContent=s?'Über der Luft kommt das Licht ungestört an. Zwei Sterne, die von unten wie einer aussehen, sind jetzt getrennt zu sehen.':'Das Licht muss durch unsere Luft. Warme und kalte Luft wirbelt durcheinander und lenkt es hin und her. Darum funkeln die Sterne. Schön anzusehen, aber das Bild wird unscharf.';
+  rows($('luftR'),s?[['Das ist gut','immer scharf, keine Wolken'],['Das ist schwierig','teuer und kaum zu reparieren'],['Größter Spiegel','6,5 Meter (James Webb)']]:[['Das ist gut','sehr groß, leicht zu reparieren'],['Das ist schwierig','Wolken, Tageslicht, flimmernde Luft'],['Ein Trick','Bewegliche Spiegel gleichen das Flimmern aus']]);}
+var LI=['Das sehen deine Augen: Sterne und mittendrin eine schwarze Wolke. Ist dort nichts? Doch! Eine dicke Staubwolke steht im Weg. Tippe auf Wärme.','Wärmestrahlung heißt auch Infrarot. Sie kommt durch den Staub hindurch. Plötzlich siehst du, dass in der Wolke neue Sterne entstehen! So schaut das James-Webb-Teleskop.','Radiowellen zeigen kaltes Gas, das gar nicht leuchtet. Aus diesem Gas werden später Sterne. So horchen große Schüsseln wie die in Effelsberg ins All.','Röntgenstrahlen kommen von den heißesten Orten: von explodierten Sternen und von Gas, das um Schwarze Löcher kreist. Unsere Luft hält sie auf, darum geht das nur im All.'],liSel=0;
+var LS=(function(){var r=rng(61),a=[];for(var i=0;i<130;i++)a.push([r()*400,r()*300,.7+r()*1.6]);return a;})();
+function inCloud(X,Y){var a=(X-200)/118,b=(Y-150)/82,c=(X-255)/70,d=(Y-110)/56;return a*a+b*b<1||c*c+d*d<1;}
+function blob(x,X,Y,R,c,a){var g=x.createRadialGradient(X,Y,0,X,Y,R);g.addColorStop(0,'rgba('+c+','+a+')');g.addColorStop(1,'rgba('+c+',0)');x.fillStyle=g;x.fillRect(X-R,Y-R,2*R,2*R);}
+function drawLi(){var x=fit($('cLi'));if(!x)return;var L=liSel;
+  if(L===0){LS.forEach(function(s){if(!inCloud(s[0],s[1]))disc(x,s[0],s[1],s[2],'#FFF7E0');});blob(x,95,235,90,'120,90,200',.28);blob(x,330,235,80,'90,130,220',.25);}
+  else if(L===1){[[200,150,120],[255,110,80],[150,165,80]].forEach(function(b){blob(x,b[0],b[1],b[2],'200,80,40',.42);});LS.forEach(function(s){disc(x,s[0],s[1],s[2]*(inCloud(s[0],s[1])?1.25:.8),inCloud(s[0],s[1])?'#FFD9A0':'#E8B08A');});[[188,140],[236,118],[214,176]].forEach(function(s){blob(x,s[0],s[1],24,'255,240,200',.95);});}
+  else if(L===2){[[200,150,112],[255,110,72],[140,165,72],[185,185,60],[235,140,52]].forEach(function(b){blob(x,b[0],b[1],b[2],'70,200,190',.55);});[[188,140],[236,118]].forEach(function(s){blob(x,s[0],s[1],30,'230,255,240',.8);});}
+  else{[[70,80,20],[330,70,16],[300,232,24],[110,238,13],[214,150,14],[362,170,11]].forEach(function(s){blob(x,s[0],s[1],s[2]*1.6,'150,120,255',.75);disc(x,s[0],s[1],s[2]*.2,'#fff');});x.beginPath();x.arc(300,232,30,0,7);x.lineWidth=4;x.strokeStyle='rgba(150,120,255,.5)';x.stroke();}}
+function setLi(i){liSel=i;press(['li0','li1','li2','li3'],'li'+i);$('liT').textContent=LI[i];}
+
 /* ===== Quiz ===== */
 function mix(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function quiz(id){var box=$('q-'+id),n=id==='quiz'?10:5,set,i,score,picked;
-  function pool(){if(id!=='quiz')return mix(QUIZ[id]).slice(0,n);var a=[];Object.keys(QUIZ).forEach(function(k){a=a.concat(mix(QUIZ[k]).slice(0,2));});return mix(a);}
+  function pool(){if(id!=='quiz')return mix(QUIZ[id]).slice(0,n);var a=[];Object.keys(QUIZ).forEach(function(k){a=a.concat(mix(QUIZ[k]).slice(0,2));});return mix(a).slice(0,n);}
   function begin(){set=pool().map(function(q){return{q:q,o:mix(q.o)};});i=0;score=0;picked=null;draw();}
   function draw(focus){box.textContent='';
     if(i>=n){var old=DB.best[id]||0;if(score>old){DB.best[id]=score;save();}
@@ -807,8 +940,9 @@ var T=[
 ['sonnensystem','Unser Sonnensystem','Acht Planeten zum Antippen','#C2570C','<circle cx="22" cy="22" r="9" fill="#FFE0A3"/><ellipse cx="22" cy="22" rx="17" ry="5" fill="none" stroke="#fff" stroke-width="2.6" transform="rotate(-20 22 22)"/>'],
 ['loecher','Schwarze Löcher','Drück die Erde zusammen','#1B1030','<circle cx="22" cy="22" r="12" fill="none" stroke="#FFB25C" stroke-width="3"/><path d="M4 24q18 7 36 0" fill="none" stroke="#FFE0A3" stroke-width="3" stroke-linecap="round"/>'],
 ['universum','Das Universum','Zoom bis zum Rand','#5B3FC4','<circle cx="22" cy="22" r="3" fill="#fff"/><circle cx="22" cy="22" r="9" fill="none" stroke="#fff" stroke-width="2"/><circle cx="22" cy="22" r="16" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/>'],
+['teleskope','Teleskope','Bau dir ein größeres Auge','#0A6E78','<g transform="rotate(-32 22 20)"><rect x="7" y="14" width="19" height="10" rx="2" fill="#fff"/><rect x="26" y="11.500" width="11" height="15" rx="2" fill="#BFEFF2"/></g><path d="M20 25l-7 13M22 25l7 13" stroke="#fff" stroke-width="2.600" stroke-linecap="round"/>'],
 ['quiz','Das große Quiz','Zehn Fragen aus allen Themen','#1F7A3D','<path d="M22 7l4.5 9.6 10.5 1.3-7.800 7.200 2.100 10.400L22 30.300 12.700 35.500l2.100-10.400L7 17.900l10.500-1.300z" fill="#fff"/>']];
-function home(){[['topics',T.slice(0,5)],['topics2',T.slice(5)]].forEach(function(g){var b=$(g[0]);b.textContent='';g[1].forEach(function(t){
+function home(){[['topics',T.slice(0,6)],['topics2',T.slice(6)]].forEach(function(g){var b=$(g[0]);b.textContent='';g[1].forEach(function(t){
     var n=t[0]==='quiz'?10:5,k=DB.best[t[0]],r=el('button','topic');r.type='button';r.innerHTML='<svg class="i" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" fill="'+t[3]+'"/>'+t[4]+'</svg><span><b>'+t[1]+'</b><small>'+t[2]+'</small></span>';
     r.appendChild(el('em',null,(k?'★ '+k+' von '+n+'  ':'')+'›'));r.onclick=function(){go(t[0]);};b.appendChild(r);});});
   var now=Date.now(),s=sky(now);$('homeMoon').innerHTML=moonSvg(s.elong);$('homePhase').textContent=phaseName(now);$('homeTip').textContent=tonight(now).short;}
@@ -818,17 +952,19 @@ function show(v){if(!$('v-'+v))v='start';cur=v;Array.prototype.forEach.call(docu
   $('nav').hidden=v==='start';var t=T.filter(function(x){return x[0]===v;})[0];$('navt').textContent=t?t[1].replace('Unser Sonnen','Sonnen'):'';$('toQuiz').style.visibility=v==='quiz'?'hidden':'';
   if(v==='start')home();if(v==='mond')moonPage();window.scrollTo(0,0);tick(0);}
 function route(){show(location.hash.slice(1)||'start');}
-function tick(dt){if(cur==='reise')reiseTick(dt);else if(cur==='sonnensystem')drawSol(dt);else if(cur==='loecher'){drawHole(dt);drawSq();}else if(cur==='universum')drawUni(dt);}
+function tick(dt){if(cur==='reise')reiseTick(dt);else if(cur==='sonnensystem')drawSol(dt);else if(cur==='loecher'){drawHole(dt);drawSq();drawWo(dt);}else if(cur==='universum')drawUni(dt);else if(cur==='teleskope'){hT+=dt;drawTel();drawAir();drawLi();}}
 var last=0;function frame(now){var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(!document.hidden)tick(STILL?0:dt);requestAnimationFrame(frame);}
 
 initReise();Object.keys(QUIZ).concat('quiz').forEach(quiz);
 PL.forEach(function(p,i){var b=el('button');b.type='button';var d=el('i');d.style.background=p[1];b.appendChild(d);b.appendChild(document.createTextNode(p[0]));b.onclick=function(){setPlanet(i);tick(0);};$('chips').appendChild(b);});
 $('cSol').onclick=function(e){var r=this.getBoundingClientRect(),k=400/r.width,X=(e.clientX-r.left)*k,Y=(e.clientY-r.top)*k,b=-1,d=26;PL.forEach(function(p,i){var q=pPos(i),h=Math.hypot(q[0]-X,q[1]-Y);if(h<d){d=h;b=i;}});if(b>=0){setPlanet(b);tick(0);}};
 rows($('walk'),PL.map(function(p){var m=p[3]*1e6/1392700*.22;return[p[0]+' ('+de(p[2]/1392700*220,1)+' mm groß)',de(Math.round(m))+' Meter'];}));
-setPlanet(2);ages();season('jun');moonModel();holeMode('h1');swapText();squeeze();setZoom(0);birthday();
+setPlanet(2);ages();season('jun');moonModel();holeMode('h1');swapText();squeeze();woText();setZoom(0);birthday();setTel();setAir(false);setLi(0);
 $('mday').oninput=moonModel;$('age1').oninput=function(){$('age2').value=this.value;ages();birthday();};$('age2').oninput=function(){$('age1').value=this.value;ages();birthday();};
 $('jun').onclick=function(){season('jun');};$('dez').onclick=function(){season('dez');};
 ['h1','h2','h3'].forEach(function(i){$(i).onclick=function(){holeMode(i);tick(0);};});$('aim').oninput=function(){shoot();tick(0);};$('swap').onclick=function(){isHole=!isHole;swapText();tick(0);};
+$('tel').oninput=function(){setTel();tick(0);};$('luft1').onclick=function(){setAir(false);tick(0);};$('luft2').onclick=function(){setAir(true);tick(0);};[0,1,2,3].forEach(function(i){$('li'+i).onclick=function(){setLi(i);tick(0);};});
+$('wo').onclick=function(){woOn=!woOn;woText();tick(0);};
 $('sq').oninput=function(){squeeze();tick(0);};$('zoom').oninput=function(){setZoom(+this.value);tick(0);};
 $('zin').onclick=function(){setZoom(Math.ceil(zGoal-.01)-1,true);};$('zout').onclick=function(){setZoom(Math.floor(zGoal+.01)+1,true);};
 $('todayBtn').onclick=function(){go('mond');};$('back').onclick=function(){go('start');};$('toQuiz').onclick=function(){$('q-'+cur).scrollIntoView({block:'start'});};
