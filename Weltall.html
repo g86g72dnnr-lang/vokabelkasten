@@ -2,7 +2,15 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Weltall">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0D1130">
+<meta name="robots" content="noindex, nofollow">
+<link rel="apple-touch-icon" href="weltall-icon.png">
+<link rel="icon" href="weltall-icon.png">
 <title>Unsere Reise durchs All</title>
 <meta name="claude:search" content="Eine kleine Lern-Seite zum Weltall. Eine Animation zeigt in drei Stufen, wie sich die Erde um die Sonne, die Sonne um das Zentrum der Milchstraße und die Milchstraße zusammen mit Andromeda auf den Großen Attraktor zubewegt. Am Ende folgt ein Quiz mit fünf Fragen. Dunkler Sternenhimmel, runde bunte Schrift, große Knöpfe.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,7 +28,7 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--night);color:var(--ink);font:400 18px/1.6 var(--body);-webkit-text-size-adjust:100%;padding-bottom:48px}
+body{background:var(--night);color:var(--ink);font:400 18px/1.6 var(--body);-webkit-text-size-adjust:100%;padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
 h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--sun);outline-offset:3px}
