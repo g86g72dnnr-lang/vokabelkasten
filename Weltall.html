@@ -3,79 +3,117 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unsere Reise durchs All</title>
+<meta name="claude:search" content="Eine Lern-App über das Weltall für Kinder ab etwa 10 Jahren. Fünf Kapitel mit Animationen zum Ausprobieren: Bewegung der Erde bis zum Großen Attraktor, Mond mit heutiger Mondphase und Auf- und Untergangszeiten, Sonnensystem, Schwarze Löcher, Größe des Universums. Jedes Kapitel hat ein Quiz, dazu ein großes Quiz. Gestaltet wie eine iPhone-App, hell und dunkel.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Weltall">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0D1130">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="robots" content="noindex, nofollow">
 <link rel="apple-touch-icon" href="weltall-icon.png">
 <link rel="icon" href="weltall-icon.png">
-<title>Unsere Reise durchs All</title>
-<meta name="claude:search" content="Eine kleine Lern-Seite zum Weltall. Eine Animation zeigt in drei Stufen, wie sich die Erde um die Sonne, die Sonne um das Zentrum der Milchstraße und die Milchstraße zusammen mit Andromeda auf den Großen Attraktor zubewegt. Am Ende folgt ein Quiz mit fünf Fragen. Dunkler Sternenhimmel, runde bunte Schrift, große Knöpfe.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-/* Eine Spalte auf Nachthimmel. Gelb nur für die gewählte Stufe und die Zahlen. */
+/* iOS-Gruppenlisten auf Systemgrau, Blau nur für Bedienelemente. Himmelsbilder bleiben immer dunkel. */
 :root{
-  --night:#0D1130; --panel:#161B45; --panel2:#1F2659; --sky:#080B22;
-  --ink:#F4F1FF; --ink2:#B9BCE3; --sun:#FFC83D; --earth:#4DA3FF; --galaxy:#A596FF; --pull:#FF7A59;
-  --good:#5BD9A0; --bad:#FF8A93; --line:rgba(255,255,255,.16);
-  --display:"Fredoka","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;
-  --body:"Nunito","Segoe UI",system-ui,-apple-system,sans-serif;
-  color-scheme:dark;
-}
+  --bg:#F2F2F7;--card:#FFF;--label:#000;--label2:#6A6A70;--sep:rgba(60,60,67,.29);--fill:rgba(118,118,128,.14);--seg:#FFF;
+  --blue:#0068DB;--btn:#0068DB;--green:#1E8E3E;--red:#D70015;--orange:#B25000;--bar:rgba(242,242,247,.92);--sky:#080B22;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#000;--card:#1C1C1E;--label:#FFF;--label2:#A1A1A8;--sep:rgba(84,84,88,.65);--fill:rgba(118,118,128,.28);--seg:#636366;
+  --blue:#409CFF;--btn:#0A6FE0;--green:#30D158;--red:#FF6961;--orange:#FFB340;--bar:rgba(0,0,0,.9);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--card:#1C1C1E;--label:#FFF;--label2:#A1A1A8;--sep:rgba(84,84,88,.65);--fill:rgba(118,118,128,.28);--seg:#636366;
+  --blue:#409CFF;--btn:#0A6FE0;--green:#30D158;--red:#FF6961;--orange:#FFB340;--bar:rgba(0,0,0,.9);color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--night);color:var(--ink);font:400 18px/1.6 var(--body);-webkit-text-size-adjust:100%;padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
-h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+body{background:var(--bg);color:var(--label);font:400 17px/1.47 var(--font);-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+h1{font-size:34px;line-height:1.2;text-wrap:balance}
+h2{font-size:22px;line-height:1.25;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{max-width:680px;margin:0 auto;padding:0 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-
-<header class="wrap hero">
 <style>
-.hero{padding-top:32px}
-.hero h1{font-size:clamp(34px,7vw,50px)}
-.hero p{margin:12px 0 0;color:var(--ink2);max-width:56ch}
+.nav{position:sticky;top:0;z-index:5;background:var(--bar);padding:env(safe-area-inset-top,0px) 8px 0;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.nav div{max-width:680px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:44px}
+.back{justify-self:start;display:flex;align-items:center;gap:4px;min-height:44px;padding:0 8px;background:none;border:0;color:var(--blue)}
+.nav b{font-weight:600;white-space:nowrap}
+.quiz{scroll-margin-top:calc(110px + env(safe-area-inset-top,0px))}
+.lead{margin-top:6px;color:var(--label2)}
+.view{padding-top:8px}
+.view>h2{margin:36px 0 10px}
+.card{background:var(--card);border-radius:12px;padding:14px 16px}
+.card+.card,.sky+.card,.rows+.card,.card+.rows,.sky+.rows{margin-top:12px}
+.card p+p{margin-top:8px}
+.sech{margin:26px 16px 7px;font-size:13px;color:var(--label2);text-transform:uppercase;letter-spacing:.02em}
+.rows{background:var(--card);border-radius:12px;overflow:hidden}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;min-height:44px;padding:11px 16px;position:relative}
+.row+.row::before,.fact+.fact::before,.topic+.topic::before,.opt::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:1px solid var(--sep)}
+.row span{min-width:0}
+.row strong{font-weight:400;color:var(--label2);text-align:right;font-variant-numeric:tabular-nums}
+.fact{padding:12px 16px;position:relative}
+.fact b{display:block;font-weight:600;margin-bottom:2px}
+.sky{background:var(--sky);border-radius:12px;overflow:hidden;color:#F4F1FF;position:relative}
+.sky svg,.sky canvas{display:block;width:100%;height:auto}
+.sky canvas{aspect-ratio:4/3;touch-action:pan-y}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;margin:12px 0;padding:2px;background:var(--fill);border-radius:9px}
+.seg button{min-height:40px;padding:4px 6px;background:none;border:0;border-radius:7px;font-size:15px;font-weight:500;line-height:1.15}
+.seg button[aria-pressed="true"]{background:var(--seg);font-weight:600;box-shadow:0 3px 8px rgba(0,0,0,.12)}
+.slide{display:grid;gap:4px}
+.slide label{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.slide output{font-weight:400;color:var(--label2);text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--btn);touch-action:pan-y}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--label2)}
+.go{width:100%;margin-top:16px;min-height:50px;padding:0 20px;background:var(--btn);color:#fff;border:0;border-radius:12px;font-weight:600}
+.txt{min-height:44px;background:none;border:0;padding:0;color:var(--blue)}
+.small{font-size:15px;color:var(--label2)}
 </style>
-<h1>Unsere Reise durchs All</h1>
-<p>Du sitzt gerade auf der Erde und stehst doch nie still. Tippe auf die drei Knöpfe und sieh, wie schnell wir unterwegs sind.</p>
-</header>
-
-<nav class="wrap steps" aria-label="Stufen der Reise">
+<nav class="nav" id="nav" hidden><div><button class="back" id="back" type="button"><svg width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Themen</button><b id="navt"></b><button class="back" id="toQuiz" type="button" style="justify-self:end">Quiz</button></div></nav>
+<main>
+<section class="view" id="v-start">
 <style>
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
-@media (max-width:560px){.steps{grid-template-columns:1fr}}
-.step{display:flex;align-items:center;gap:12px;text-align:left;min-height:64px;padding:10px 14px;background:var(--panel);border:2px solid var(--line);border-radius:16px}
-.step b{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--panel2);font:600 22px var(--display)}
-.step span{font-weight:800;line-height:1.2}
-.step[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:#1A1500}
-.step[aria-pressed="true"] b{background:#1A1500;color:var(--sun)}
+#v-start{padding-top:calc(20px + env(safe-area-inset-top,0px))}
+.today{display:flex;align-items:center;gap:16px;width:100%;margin-top:18px;padding:14px 16px;text-align:left;background:var(--sky);color:#F4F1FF;border:0;border-radius:12px}
+.today svg{flex:none;width:72px;height:72px}
+.today b{display:block;font-size:20px;line-height:1.25}
+.today span span{display:block;color:#C3C6EA;font-size:15px}
+.topic{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;width:100%;min-height:68px;padding:10px 16px;text-align:left;background:none;border:0;position:relative}
+.topic+.topic::before{left:74px}
+.topic svg.i{width:44px;height:44px;border-radius:10px;display:block}
+.topic b{display:block;font-weight:600;line-height:1.25}
+.topic small{display:block;font-size:15px;line-height:1.3;color:var(--label2)}
+.topic em{font-style:normal;color:var(--label2);font-size:15px;white-space:nowrap}
 </style>
-<button class="step" id="b1" type="button" aria-pressed="true"><b>1</b><span>Erde und Sonne</span></button>
-<button class="step" id="b2" type="button" aria-pressed="false"><b>2</b><span>Sonne und Milchstraße</span></button>
-<button class="step" id="b3" type="button" aria-pressed="false"><b>3</b><span>Der Große Attraktor</span></button>
-</nav>
+<h1>Reise durchs All</h1>
+<p class="lead">Such dir ein Thema aus. In jedem kannst du etwas ausprobieren.</p>
+<button class="today" id="todayBtn" type="button" data-go="mond"><span id="homeMoon"></span><span><span>Der Mond heute</span><b id="homePhase"></b><span id="homeTip"></span></span></button>
+<div class="sech">Themen</div>
+<div class="rows" id="topics"></div>
+<div class="sech">Für Profis</div>
+<div class="rows" id="topics2"></div>
+</section>
 
-<section class="wrap scene" aria-label="Animation">
+<section class="view" id="v-reise" hidden>
 <style>
-.scene{margin-top:16px}
-.sky{background:var(--sky);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.sky svg{display:block;width:100%;height:auto}
-.lbl{font:600 22px var(--display);fill:var(--ink)}
-.lbl2{font:700 19px var(--body);fill:var(--ink2)}
+.lbl{font:600 22px var(--font);fill:#F4F1FF}
+.lbl2{font:500 20px var(--font);fill:#C3C6EA}
+#s3 .lbl{font-size:30px}#s3 .lbl2{font-size:26px}
 .halo{paint-order:stroke;stroke:#080B22;stroke-width:5px;stroke-linejoin:round}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;color:var(--ink2);font-size:15px}
-.pp{min-height:44px;padding:8px 22px;background:var(--panel2);border:2px solid var(--line);border-radius:999px;font-weight:800}
+.under{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 4px;font-size:15px;color:var(--label2)}
+.under .txt{font-size:17px}
+#sv{aspect-ratio:4/3}
 </style>
+<h1>Unsere Reise</h1>
+<p class="lead">Du sitzt still und bist trotzdem rasend schnell unterwegs.</p>
+<div class="seg" role="group" aria-label="Stufe"><button id="b1" type="button" aria-pressed="true">Erde</button><button id="b2" type="button" aria-pressed="false">Milchstraße</button><button id="b3" type="button" aria-pressed="false">Attraktor</button></div>
 <div class="sky">
-<svg id="sv" viewBox="0 0 680 380" role="img" aria-label="Die Erde läuft um die Sonne.">
+<svg id="sv" viewBox="110 8 460 345" role="img" aria-label="Die Erde läuft um die Sonne.">
   <defs>
     <radialGradient id="pullGlow" cx="640" cy="190" r="290" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#FF7A59" stop-opacity="0.55"/>
@@ -92,15 +130,13 @@ button{font:inherit;color:inherit;cursor:pointer}
       <g id="e1"></g>
       <text class="lbl2 halo" x="0" y="-34" text-anchor="middle" dominant-baseline="central">Erde</text>
     </g>
-    <text class="lbl2" x="664" y="350" text-anchor="end">Hell = Tag, dunkel = Nacht</text>
   </g>
   <g id="s2" style="display:none">
     <g id="gal2"></g>
     <circle cx="340" cy="190" r="22" fill="#A596FF" opacity="0.6"/>
     <circle cx="340" cy="190" r="10" fill="#E6DFFF"/>
     <circle cx="340" cy="190" r="100" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.5" stroke-dasharray="5 7"/>
-    <line x1="108" y1="190" x2="314" y2="190" stroke="rgba(255,255,255,.4)" stroke-width="1" stroke-dasharray="3 5"/>
-    <text class="lbl" x="16" y="190" dominant-baseline="central">Zentrum</text>
+    <text class="lbl halo" x="340" y="232" text-anchor="middle" dominant-baseline="central">Zentrum</text>
     <g id="sun2">
       <circle r="15" fill="none" stroke="#FFC83D" stroke-width="1.5" opacity="0.7"/>
       <circle r="7" fill="#FFC83D"/>
@@ -125,16 +161,16 @@ button{font:inherit;color:inherit;cursor:pointer}
     </g>
     <g id="mass"></g>
     <g id="stream"></g>
-    <text class="lbl halo" x="590" y="180" text-anchor="middle" dominant-baseline="central">Großer</text>
+    <text class="lbl halo" x="590" y="172" text-anchor="middle" dominant-baseline="central">Großer</text>
     <text class="lbl halo" x="590" y="204" text-anchor="middle" dominant-baseline="central">Attraktor</text>
-    <text class="lbl2 halo" x="590" y="234" text-anchor="middle" dominant-baseline="central">ganz viel Masse</text>
+    <text class="lbl2 halo" x="566" y="240" text-anchor="middle" dominant-baseline="central">ganz viel Masse</text>
     <g id="pair">
       <g id="mw"></g>
       <g id="an"></g>
       <circle cx="-85" cy="190" r="6" fill="#E6DFFF"/>
       <circle cx="85" cy="190" r="6" fill="#E6DFFF"/>
-      <text class="lbl2" x="-85" y="242" text-anchor="middle" dominant-baseline="central">Milchstraße</text>
-      <text class="lbl2" x="85" y="242" text-anchor="middle" dominant-baseline="central">Andromeda</text>
+      <text class="lbl2" x="-85" y="248" text-anchor="middle" dominant-baseline="central">Milchstraße</text>
+      <text class="lbl2" x="85" y="248" text-anchor="middle" dominant-baseline="central">Andromeda</text>
       <line x1="-48" y1="190" x2="-22" y2="190" stroke="#B9BCE3" stroke-width="3"/>
       <polygon points="-12,190 -24,183 -24,197" fill="#B9BCE3"/>
       <line x1="48" y1="190" x2="22" y2="190" stroke="#B9BCE3" stroke-width="3"/>
@@ -145,69 +181,286 @@ button{font:inherit;color:inherit;cursor:pointer}
   </g>
 </svg>
 </div>
-<div class="bar"><button class="pp" id="pp" type="button">Pause</button><span>Skizze, nicht maßstabsgetreu</span></div>
+<div class="under"><button class="txt" id="pp" type="button">Pause</button><span id="cap"></span></div>
+<div class="card"><h2 id="sh"></h2><p id="sp" style="margin-top:6px"></p></div>
+<div class="sech">Zahlen</div><div class="rows" id="tiles"></div>
+<div class="sech">Gut zu wissen</div><div class="rows" id="facts"></div>
+<h2>Teste dein Wissen</h2><div class="card quiz" id="q-reise"></div>
 </section>
 
-<section class="wrap story" aria-live="polite">
+<section class="view" id="v-mond" hidden>
 <style>
-.story{margin-top:28px}
-.story h2{font-size:clamp(26px,5vw,34px)}
-.story p{margin:10px 0 0;max-width:62ch}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
-.tile{display:flex;flex-direction:column;gap:2px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
-.tile span{color:var(--ink2);font-size:15px;font-weight:700}
-.tile strong{font:600 26px/1.2 var(--display);color:var(--sun);font-variant-numeric:tabular-nums}
-.facts{display:flex;flex-direction:column;gap:10px;margin-top:14px}
-.story .fact{margin:0;padding:12px 16px;background:var(--panel2);border-radius:14px;max-width:none}
-.fact b{display:block;font:600 16px var(--display);color:var(--sun);margin-bottom:2px}
+.mnow{display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:center;padding:16px}
+.mnow svg{width:112px;height:112px}
+.mnow b{display:block;font-size:22px;line-height:1.25}
+.mnow p{color:#C3C6EA;font-size:15px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:0 8px 14px;text-align:center;font-size:13px;color:#C3C6EA}
+.week svg{width:32px;height:32px;margin:4px auto 0}
+.pick{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}
+.pick button{padding:8px 2px;background:var(--sky);color:#F4F1FF;border:2px solid transparent;border-radius:10px;font-size:13px;line-height:1.2}
+.pick button[aria-pressed="true"]{border-color:var(--blue)}
+.pick svg{display:block;width:38px;height:38px;margin:0 auto 4px}
+@media (max-width:420px){.pick{grid-template-columns:repeat(3,1fr)}}
 </style>
-<h2 id="sh">Die Erde läuft um die Sonne</h2>
-<p id="sp">Die Erde ist ein Planet und kreist um die Sonne. Für eine ganze Runde braucht sie ein Jahr. Darum feierst du jedes Jahr Geburtstag: Dann ist die Erde wieder an der gleichen Stelle wie bei deiner Geburt.</p>
-<div class="tiles" id="tiles">
-  <div class="tile"><span>Eine Drehung um sich selbst</span><strong>1 Tag</strong></div>
-  <div class="tile"><span>Eine Runde um die Sonne</span><strong>1 Jahr</strong></div>
-  <div class="tile"><span>Tempo auf der Bahn</span><strong>30 km pro Sekunde</strong></div>
+<h1>Der Mond</h1>
+<p class="lead">Unser nächster Nachbar. Du kannst ihn heute noch besuchen, mit den Augen.</p>
+<div class="sech">Heute bei uns</div>
+<div class="sky"><div class="mnow"><span id="nowMoon"></span><div><b id="nowPhase"></b><p id="nowSub"></p></div></div><div class="week" id="week"></div></div>
+<div class="rows" id="nowRows"></div>
+<div class="card"><h2>Schau selbst nach</h2><p id="tip" style="margin-top:6px"></p></div>
+<div class="card"><h2>Was siehst du am Himmel?</h2><p class="small" style="margin-top:4px">Geh raus oder ans Fenster und tippe an, was am besten passt.</p>
+<div class="pick" id="pick" role="group" aria-label="So sieht der Mond aus"></div><p id="pickOut" role="status" style="margin-top:12px"></p><p class="small" id="log" style="margin-top:8px"></p></div>
+
+<h2>Warum sieht der Mond immer anders aus?</h2>
+<div class="sky">
+<svg viewBox="0 0 400 300" role="img" aria-label="Links die Bahn des Mondes um die Erde von oben, rechts der Mond, wie wir ihn sehen">
+<g stroke="#FFC83D" stroke-width="3" stroke-linecap="round"><path d="M10 60h22M10 120h22M10 180h22M10 240h22"/></g>
+<path d="M34 54l10 6-10 6zM34 114l10 6-10 6zM34 174l10 6-10 6zM34 234l10 6-10 6z" fill="#FFC83D"/>
+<circle cx="150" cy="150" r="88" fill="none" stroke="rgba(255,255,255,.3)" stroke-dasharray="4 6"/>
+<circle cx="150" cy="150" r="24" fill="#3B8EEB"/><path d="M150 126a24 24 0 0 1 0 48z" fill="#020414" opacity=".62"/>
+<text x="150" y="196" text-anchor="middle" style="font:500 16px var(--font)" fill="#C3C6EA">Erde</text>
+<text x="10" y="288" style="font:500 16px var(--font)" fill="#FFC83D">Sonnenlicht</text>
+<g id="orbMoon"><circle r="15" fill="#E9E7DF"/><path d="M0-15a15 15 0 0 1 0 30z" fill="#020414" opacity=".75"/><circle id="orbDot" r="3.6" fill="#FF4D6D" stroke="#fff"/></g>
+<g id="seenMoon" transform="translate(325 140)"></g>
+<text x="325" y="222" text-anchor="middle" style="font:500 16px var(--font)" fill="#C3C6EA">So sehen</text><text x="325" y="242" text-anchor="middle" style="font:500 16px var(--font)" fill="#C3C6EA">wir ihn</text>
+</svg></div>
+<div class="card slide"><label for="mday"><span id="mname"></span><output id="mout" for="mday"></output></label><input type="range" id="mday" min="0" max="29.5" step="0.1" value="5"><div class="ends"><span>Neumond</span><span>nächster Neumond</span></div>
+<p>Die Sonne beleuchtet immer eine Hälfte des Mondes. Wir sehen davon mal mehr und mal weniger. Mit dem Schatten der Erde hat das nichts zu tun.</p>
+<p>Achte auf den roten Punkt: Er zeigt immer zur Erde. Der Mond dreht sich bei jeder Runde genau einmal um sich selbst. Darum sehen wir immer dieselbe Seite.</p></div>
+<div class="sech">Zahlen</div>
+<div class="rows"><div class="row"><span>Entfernung im Schnitt</span><strong>384.400 km</strong></div><div class="row"><span>So viele Erden passen dazwischen</span><strong>30</strong></div><div class="row"><span>Von Neumond zu Neumond</span><strong>29½ Tage</strong></div><div class="row"><span>Durchmesser</span><strong>3.475 km</strong></div></div>
+<div class="sech">Gut zu wissen</div>
+<div class="rows">
+<div class="fact"><b>Es gibt keine dunkle Seite</b>Die Rückseite des Mondes sehen wir von hier nie. Die Sonne scheint dort aber genauso oft wie vorne.</div>
+<div class="fact"><b>Der Mond zieht am Meer</b>Seine Anziehung hebt das Wasser der Ozeane an. So entstehen Ebbe und Flut. Die Sonne hilft ein bisschen mit.</div>
+<div class="fact"><b>Die Fußspuren sind noch da</b>1969 liefen die ersten Menschen über den Mond, insgesamt waren es zwölf. Dort gibt es keinen Wind und keinen Regen, der ihre Spuren verwischt.</div>
+<div class="fact"><b>Menschen waren wieder dort</b>Im April 2026 flogen vier Menschen mit Artemis II um den Mond herum. So weit weg von der Erde war vorher noch niemand.</div>
+<div class="fact"><b>Er läuft uns langsam davon</b>Jedes Jahr entfernt sich der Mond um fast 4 Zentimeter. So schnell wachsen auch deine Fingernägel.</div>
 </div>
-<div class="facts" id="facts"></div>
+<h2>Teste dein Wissen</h2><div class="card quiz" id="q-mond"></div>
 </section>
 
-<section class="wrap quiz" aria-labelledby="qh">
+<section class="view" id="v-sonnensystem" hidden>
 <style>
-.quiz{margin-top:44px}
-.quiz h2{font-size:clamp(26px,5vw,34px)}
-.qcard{margin-top:14px;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:20px}
-.qmeta{margin:0;color:var(--ink2);font-size:15px;font-weight:700}
-.qcard h3{margin-top:6px;font-size:clamp(22px,4.5vw,28px)}
-.opts{display:grid;gap:10px;margin-top:16px}
-.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:10px 16px;text-align:left;font-weight:700;background:var(--panel2);border:2px solid var(--line);border-radius:14px}
-.opt:disabled{cursor:default;opacity:.6}
-.opt.right{opacity:1;border-color:var(--good);background:rgba(91,217,160,.14)}
-.opt.wrong{opacity:1;border-color:var(--bad);background:rgba(255,138,147,.14)}
-.tag{flex:none;font:600 15px var(--display)}
-.opt.right .tag{color:var(--good)}
-.opt.wrong .tag{color:var(--bad)}
-.fb{margin:14px 0 0}
-.go{margin-top:14px;min-height:48px;padding:10px 24px;font-weight:800;background:var(--sun);color:#1A1500;border:0;border-radius:999px}
-.stars{font:600 40px/1 var(--display);color:var(--sun);letter-spacing:4px;margin-top:10px}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
+.chips button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 2px;background:var(--card);border:2px solid transparent;border-radius:12px;font-size:14px}
+.chips button[aria-pressed="true"]{border-color:var(--blue);font-weight:600}
+.chips i{flex:none;width:12px;height:12px;border-radius:50%}
+@media (max-width:350px){.chips i{display:none}}
+.pcard{display:grid;grid-template-columns:1fr 150px;gap:12px;align-items:center}
+.pcard svg{width:150px;height:120px;background:var(--sky);border-radius:10px}
+@media (max-width:420px){.pcard{grid-template-columns:1fr}.pcard svg{width:100%;height:140px}}
 </style>
-<h2 id="qh">Teste dein Wissen</h2>
-<div class="qcard" id="qbox"></div>
+<h1>Unser Sonnensystem</h1>
+<p class="lead">Acht Planeten, ein Stern. Tippe einen Planeten an.</p>
+<div class="sky" style="margin-top:12px"><canvas id="cSol" role="img" aria-label="Die acht Planeten kreisen um die Sonne"></canvas></div>
+<div class="under" style="margin-top:8px"><span>Ein Erdenjahr dauert hier 10 Sekunden. Das Tempo der Planeten stimmt, die Abstände nicht.</span></div>
+<div class="chips" id="chips"></div>
+<div class="card" style="margin-top:4px" aria-live="polite"><div class="pcard"><div><h2 id="pn"></h2><p id="pt" style="margin-top:4px"></p></div><svg id="psize" viewBox="0 0 150 120" role="img" aria-label="Größenvergleich mit der Erde"></svg></div></div>
+<div class="rows" id="prows"></div>
+<h2>Wie alt wärst du dort?</h2>
+<div class="card slide"><label for="age1">Dein Alter auf der Erde<output id="age1o" for="age1"></output></label><input type="range" id="age1" min="5" max="90" step="1" value="10"></div>
+<div class="rows" id="ages"></div>
+<h2>Das Sonnensystem auf dem Fußballplatz</h2>
+<div class="card"><p>Stell dir vor, die Sonne ist ein Fußball. Dann ist die Erde nur so groß wie ein Pfefferkorn. So weit müsstest du vom Ball weglaufen:</p></div>
+<div class="rows" id="walk"></div>
+<div class="card"><p class="small">Bis zum Mars schafft ihr es auf einem Fußballplatz. Der nächste Stern wäre in diesem Modell ein weiterer Ball, etwa 6.300 Kilometer entfernt.</p></div>
+<h2>Warum gibt es Sommer und Winter?</h2>
+<div class="seg" role="group" aria-label="Monat"><button id="jun" type="button" aria-pressed="true">Juni</button><button id="dez" type="button" aria-pressed="false">Dezember</button></div>
+<div class="sky"><svg viewBox="0 0 400 210" role="img" aria-label="Die schiefe Erde im Juni und im Dezember">
+<ellipse cx="200" cy="105" rx="140" ry="30" fill="none" stroke="rgba(255,255,255,.3)" stroke-dasharray="4 6"/>
+<circle cx="200" cy="105" r="26" fill="#FFC83D"/><g id="season"></g></svg></div>
+<div class="card"><p id="seasonT"></p></div>
+<div class="sech">Gut zu wissen</div>
+<div class="rows">
+<div class="fact"><b>Die Sonne ist ein Stern</b>Sie ist der nächste Stern und darum so hell. In sie würden mehr als eine Million Erden passen.</div>
+<div class="fact"><b>Pluto</b>Seit 2006 zählt Pluto als Zwergplanet, weil auf seiner Bahn noch viele andere Brocken unterwegs sind.</div>
+<div class="fact"><b>Planeten am Abendhimmel</b>Venus, Mars, Jupiter und Saturn siehst du auch ohne Fernrohr. Sie funkeln kaum, Sterne schon.</div>
+</div>
+<h2>Teste dein Wissen</h2><div class="card quiz" id="q-sonnensystem"></div>
 </section>
 
-<footer class="wrap foot">
-<style>
-.foot{margin-top:36px;color:var(--ink2);font-size:15px;max-width:62ch}
-.foot p{margin:0}
-</style>
-<p>Alle Bilder sind Skizzen. In Wirklichkeit sind die Abstände viel, viel größer. Die Zahlen sind gerundet.</p>
-</footer>
+<section class="view" id="v-loecher" hidden>
+<h1>Schwarze Löcher</h1>
+<p class="lead">Orte, an denen die Schwerkraft so stark ist, dass nicht einmal Licht entkommt.</p>
+<div class="seg" role="group" aria-label="Was möchtest du sehen?"><button id="h1" type="button" aria-pressed="true">Ansehen</button><button id="h2" type="button" aria-pressed="false">Licht werfen</button><button id="h3" type="button" aria-pressed="false">Sonne tauschen</button></div>
+<div class="sky"><canvas id="cHole" role="img" aria-label="Animation zum Schwarzen Loch"></canvas></div>
+<div class="card" id="holeA"><p>Das Loch selbst ist unsichtbar. Du siehst es nur, weil heißes Gas darum kreist und leuchtet. Das Gas dahinter siehst du als Bogen darüber: Die Schwerkraft biegt sein Licht um das Loch herum.</p></div>
+<div class="card slide" id="holeB" hidden><label for="aim">Zielen<output id="aimo" for="aim"></output></label><input type="range" id="aim" min="0" max="16" step="0.1" value="8"><div class="ends"><span>genau in die Mitte</span><span>weit vorbei</span></div><p id="aimt" role="status"></p></div>
+<div class="card" id="holeC" hidden><button class="go" id="swap" type="button" style="margin-top:0">Sonne gegen Schwarzes Loch tauschen</button><p id="swapt" role="status" style="margin-top:12px"></p></div>
 
+<h2>Mach die Erde zum Schwarzen Loch</h2>
+<div class="sky"><canvas id="cSq" role="img" aria-label="Die Erde wird zusammengedrückt"></canvas></div>
+<div class="card slide"><label for="sq">Zusammendrücken<output id="sqo" for="sq"></output></label><input type="range" id="sq" min="0" max="100" step="1" value="0"><p id="sqt" role="status"></p></div>
+<div class="sech">Zahlen</div>
+<div class="rows"><div class="row"><span>Das Schwarze Loch in unserer Milchstraße</span><strong>4 Millionen Sonnen schwer</strong></div><div class="row"><span>So weit ist es weg</span><strong>etwa 26.000 Lichtjahre</strong></div><div class="row"><span>Das nächste, das wir kennen</span><strong>etwa 1.560 Lichtjahre</strong></div><div class="row"><span>Erstes Foto</span><strong>2019</strong></div></div>
+<div class="sech">Gut zu wissen</div>
+<div class="rows">
+<div class="fact"><b>Kein Staubsauger</b>Ein Schwarzes Loch saugt nicht alles ein. Aus der Ferne zieht es genauso wie ein Stern, der gleich schwer ist. Gefährlich wird es nur ganz nah dran.</div>
+<div class="fact"><b>Wie sie entstehen</b>Wenn ein riesiger Stern keinen Brennstoff mehr hat, stürzt sein Inneres zusammen. Unsere Sonne ist dafür viel zu leicht. Sie wird nie ein Schwarzes Loch.</div>
+<div class="fact"><b>Spaghettisierung</b>So heißt das wirklich. Wer mit den Füßen voran hineinfällt, wird an den Füßen stärker gezogen als am Kopf und lang gezogen wie eine Nudel.</div>
+<div class="fact"><b>Das Zentrum der Milchstraße</b>Unsere Sonne kreist um ein Zentrum, in dem ein riesiges Schwarzes Loch sitzt. Es heißt Sagittarius A*. Seit 2022 gibt es auch davon ein Bild.</div>
+<div class="fact"><b>Müssen wir Angst haben?</b>Nein. Alle Schwarzen Löcher, die wir kennen, sind viel zu weit weg.</div>
+</div>
+<h2>Teste dein Wissen</h2><div class="card quiz" id="q-loecher"></div>
+</section>
+
+<section class="view" id="v-universum" hidden>
+<style>
+.zb{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.zb button{min-height:50px;background:var(--fill);border:0;border-radius:12px;color:var(--blue);font-weight:600}
+</style>
+<h1>Das Universum</h1>
+<p class="lead">Zoome von dir bis zum Rand von allem, was wir sehen können.</p>
+<div class="sky" style="margin-top:12px"><canvas id="cUni" role="img" aria-label="Zoom vom Kind bis zum sichtbaren Universum"></canvas></div>
+<div class="card slide"><label for="zoom"><span id="zn"></span><output id="zo" for="zoom"></output></label><input type="range" id="zoom" min="0" max="10" step="0.02" value="0"><div class="zb"><button id="zin" type="button">Näher ran</button><button id="zout" type="button">Weiter raus</button></div><p id="zt" role="status" style="margin-top:8px"></p></div>
+<h2>Licht aus der Vergangenheit</h2>
+<div class="card"><p>Licht ist das Schnellste, was es gibt. Trotzdem braucht es Zeit bis zu uns. Darum siehst du alles am Himmel so, wie es früher war.</p></div>
+<div class="rows"><div class="row"><span>Mond</span><strong>gut 1 Sekunde alt</strong></div><div class="row"><span>Sonne</span><strong>gut 8 Minuten alt</strong></div><div class="row"><span>Neptun</span><strong>etwa 4 Stunden alt</strong></div><div class="row"><span>Nächster Stern</span><strong>gut 4 Jahre alt</strong></div><div class="row"><span>Andromeda-Galaxie</span><strong>2,5 Mio. Jahre alt</strong></div></div>
+<h2>Dein Geburtstagsstern</h2>
+<div class="card slide"><label for="age2">Dein Alter<output id="age2o" for="age2"></output></label><input type="range" id="age2" min="5" max="90" step="1" value="10"><p id="star" role="status"></p></div>
+<div class="sech">Gut zu wissen</div>
+<div class="rows">
+<div class="fact"><b>Der Urknall</b>Vor 13,8 Milliarden Jahren war alles, was wir heute sehen können, winzig klein und unvorstellbar heiß. Seitdem dehnt sich der Raum aus. Es war keine Explosion an einem Ort: Der Raum selbst wurde größer.</div>
+<div class="fact"><b>Mehr Sterne als Sandkörner</b>Forschende schätzen: Im sichtbaren Universum gibt es mehr Sterne als Sandkörner an allen Stränden der Erde. Gezählt hat das natürlich niemand.</div>
+<div class="fact"><b>Du bist aus Sternen gemacht</b>Das Eisen in deinem Blut und das Kalzium in deinen Knochen entstanden vor langer Zeit in Sternen.</div>
+<div class="fact"><b>Was kommt hinter dem Rand?</b>Das weiß niemand. Wahrscheinlich geht das Universum weiter, aber von dort hat uns noch kein Licht erreicht.</div>
+</div>
+<h2>Teste dein Wissen</h2><div class="card quiz" id="q-universum"></div>
+</section>
+
+<section class="view" id="v-quiz" hidden>
+<h1>Das große Quiz</h1>
+<p class="lead">Zehn Fragen aus allen fünf Themen. Jede Runde ist anders.</p>
+<div class="card quiz" id="q-quiz" style="margin-top:16px"></div>
+</section>
+</main>
+<style>
+.qmeta{color:var(--label2);font-size:15px}
+.quiz h3{margin:4px 0 12px;font-size:20px;line-height:1.3;font-weight:600;text-wrap:balance}
+.opts{margin:0 -16px}
+.opt{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:50px;padding:10px 16px;text-align:left;background:none;border:0}
+.opt:active{background:var(--fill)}
+.opt:disabled{cursor:default;color:var(--label2)}
+.opt.right,.opt.wrong{color:var(--label)}
+.tag{flex:none;font-size:15px;font-weight:600}
+.right .tag{color:var(--green)}.wrong .tag{color:var(--red)}
+.fb{margin-top:10px}
+.stars{font-size:32px;line-height:1.1;color:var(--orange);letter-spacing:3px}
+</style>
 <script>
-var NS='http://www.w3.org/2000/svg';
+/* ===== Mond und Sonne für unsere Gegend (Reihen nach Jean Meeus, gekürzt) ===== */
+var ORT={lat:47.5,lon:7.7,tz:'Europe/Berlin'};
+var RAD=Math.PI/180;
+function sn(x){return Math.sin(x*RAD);} function cs(x){return Math.cos(x*RAD);}
+function mod(x,m){return((x%m)+m)%m;}
+/* Spalten: D, M, M', F, Länge (1e-6 Grad), Abstand (m) */
+var ML=[[0,0,1,0,6288774,-20905355],[2,0,-1,0,1274027,-3699111],[2,0,0,0,658314,-2955968],[0,0,2,0,213618,-569925],[0,1,0,0,-185116,48888],[0,0,0,2,-114332,-3149],[2,0,-2,0,58793,246158],[2,-1,-1,0,57066,-152138],[2,0,1,0,53322,-170733],[2,-1,0,0,45758,-204586],[0,1,-1,0,-40923,-129620],[1,0,0,0,-34720,108743],[0,1,1,0,-30383,104755],[2,0,0,-2,15327,10321],[0,0,1,2,-12528,0],[0,0,1,-2,10980,79661],[4,0,-1,0,10675,-34782],[0,0,3,0,10034,-23210],[4,0,-2,0,8548,-21636],[2,1,-1,0,-7888,24208],[2,1,0,0,-6766,30824],[1,0,-1,0,-5163,-8379],[1,1,0,0,4987,-16675],[2,-1,1,0,4036,-12831]];
+var MB=[[0,0,0,1,5128122],[0,0,1,1,280602],[0,0,1,-1,277693],[2,0,0,-1,173237],[2,0,-1,1,55413],[2,0,-1,-1,46271],[2,0,0,1,32573],[0,0,2,1,17198],[2,0,1,-1,9266],[0,0,2,-1,8822],[2,-1,0,-1,8216],[2,0,-2,-1,4324],[2,0,1,1,4200]];
+function sky(ms){
+  var jd=ms/86400000+2440587.5,T=(jd+69/86400-2451545)/36525;
+  var Lp=218.3164477+481267.88123421*T,D=297.8501921+445267.1114034*T,M=357.5291092+35999.0502909*T,Mp=134.9633964+477198.8675055*T,F=93.272095+483202.0175233*T;
+  var E=1-0.002516*T,l=0,b=0,r=0;
+  ML.forEach(function(t){var a=t[0]*D+t[1]*M+t[2]*Mp+t[3]*F,e=t[1]?E:1;l+=t[4]*e*sn(a);r+=t[5]*e*cs(a);});
+  MB.forEach(function(t){var a=t[0]*D+t[1]*M+t[2]*Mp+t[3]*F;b+=t[4]*(t[1]?E:1)*sn(a);});
+  var lon=Lp+l/1e6,lat=b/1e6,dist=385000.56+r/1000;
+  var sl=280.46646+36000.76983*T+1.914602*sn(M)+0.019993*sn(2*M)+0.000289*sn(3*M)-0.00569;
+  var el=mod(lon-sl,360),psi=Math.acos(cs(lat)*cs(lon-sl));
+  return{jd:jd,eps:23.43929-0.0130042*T,lon:lon,lat:lat,dist:dist,sun:sl,elong:el,illum:(1-Math.cos(psi))/2};
+}
+function horiz(lon,lat,eps,jd){
+  var ra=Math.atan2(sn(lon)*cs(eps)-Math.tan(lat*RAD)*sn(eps),cs(lon))/RAD;
+  var dec=Math.asin(sn(lat)*cs(eps)+cs(lat)*sn(eps)*sn(lon))/RAD;
+  var H=280.46061837+360.98564736629*(jd-2451545)+ORT.lon-ra;
+  var alt=Math.asin(sn(ORT.lat)*sn(dec)+cs(ORT.lat)*cs(dec)*cs(H))/RAD;
+  var az=mod(Math.atan2(sn(H),cs(H)*sn(ORT.lat)-Math.tan(dec*RAD)*cs(ORT.lat))/RAD+180,360);
+  return{alt:alt,az:az};
+}
+function moonAt(ms){var s=sky(ms),h=horiz(s.lon,s.lat,s.eps,s.jd),par=Math.asin(6378.14/s.dist)/RAD;
+  s.az=h.az;s.rise=h.alt-(0.7275*par-0.5667);s.alt=h.alt-par*cs(h.alt);return s;}
+function sunAlt(ms){var s=sky(ms);return horiz(s.sun,0,s.eps,s.jd).alt;}
+/* Kalendertag in deutscher Zeit, egal wie das Gerät eingestellt ist */
+var DF=new Intl.DateTimeFormat('en-CA',{timeZone:ORT.tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+function parts(ms){var o={};DF.formatToParts(new Date(ms)).forEach(function(p){o[p.type]=+p.value;});return o;}
+function offs(ms){var p=parts(ms);return Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute)-Math.floor(ms/60000)*60000;}
+function dayKey(ms){var p=parts(ms);return p.year+'-'+('0'+p.month).slice(-2)+'-'+('0'+p.day).slice(-2);}
+function atHour(ms,add,h){var p=parts(ms),u=Date.UTC(p.year,p.month-1,p.day+add,h),t=u-offs(u);return u-offs(t);}
+function hm(ms){var p=parts(Math.round(ms/60000)*60000);return p.hour+':'+('0'+p.minute).slice(-2);}
+function crossings(t0,t1){var out=[],st=600000,a=moonAt(t0).rise;
+  for(var t=t0;t<t1;t+=st){var b=moonAt(t+st).rise;if(a<0!==b<0){var x=t+st*a/(a-b);if(x<t1)out.push({t:x,up:b>=0});}a=b;}return out;}
+function nextPhase(from,deg){var st=21600000,f=function(t){return mod(sky(t).elong-deg+180,360)-180;},a=f(from);
+  for(var t=from;t<from+31*86400000;t+=st){var b=f(t+st);if(a<0&&b>=0&&b-a<90){var lo=t,hi=t+st;for(var i=0;i<24;i++){var m=(lo+hi)/2;if(f(m)<0)lo=m;else hi=m;}return hi;}a=b;}return null;}
+function phaseName(ms){var a=atHour(ms,0,0),b=atHour(ms,1,0),n=['Neumond','Zunehmender Halbmond','Vollmond','Abnehmender Halbmond'];
+  for(var i=0;i<4;i++){var p=nextPhase(a-1,i*90);if(p!==null&&p<b)return n[i];}
+  var e=sky(ms).elong;return e<90?'Zunehmende Sichel':e<180?'Zunehmender Mond':e<270?'Abnehmender Mond':'Abnehmende Sichel';}
+/* Fragen: q = Frage, o = Antworten (die erste ist richtig, gemischt wird später), e = Erklärung */
+var QUIZ={
+reise:[
+{q:'Wie lange braucht die Erde für eine Runde um die Sonne?',o:['Ein Jahr','Einen Tag','Einen Monat','Hundert Jahre'],e:'Eine Runde um die Sonne dauert ein Jahr.'},
+{q:'Warum gibt es Tag und Nacht?',o:['Die Erde dreht sich um sich selbst','Die Sonne geht nachts aus','Der Mond verdeckt die Sonne','Die Sonne kreist um die Erde'],e:'Die Seite, die gerade zur Sonne zeigt, hat Tag.'},
+{q:'Was umkreist die Sonne zusammen mit der Erde?',o:['Das Zentrum der Milchstraße','Den Planeten Jupiter','Die Andromeda-Galaxie','Den Mond'],e:'Die Sonne nimmt dabei alle Planeten mit.'},
+{q:'Wie lange braucht die Sonne für eine Runde um die Milchstraße?',o:['Etwa 230 Millionen Jahre','Etwa 230 Jahre','Etwa 230 Tage','Genau ein Jahr'],e:'Eine Runde dauert etwa 230 Millionen Jahre.'},
+{q:'Was machen die Milchstraße und Andromeda?',o:['Sie fliegen aufeinander zu','Sie fliegen auseinander','Sie stehen ganz still','Sie kreisen um die Sonne'],e:'Die beiden Galaxien kommen sich langsam näher.'},
+{q:'Was ist der Große Attraktor?',o:['Eine Gegend im All mit sehr viel Masse','Ein riesiger Stern am Rand der Galaxie','Ein Raumschiff, das Galaxien einsammelt','Ein Planet, der sehr weit weg ist'],e:'Dort ist so viel Masse, dass viele Galaxien in diese Richtung gezogen werden.'},
+{q:'Wie weit fliegt die Erde in einer Sekunde?',o:['30 Kilometer','30 Meter','3 Kilometer','30.000 Kilometer'],e:'Auf ihrer Bahn um die Sonne schafft die Erde 30 Kilometer pro Sekunde.'},
+{q:'Was ist ein Lichtjahr?',o:['Eine Strecke','Eine Zeit','Eine Helligkeit','Ein Geburtstag'],e:'Es ist die Strecke, die Licht in einem Jahr zurücklegt: rund 9,5 Billionen Kilometer.'}],
+mond:[
+{q:'Warum sehen wir immer dieselbe Seite des Mondes?',o:['Er dreht sich pro Runde einmal um sich selbst','Er dreht sich überhaupt nicht','Die Rückseite ist immer im Schatten','Die Erde dreht sich genauso schnell'],e:'Eine Runde um die Erde und eine Drehung um sich selbst dauern gleich lang.'},
+{q:'Was siehst du bei Neumond?',o:['Fast nichts vom Mond','Einen ganz runden Mond','Einen halben Mond','Zwei Monde'],e:'Bei Neumond scheint die Sonne auf die Seite, die von uns weg zeigt.'},
+{q:'Bei uns leuchtet die rechte Seite des Mondes. Was heißt das?',o:['Er nimmt zu','Er nimmt ab','Es ist Neumond','Es wird Sommer'],e:'Auf der Nordhalbkugel gilt: rechts hell heißt zunehmend, links hell heißt abnehmend.'},
+{q:'Wie viel Zeit liegt zwischen zwei Vollmonden?',o:['Etwa 29½ Tage','Etwa 7 Tage','Etwa 100 Tage','Genau ein Jahr'],e:'Daher kommt auch das Wort Monat.'},
+{q:'Wie viele Erden passen zwischen Erde und Mond?',o:['Etwa 30','Etwa 3','Etwa 300','Keine einzige'],e:'Der Mond ist viel weiter weg, als er auf den meisten Bildern aussieht.'},
+{q:'Warum gibt es noch Fußspuren auf dem Mond?',o:['Dort gibt es keinen Wind und keinen Regen','Der Boden ist aus Stein','Jemand passt auf sie auf','Sie sind festgefroren'],e:'Ohne Luft und Wasser verwischt sie fast nichts.'},
+{q:'Was verursacht der Mond auf der Erde?',o:['Ebbe und Flut','Sommer und Winter','Tag und Nacht','Regen und Schnee'],e:'Die Anziehung des Mondes bewegt das Wasser der Meere.'},
+{q:'Woher kommt das Licht des Mondes?',o:['Von der Sonne','Von heißer Lava','Von der Erde','Er leuchtet selbst'],e:'Der Mond wirft das Licht der Sonne zurück.'}],
+sonnensystem:[
+{q:'Welcher Planet ist der größte?',o:['Jupiter','Saturn','Erde','Neptun'],e:'Elf Erden passen nebeneinander über den Jupiter.'},
+{q:'Welcher Planet ist am heißesten?',o:['Venus','Merkur','Mars','Jupiter'],e:'Die dicke Luft der Venus hält die Wärme fest. Darum ist sie heißer als Merkur, obwohl der näher an der Sonne ist.'},
+{q:'Warum gibt es Sommer und Winter?',o:['Die Erdachse steht schief','Die Erde ist im Sommer näher an der Sonne','Die Sonne wird im Winter kälter','Der Mond kühlt die Erde'],e:'Im Sommer ist unsere Hälfte der Erde zur Sonne geneigt.'},
+{q:'Was ist auf der Venus besonders?',o:['Eine Drehung dauert länger als ihr Jahr','Sie hat riesige Eisringe','Sie hat die meisten Monde','Es gibt dort Meere aus Wasser'],e:'Für eine Drehung braucht sie 243 Tage, für eine Runde um die Sonne nur 225.'},
+{q:'Welcher Planet hat die meisten bekannten Monde?',o:['Saturn','Erde','Mars','Merkur'],e:'Bei Saturn kennt man über 290 Monde, und es werden immer mehr gefunden.'},
+{q:'Warum wärst du auf dem Mars jünger?',o:['Ein Marsjahr dauert fast zwei Erdenjahre','Auf dem Mars ist es kälter','Der Mars ist kleiner','Dort gibt es keine Uhren'],e:'Der Mars braucht 687 Tage für eine Runde um die Sonne.'},
+{q:'Was ist die Sonne?',o:['Ein Stern','Ein Planet','Ein Mond','Ein Feuer aus Holz'],e:'Sie ist der Stern, der uns am nächsten ist.'},
+{q:'Welcher Planet rollt fast auf der Seite liegend um die Sonne?',o:['Uranus','Mars','Erde','Jupiter'],e:'Die Achse von Uranus ist fast ganz umgekippt.'}],
+loecher:[
+{q:'Was kann aus einem Schwarzen Loch entkommen?',o:['Nicht einmal Licht','Nur sehr schnelle Raketen','Nur Licht','Alles, was leicht ist'],e:'Hinter der Grenze reicht nicht einmal Lichtgeschwindigkeit.'},
+{q:'Was passiert, wenn die Sonne gegen ein gleich schweres Schwarzes Loch getauscht wird?',o:['Die Erde kreist einfach weiter','Die Erde wird eingesaugt','Die Erde fliegt sofort weg','Die Erde bleibt stehen'],e:'Gleiche Masse heißt gleiche Anziehung. Es würde aber dunkel und eiskalt.'},
+{q:'Wie klein müsste die Erde sein, um ein Schwarzes Loch zu werden?',o:['Wie eine Murmel','Wie ein Haus','Wie der Mond','Wie ein Fußballplatz'],e:'Sie wäre dann nur noch knapp 2 Zentimeter groß.'},
+{q:'Woraus entstehen viele Schwarze Löcher?',o:['Aus riesigen Sternen','Aus Planeten wie der Erde','Aus Kometen','Aus sehr alten Monden'],e:'Am Ende ihres Lebens stürzt das Innere sehr schwerer Sterne zusammen.'},
+{q:'Wird unsere Sonne einmal ein Schwarzes Loch?',o:['Nein, sie ist viel zu leicht','Ja, in hundert Jahren','Ja, nächste Woche','Sie ist schon eines'],e:'Dafür müsste sie viel schwerer sein.'},
+{q:'Was sitzt in der Mitte unserer Milchstraße?',o:['Ein riesiges Schwarzes Loch','Die Sonne','Der Planet Jupiter','Gar nichts'],e:'Es heißt Sagittarius A* und wiegt so viel wie 4 Millionen Sonnen.'},
+{q:'Wie heißt es, wenn etwas beim Hineinfallen lang gezogen wird?',o:['Spaghettisierung','Pizzafizierung','Schwerelosigkeit','Mondfinsternis'],e:'Das Wort benutzen auch echte Forschende.'},
+{q:'Wann wurde das erste Foto eines Schwarzen Lochs gezeigt?',o:['2019','1969','1819','2006'],e:'Dafür haben Teleskope auf der ganzen Erde zusammengearbeitet.'}],
+universum:[
+{q:'Wie alt ist das Universum?',o:['13,8 Milliarden Jahre','2.026 Jahre','65 Millionen Jahre','Eine Million Jahre'],e:'So lange ist der Urknall her.'},
+{q:'Wie alt ist das Sonnenlicht, das du gerade siehst?',o:['Gut 8 Minuten','Eine Sekunde','Ein Tag','Ein Jahr'],e:'So lange braucht das Licht von der Sonne bis zu uns.'},
+{q:'Was ist größer?',o:['Die Milchstraße','Das Sonnensystem','Die Sonne','Der Jupiter'],e:'In der Milchstraße gibt es mindestens 100 Milliarden Sterne.'},
+{q:'Was passiert mit dem Universum?',o:['Es dehnt sich aus','Es schrumpft','Es bleibt immer gleich','Es dreht sich um die Erde'],e:'Der Raum zwischen weit entfernten Galaxien wird immer größer.'},
+{q:'Wie weit ist der nächste Stern nach der Sonne weg?',o:['Gut 4 Lichtjahre','4 Kilometer','4 Lichtsekunden','4 Millionen Lichtjahre'],e:'Er heißt Proxima Centauri.'},
+{q:'Warum sehen wir Andromeda so, wie sie früher war?',o:['Ihr Licht war lange unterwegs','Unsere Fernrohre sind zu alt','Dort läuft die Zeit rückwärts','Sie bewegt sich nicht'],e:'Das Licht brauchte 2,5 Millionen Jahre bis zu uns.'},
+{q:'Woher stammt das Eisen in deinem Blut ursprünglich?',o:['Aus Sternen','Vom Mond','Aus dem Meer','Aus Blitzen'],e:'Eisen entsteht in Sternen und wird ins All geschleudert, wenn sie explodieren.'},
+{q:'Was war der Urknall?',o:['Der Beginn der Ausdehnung des Raums','Ein lauter Donner auf der Erde','Der Einschlag eines Kometen','Die Geburt der Sonne'],e:'Es war keine Explosion an einem Ort. Der Raum selbst wurde größer.'}]
+};
+/* ===== Grundlagen ===== */
+var NS='http://www.w3.org/2000/svg',KEY='weltall-v1';
 function $(id){return document.getElementById(id);}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function de(x,d){return x.toLocaleString('de-DE',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
 function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+var STILL=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+var DB={best:{},moon:{}};
+try{var raw=JSON.parse(localStorage.getItem(KEY));if(raw&&typeof raw==='object'){DB.best=raw.best||{};DB.moon=raw.moon||{};}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}}
+function rows(box,list){box.textContent='';list.forEach(function(r){var d=el('div','row');d.appendChild(el('span',null,r[0]));d.appendChild(el('strong',null,r[1]));box.appendChild(d);});}
+function press(ids,on){ids.forEach(function(i){$(i).setAttribute('aria-pressed',i===on?'true':'false');});}
+function fit(c){var w=c.clientWidth;if(!w)return null;var k=Math.min(2,window.devicePixelRatio||1),W=Math.round(w*k),H=Math.round(w*.75*k);
+  if(c.width!==W||c.height!==H){c.width=W;c.height=H;}var x=c.getContext('2d');x.setTransform(W/400,0,0,W/400,0,0);x.clearRect(0,0,400,300);return x;}
+function disc(x,cx,cy,r,f){x.beginPath();x.arc(cx,cy,Math.max(0,r),0,7);x.fillStyle=f;x.fill();}
+function text(x,s,cx,cy,size,col,al){x.font='600 '+(size||16)+'px -apple-system,"Helvetica Neue",Arial,sans-serif';x.textAlign=al||'center';x.textBaseline='middle';x.fillStyle=col||'#F4F1FF';x.fillText(s,cx,cy);}
+var STARS=(function(){var r=rng(5),a=[];for(var i=0;i<70;i++)a.push([r()*400,r()*300,.4+r()*.8,.15+r()*.45]);return a;})();
+function sky0(x){STARS.forEach(function(s){x.globalAlpha=s[3];disc(x,s[0],s[1],s[2],'#fff');});x.globalAlpha=1;}
 
+/* ===== Unsere Reise ===== */
 var STAGES=[
   null,
   {h:'Die Erde läuft um die Sonne',
@@ -222,36 +475,17 @@ var STAGES=[
    f:[['Gewusst?','Seit die ersten Dinosaurier lebten, hat die Sonne erst ungefähr eine Runde geschafft.'],
       ['Spiralarme sind wie ein Stau','Die Arme sind Stellen, an denen die Sterne dichter beieinander sind, wie Autos im Stau. Die Sterne fahren in den Stau hinein und wieder heraus, aber alle fahren in dieselbe Richtung. Unsere Sonne ist ungefähr genauso schnell wie die Arme.']],
    a:'Die Sonne mit der Erde läuft um das Zentrum der Milchstraße.'},
-  {h:'Alles zusammen fliegt zum Großen Attraktor',
+  {h:'Alles zusammen zieht es zum Großen Attraktor',
    p:'Andromeda ist unsere Nachbar-Galaxie, 2,5 Millionen Lichtjahre entfernt. Sie und die Milchstraße fliegen langsam aufeinander zu. Gleichzeitig zieht der Große Attraktor beide an: eine riesige Gegend im Weltall mit ungefähr so viel Masse wie zehntausend Milchstraßen.',
-   t:[['Weg bis zum Ziel','rund 200 Mio. Lichtjahre'],['Tempo','rund 600 km pro Sekunde']],
+   t:[['Entfernung','rund 200 Mio. Lichtjahre'],['Tempo','rund 600 km pro Sekunde']],
    f:[['Wort-Erklärung','Ein Lichtjahr ist die Strecke, die Licht in einem Jahr schafft: rund 9,5 Billionen Kilometer.'],
       ['Wie groß ist er?','Die Milchstraße ist etwa 100.000 Lichtjahre breit. Der Große Attraktor erstreckt sich über hunderte Millionen Lichtjahre. Sehen können wir ihn kaum, weil unsere eigene Milchstraße im Weg liegt. Man erkennt ihn daran, wie sich die Galaxien bewegen.'],
+      ['Kommen wir dort an?','Wahrscheinlich nie. Der Raum dehnt sich aus, und deshalb wird der Abstand trotzdem größer. Es ist wie Schwimmen gegen eine starke Strömung.'],
       ['Keine Angst','Falls Andromeda und die Milchstraße überhaupt zusammenstoßen, dauert das noch mehrere Milliarden Jahre.']],
    a:'Die Milchstraße und Andromeda fliegen aufeinander zu und gemeinsam auf den Großen Attraktor zu.'}
 ];
 
-var QZ=[
-  {q:'Wie lange braucht die Erde für eine Runde um die Sonne?',
-   o:['Einen Tag','Einen Monat','Ein Jahr','Hundert Jahre'],a:2,
-   e:'Eine Runde um die Sonne dauert ein Jahr.'},
-  {q:'Was umkreist die Sonne zusammen mit der Erde?',
-   o:['Den Mond','Das Zentrum der Milchstraße','Den Planeten Jupiter','Die Andromeda-Galaxie'],a:1,
-   e:'Die Sonne kreist um das Zentrum der Milchstraße und nimmt alle Planeten mit.'},
-  {q:'Wie lange braucht die Sonne für eine Runde um die Milchstraße?',
-   o:['Etwa 230 Millionen Jahre','Etwa 230 Jahre','Genau ein Jahr','Etwa 230 Tage'],a:0,
-   e:'Eine Runde dauert etwa 230 Millionen Jahre.'},
-  {q:'Was machen die Milchstraße und Andromeda?',
-   o:['Sie fliegen auseinander','Sie fliegen aufeinander zu','Sie stehen ganz still','Sie sind gleich weit weg'],a:1,
-   e:'Die beiden Galaxien kommen sich langsam näher.'},
-  {q:'Was ist der Große Attraktor?',
-   o:['Ein riesiger Stern am Rand der Galaxie','Ein Raumschiff, das Galaxien einsammelt','Eine Gegend im All mit sehr viel Masse','Ein Planet hinter dem Mond, ganz weit weg'],a:2,
-   e:'Dort sitzt unvorstellbar viel Masse. Ihre Anziehung zieht viele Galaxien an, auch unsere.'}
-];
-
-var S={stage:1,qi:0,score:0,picked:null};
-var playing=true,tAcc=0,last=0,dots=[];
-
+var S={stage:1},playing=!STILL,tAcc=0,dots=[];
 function galaxy(parent,cx,cy,R,n,arms,seed,sx,sy,rot,dotR){
   var r=rng(seed),g=document.createElementNS(NS,'g');
   g.setAttribute('transform','translate('+cx+','+cy+') rotate('+rot+') scale('+sx+','+sy+')');
@@ -307,10 +541,10 @@ function setEarth(E,spinDeg,sx,sy,ex,ey){
 }
 function buildScene(){
   var r=rng(5),st=$('stars');
-  for(var i=0;i<70;i++){
+  for(var i=0;i<110;i++){
     var c=document.createElementNS(NS,'circle');
     c.setAttribute('cx',(r()*680).toFixed(0));
-    c.setAttribute('cy',(r()*380).toFixed(0));
+    c.setAttribute('cy',(r()*510-65).toFixed(0));
     c.setAttribute('r',(0.7+r()*0.9).toFixed(1));
     c.setAttribute('fill','#FFFFFF');
     c.setAttribute('opacity',(0.15+r()*0.4).toFixed(2));
@@ -384,103 +618,224 @@ function render(t){
   }
 }
 
-function frame(now){
-  if(!last)last=now;
-  var dt=Math.min(0.1,(now-last)/1000);
-  last=now;
-  if(playing)tAcc+=dt;
-  render(tAcc);
-  requestAnimationFrame(frame);
-}
 
-function setStage(n){
-  S.stage=n;
-  var d=STAGES[n];
-  for(var i=1;i<=3;i++){
-    $('s'+i).style.display=(i===n)?'':'none';
-    $('b'+i).setAttribute('aria-pressed',i===n?'true':'false');
-  }
-  $('sv').setAttribute('aria-label',d.a);
-  $('sh').textContent=d.h;
-  $('sp').textContent=d.p;
-  var tl=$('tiles');tl.textContent='';
-  d.t.forEach(function(x){var b=el('div','tile');b.appendChild(el('span',null,x[0]));b.appendChild(el('strong',null,x[1]));tl.appendChild(b);});
-  var fx=$('facts');fx.textContent='';
-  d.f.forEach(function(f){
-    var p=el('p','fact');
-    p.appendChild(el('b',null,f[0]));
-    p.appendChild(document.createTextNode(f[1]));
-    fx.appendChild(p);
-  });
-  render(tAcc);
-}
+var BOX=['','110 8 460 345','168 3 500 375','0 -65 680 510'],CAP=['','Hell ist Tag, dunkel ist Nacht','Milchstraße von oben, Skizze','Skizze, Abstände stark verkürzt'];
+function setStage(n){S.stage=n;var d=STAGES[n];for(var i=1;i<=3;i++)$('s'+i).style.display=i===n?'':'none';press(['b1','b2','b3'],'b'+n);
+  $('sv').setAttribute('viewBox',BOX[n]);$('sv').setAttribute('aria-label',d.a);$('cap').textContent=CAP[n];$('sh').textContent=d.h;$('sp').textContent=d.p;rows($('tiles'),d.t);
+  var f=$('facts');f.textContent='';d.f.forEach(function(q){var p=el('div','fact');p.appendChild(el('b',null,q[0]));p.appendChild(document.createTextNode(q[1]));f.appendChild(p);});render(tAcc);}
+function reiseTick(dt){if(playing)tAcc+=dt;render(tAcc);}
+function initReise(){buildScene();setStage(1);[1,2,3].forEach(function(n){$('b'+n).onclick=function(){setStage(n);};});$('pp').textContent=playing?'Pause':'Weiter';$('pp').onclick=function(){playing=!playing;this.textContent=playing?'Pause':'Weiter';};}
 
-function renderQuiz(){
-  var box=$('qbox');box.textContent='';
-  var N=QZ.length;
-  if(S.qi>=N){
-    box.appendChild(el('p','qmeta','Geschafft'));
-    box.appendChild(el('h3',null,S.score+' von '+N+' richtig'));
-    box.appendChild(el('div','stars',new Array(S.score+1).join('★')+new Array(N-S.score+1).join('☆')));
-    var msg=S.score===N?'Weltraum-Profi! Du hast alles gewusst.':(S.score>=3?'Stark! Du kennst dich schon richtig gut aus.':'Schau dir die Reise oben noch einmal an und versuche es nochmal.');
-    box.appendChild(el('p','fb',msg));
-    var again=el('button','go','Nochmal spielen');again.type='button';
-    again.onclick=function(){S.qi=0;S.score=0;S.picked=null;renderQuiz();};
-    box.appendChild(again);
-    return;
-  }
-  var q=QZ[S.qi];
-  box.appendChild(el('p','qmeta','Frage '+(S.qi+1)+' von '+N));
-  box.appendChild(el('h3',null,q.q));
-  var list=el('div','opts');
-  q.o.forEach(function(t,i){
-    var b=el('button','opt');b.type='button';
-    b.appendChild(el('span',null,t));
-    if(S.picked!==null){
-      b.disabled=true;
-      if(i===q.a){b.classList.add('right');b.appendChild(el('span','tag','Richtig'));}
-      else if(i===S.picked){b.classList.add('wrong');b.appendChild(el('span','tag','Nicht ganz'));}
-    }else{
-      b.onclick=function(){S.picked=i;if(i===q.a)S.score++;renderQuiz();};
-    }
-    list.appendChild(b);
-  });
-  box.appendChild(list);
-  if(S.picked!==null){
-    box.appendChild(el('p','fb',(S.picked===q.a?'Richtig! ':'Nicht ganz. ')+q.e));
-    var nx=el('button','go',S.qi===N-1?'Ergebnis zeigen':'Nächste Frage');nx.type='button';
-    nx.onclick=function(){S.qi++;S.picked=null;renderQuiz();};
-    box.appendChild(nx);
-    nx.focus({preventScroll:true});
-  }
-}
+/* ===== Mondbild: elong = Winkel zur Sonne, 0 Neumond, 180 Vollmond ===== */
+function moonShape(e,r){
+  e=mod(e,360);var c=Math.cos(e*RAD),rx=(Math.abs(c)*r).toFixed(2),wax=e<180;
+  var lit='M0,'+(-r)+'A'+r+','+r+' 0 0 1 0,'+r+'A'+rx+','+r+' 0 0 '+(c>0?0:1)+' 0,'+(-r)+'Z';
+  var id='mc'+(moonShape.n=(moonShape.n||0)+1);
+  return '<circle r="'+r+'" fill="#23263F"/><clipPath id="'+id+'"><path d="'+lit+'"'+(wax?'':' transform="scale(-1,1)"')+'/></clipPath><g clip-path="url(#'+id+')"><circle r="'+r+'" fill="#F1EEE3"/><g fill="#C9C5B8" transform="scale('+r/50+')"><ellipse cx="-20" cy="-18" rx="15" ry="13"/><ellipse cx="9" cy="-20" rx="10" ry="8"/><ellipse cx="21" cy="-6" rx="10" ry="8"/><ellipse cx="-29" cy="6" rx="11" ry="17"/><ellipse cx="-12" cy="21" rx="10" ry="7"/><ellipse cx="32" cy="8" rx="5" ry="7"/></g></g>';}
+function moonSvg(e,label){return '<svg viewBox="-52 -52 104 104" '+(label?'role="img" aria-label="'+label+'"':'aria-hidden="true"')+'>'+moonShape(e,50)+'</svg>';}
+var WIND=['Norden','Nordosten','Osten','Südosten','Süden','Südwesten','Westen','Nordwesten'];
+function dirName(az){return WIND[Math.round(az/45)%8];}
+function fists(alt){var n=Math.max(1,Math.round(alt/10));return n===1?'eine Faust':n+' Fäuste';}
+function tonight(now){
+  var s=sky(atHour(now,0,18));if(s.illum<.02)return{short:'Gerade nicht zu sehen',long:'Um Neumond herum ist der Mond unsichtbar. Dafür sieht man nachts besonders viele Sterne.'};
+  var slots=[17,18,19,20,21,22].map(function(h){return[atHour(now,0,h),'Heute Abend um '+h+' Uhr'];}).concat([6,7,8].map(function(h){return[atHour(now,1,h),'Morgen früh um '+h+' Uhr'];}));
+  for(var i=0;i<slots.length;i++){var t=slots[i][0];if(t<now-1800000)continue;var m=moonAt(t);if(m.alt>10&&sunAlt(t)<2)
+    return{short:slots[i][1]+' im '+dirName(m.az),long:slots[i][1]+': Schau nach '+dirName(m.az)+'. Der Mond steht dann etwa '+fists(m.alt)+' über dem Horizont. Streck dazu den Arm aus: Eine Faust ist ungefähr 10 Grad hoch. Häuser und Hügel können ihn verdecken.'};}
+  for(var h=0;h<24;h++){var q=atHour(now,0,0)+(h+.5)*3600000;if(q>now){var k=moonAt(q);if(k.alt>15&&sunAlt(q)>2)return{short:'Tagsüber gegen '+parts(q).hour+' Uhr',long:'Heute siehst du den Mond am besten am Tag, gegen '+parts(q).hour+' Uhr im '+dirName(k.az)+'. Er ist dann blass, aber da. Schau dabei nie direkt in die Sonne.'};}}
+  return{short:'Heute schwer zu sehen',long:'Heute steht der Mond zu guten Zeiten zu tief oder ist noch nicht aufgegangen. Probier es morgen wieder.'};}
+var KIND=[['Gar nichts',0],['Schmale Sichel',45],['Halber Mond',90],['Fast voll',135],['Ganz rund',180]];
+function kindOf(i){return i<.02?0:i<.33?1:i<.67?2:i<.965?3:4;}
+var moonDay='';
+function moonPage(){
+  var now=Date.now(),m=moonAt(now),name=phaseName(now),dk=dayKey(now);
+  $('nowMoon').innerHTML=moonSvg(m.elong,name);$('nowPhase').textContent=name;
+  $('nowSub').textContent=Math.round(m.illum*100)+' % beleuchtet. '+(m.rise>0?'Er steht gerade am Himmel, Richtung '+dirName(m.az)+'.':'Er ist gerade unter dem Horizont.');
+  var w=$('week');w.textContent='';for(var i=0;i<7;i++){var t=atHour(now,i,20),d=el('div');d.appendChild(el('span',null,i===0?'Heute':new Intl.DateTimeFormat('de-DE',{weekday:'short',timeZone:ORT.tz}).format(t)));var s=el('span');s.innerHTML=moonSvg(sky(t).elong);d.appendChild(s);w.appendChild(d);}
+  var c=crossings(atHour(now,0,0),atHour(now,1,0)),up=c.filter(function(x){return x.up;})[0],dn=c.filter(function(x){return !x.up;})[0];
+  var fmt=new Intl.DateTimeFormat('de-DE',{weekday:'short',day:'numeric',month:'long',timeZone:ORT.tz});
+  var a={t:up&&up.t,r:['Geht auf',up?hm(up.t)+' Uhr':'heute nicht']},b={t:dn&&dn.t,r:['Geht unter',dn?hm(dn.t)+' Uhr':'heute nicht']};
+  var list=(b.t&&a.t&&b.t<a.t)?[b.r,a.r]:[a.r,b.r];
+  var full=nextPhase(now,180),neu=nextPhase(now,0);
+  rows($('nowRows'),list.concat([['Entfernung jetzt',de(Math.round(m.dist/100)*100)+' km'],['Nächster Vollmond',fmt.format(full)],['Nächster Neumond',fmt.format(neu)]]));
+  var sup=(Math.abs(full-now)<43200000||name==='Vollmond')&&m.dist<360000;
+  $('tip').textContent=tonight(now).long+(sup?' Heute ist der Mond der Erde besonders nah. Das nennt man Supermond.':'');
+  var p=$('pick');p.textContent='';KIND.forEach(function(k,i){var b=el('button');b.type='button';b.innerHTML=moonSvg(m.elong>180&&i>0&&i<4?360-k[1]:k[1])+'<span>'+k[0]+'</span>';b.setAttribute('aria-pressed',DB.moon[dk]===i?'true':'false');b.onclick=function(){DB.moon[dk]=i;save();moonPage();};p.appendChild(b);});
+  var sel=DB.moon[dk],o=$('pickOut');
+  if(sel===undefined)o.textContent='';
+  else{var lo=kindOf(Math.max(0,m.illum-.06)),hi=kindOf(Math.min(1,m.illum+.06)),pc=Math.round(m.illum*100)+' %';
+    if(sel>=lo&&sel<=hi)o.textContent='Passt genau! Berechnet sind '+pc+' beleuchtet: '+name+'.';
+    else if(sel===0)o.textContent='Vielleicht sind Wolken davor, oder er steht gerade nicht am Himmel. Berechnet sind '+pc+' beleuchtet.';
+    else o.textContent='Schau noch einmal genau hin. Berechnet sind '+pc+' beleuchtet: '+name+'.';}
+  var n=Object.keys(DB.moon).length;$('log').textContent=n?'Dein Mondtagebuch: an '+n+(n===1?' Tag':' Tagen')+' nachgeschaut.':'Jeder Tag, an dem du nachschaust, zählt für dein Mondtagebuch.';
+  moonDay=dk;}
+function moonModel(){
+  var d=+$('mday').value,e=d/29.5306*360,a=-e*RAD,x=150+88*Math.cos(a),y=150+88*Math.sin(a);
+  /* Sonne steht links: Neumond links, Mond läuft von Norden gesehen gegen den Uhrzeigersinn */
+  x=150-88*Math.cos(e*RAD);y=150+88*Math.sin(e*RAD);
+  $('orbMoon').setAttribute('transform','translate('+x.toFixed(1)+','+y.toFixed(1)+')');
+  var ang=Math.atan2(150-y,150-x);$('orbDot').setAttribute('cx',(10.5*Math.cos(ang)).toFixed(1));$('orbDot').setAttribute('cy',(10.5*Math.sin(ang)).toFixed(1));
+  $('seenMoon').innerHTML=moonShape(e,54);
+  var n=d<.8||d>28.7?'Neumond':d<6.6?'Zunehmende Sichel':d<8.2?'Halbmond (zunehmend)':d<14?'Zunehmender Mond':d<15.6?'Vollmond':d<21.4?'Abnehmender Mond':d<23?'Halbmond (abnehmend)':'Abnehmende Sichel';
+  $('mname').textContent=n;$('mout').textContent='Tag '+Math.floor(d);}
 
-function setPlaying(on){
-  playing=on;
-  $('pp').textContent=on?'Pause':'Weiter';
-}
+/* ===== Sonnensystem ===== */
+/* Name, Farbe, km, Mio km, Tage Umlauf, Jahr, Tag, Temperatur, Monde, Text */
+var PL=[
+['Merkur','#B9AFA5',4879,58,87.97,'88 Tage','176 Erdentage','im Schnitt 167 °C','keine','Der kleinste und schnellste. Von einem Sonnenaufgang bis zum nächsten vergehen dort zwei Merkurjahre.'],
+['Venus','#E8C27A',12104,108,224.7,'225 Tage','117 Erdentage','im Schnitt 464 °C','keine','Der heißeste Planet, heiß genug, um Blei zu schmelzen. Venus dreht sich so langsam, dass eine Drehung (243 Tage) länger dauert als ihr Jahr.'],
+['Erde','#3B8EEB',12756,150,365.25,'365 Tage','24 Stunden','im Schnitt 15 °C','1','Der einzige Ort, von dem wir wissen, dass es dort Leben gibt. Zwei Drittel sind von Meer bedeckt.'],
+['Mars','#D8693E',6792,228,686.98,'687 Tage','24 Stunden 40 Minuten','im Schnitt −65 °C','2','Der rote Planet. Sein Staub ist voller Rost. Dort steht der höchste Vulkan im Sonnensystem, mehr als doppelt so hoch wie der Mount Everest.'],
+['Jupiter','#D9A877',142984,779,4332.6,'fast 12 Jahre','10 Stunden','außen −110 °C','über 110','Der größte. Sein roter Fleck ist ein Sturm, der größer ist als die Erde. Einen festen Boden zum Stehen gibt es nicht.'],
+['Saturn','#E6CF98',120536,1432,10759,'29 Jahre','knapp 11 Stunden','außen −140 °C','über 290','Seine Ringe bestehen aus Eis und Gestein, vom Staubkorn bis zum Haus.'],
+['Uranus','#9ADBE0',51118,2867,30689,'84 Jahre','17 Stunden','außen −195 °C','29','Er liegt fast auf der Seite und rollt so um die Sonne. Ein Sommer dauert dort 21 Jahre.'],
+['Neptun','#4F74E3',49528,4515,60190,'165 Jahre','16 Stunden','außen −200 °C','16','Der fernste Planet. Dort toben die schnellsten Winde, die man im Sonnensystem kennt.']];
+var MOONS=['','','einfach Mond','Phobos und Deimos','Ganymed, Europa, Io','Titan, Enceladus, Mimas','Titania, Oberon, Miranda','Triton, Proteus, Nereid'];
+var ORB=[24,36,49,62,83,104,124,143],PR=[2.6,4,4.3,3.3,8.5,7.5,5.6,5.4],pSel=2,solT=3,PHI0=[1,2.4,.3,4,5.2,.9,3.1,2];
+function pPos(i){var a=PHI0[i]+solT*2*Math.PI/10*365.25/PL[i][4];return[200+ORB[i]*1.3*Math.cos(a),150-ORB[i]*Math.sin(a)*.98];}
+function drawSol(dt){solT+=dt;var x=fit($('cSol'));if(!x)return;sky0(x);
+  PL.forEach(function(p,i){x.beginPath();x.ellipse(200,150,ORB[i]*1.3,ORB[i]*.98,0,0,7);x.lineWidth=i===pSel?1.6:.8;x.strokeStyle=i===pSel?'rgba(255,255,255,.7)':'rgba(255,255,255,.2)';x.stroke();});
+  disc(x,200,150,12,'#FFC83D');
+  PL.forEach(function(p,i){var q=pPos(i);if(i===5){x.beginPath();x.ellipse(q[0],q[1],14,4.5,-.35,0,7);x.lineWidth=2.4;x.strokeStyle='#C9B27C';x.stroke();}disc(x,q[0],q[1],PR[i],p[1]);
+    if(i===pSel){x.beginPath();x.arc(q[0],q[1],PR[i]+5,0,7);x.lineWidth=1.6;x.strokeStyle='#fff';x.stroke();var lx=Math.max(34,Math.min(366,q[0])),ly=q[1]-PR[i]-16;if(ly<10)ly=q[1]+PR[i]+18;x.lineWidth=4;x.strokeStyle='#080B22';x.font='600 16px -apple-system,Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';x.strokeText(p[0],lx,ly);text(x,p[0],lx,ly,16);}});}
+function setPlanet(i){pSel=i;var p=PL[i];Array.prototype.forEach.call($('chips').children,function(b,k){b.setAttribute('aria-pressed',k===i?'true':'false');});
+  $('pn').textContent=p[0];$('pt').textContent=p[9];
+  var f=p[2]/12756,R=f>=1?48:48*f,E=f>=1?48/f:48,s;
+  if(i===2)s='<circle cx="75" cy="52" r="40" fill="#3B8EEB"/><text x="75" y="110" text-anchor="middle">Erde</text>';
+  else{var cx=f>=1?52:108;s='<circle cx="'+cx+'" cy="52" r="'+R.toFixed(1)+'" fill="'+p[1]+'"/>'+(i===5?'<ellipse cx="'+cx+'" cy="52" rx="51" ry="12" fill="none" stroke="#C9B27C" stroke-width="4" opacity=".9"/>':'')+'<circle cx="'+(f>=1?(E>30?140-E*.55:128):50)+'" cy="52" r="'+E.toFixed(1)+'" fill="#3B8EEB"/><text x="'+(f>=1?46:108)+'" y="112" text-anchor="middle">'+p[0]+'</text><text x="'+(f>=1?122:46)+'" y="112" text-anchor="middle">Erde</text>';
+    if(f<1){s='<circle cx="42" cy="54" r="38" fill="#3B8EEB"/><circle cx="'+(116)+'" cy="54" r="'+(38*f*(f>.9?.84/.95:1)).toFixed(1)+'" fill="'+p[1]+'"/><text x="42" y="112" text-anchor="middle">Erde</text><text x="114" y="112" text-anchor="middle">'+p[0]+'</text>';if(f>.9)s='<circle cx="38" cy="54" r="34" fill="#3B8EEB"/><circle cx="112" cy="54" r="'+(34*f).toFixed(1)+'" fill="'+p[1]+'"/><text x="38" y="108" text-anchor="middle">Erde</text><text x="112" y="108" text-anchor="middle">'+p[0]+'</text>';}}
+  $('psize').innerHTML='<g font-family="-apple-system,Arial,sans-serif" font-size="13" fill="#F4F1FF">'+s+'</g>';
+  rows($('prows'),[['Durchmesser',de(p[2])+' km'],['Abstand zur Sonne',p[3]<1000?de(p[3])+' Mio. km':de(p[3]/1000,1)+' Mrd. km'],['Ein Jahr dauert',p[5]],['Von Mittag bis Mittag',p[6]],['Temperatur',p[7]],['Bekannte Monde',p[8]]].concat(MOONS[i]?[[i===2?'Er heißt':i===3?'Sie heißen':'Die bekanntesten',MOONS[i]]]:[]));}
+function ages(){var a=+$('age1').value;$('age1o').textContent=a+' Jahre';
+  rows($('ages'),PL.filter(function(p){return p[0]!=='Erde';}).map(function(p){var v=a*365.25/p[4];return[p[0],de(v,v<10?1:0)+(v.toFixed(1)==='1.0'?' Jahr':' Jahre')];}));}
+function season(m){press(['jun','dez'],m);var j=m==='jun',cx=j?60:340,tilt=23.4;
+  /* Achse oben nach rechts geneigt, bleibt im ganzen Jahr gleich ausgerichtet */
+  $('season').innerHTML='<g transform="translate('+cx+' 105)"><circle r="38" fill="#3B8EEB"/><g transform="rotate('+tilt+')"><path d="M-38 0A38 38 0 0 1 38 0z" fill="#4CC27A" opacity=".55"/><path d="M0-54V54" stroke="#fff" stroke-width="2"/><path d="M-38 0H38" stroke="#fff" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="'+(j?25.6:-25.6)+'" cy="-28" r="4.5" fill="#FF4D6D" stroke="#fff" stroke-width="1.5"/></g><path d="'+(j?'M0-38A38 38 0 0 0 0 38z':'M0-38A38 38 0 0 1 0 38z')+'" fill="#020414" opacity=".6"/></g><g font-family="-apple-system,Arial,sans-serif" font-size="16" fill="#C3C6EA" text-anchor="middle"><text x="200" y="196">Roter Punkt: wir</text></g>';
+  $('seasonT').textContent=j?'Im Juni ist unsere Hälfte der Erde zur Sonne geneigt. Die Sonne steht hoch, die Tage sind lang, und es wird warm. Dabei ist die Erde dann sogar weiter von der Sonne weg als im Winter.':'Im Dezember ist unsere Hälfte von der Sonne weg geneigt. Die Sonne steht tief, die Tage sind kurz, und es wird kalt. In Australien ist jetzt Sommer.';}
 
-function start(d){
-  if(d&&typeof d==='object'){
-    if(d.stage>=1&&d.stage<=3)S.stage=d.stage|0;
-    if(d.qi>=0&&d.qi<=QZ.length)S.qi=d.qi|0;
-    if(d.score>=0&&d.score<=QZ.length)S.score=d.score|0;
-    if(d.picked===null||(d.picked>=0&&d.picked<=3))S.picked=(d.picked===undefined?null:d.picked);
-  }
-  buildScene();
-  setPlaying(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches));
-  setStage(S.stage);
-  renderQuiz();
-  $('b1').onclick=function(){setStage(1);};
-  $('b2').onclick=function(){setStage(2);};
-  $('b3').onclick=function(){setStage(3);};
-  $('pp').onclick=function(){setPlaying(!playing);};
-  requestAnimationFrame(frame);
-}
+/* ===== Schwarze Löcher ===== */
+var hMode='h1',hT=2,isHole=false,DUST=(function(){var r=rng(17),a=[];for(var i=0;i<520;i++){var q=52+118*Math.pow(r(),1.5);a.push([q,r()*6.283,.7+r()*1.1,r()]);}return a;})(),ray=null;
+function drawHole(dt){hT+=dt;var x=fit($('cHole'));if(!x)return;sky0(x);var i,cx=200,cy=150;
+  if(hMode==='h1'){
+    var P=DUST.map(function(d){var a=d[1]+hT*260/Math.pow(d[0],1.5)*1.4,s=Math.sin(a);return{x:d[0]*Math.cos(a),y:d[0]*s*.2,back:s<0,s:s,r:d[0],z:d[2],c:d[3],v:Math.cos(a+1.57)};});
+    var col=function(p){return p.r<80?'#FFF0CF':p.r<115?'#FFC36B':'#F07A3A';};
+    /* Licht von hinten wird über und unter das Loch gebogen */
+    P.forEach(function(p){if(!p.back)return;var u=p.x/p.r,R=47+(p.r-52)*.22,yy=-Math.sqrt(Math.max(0,1-u*u))*R;x.globalAlpha=.75;disc(x,cx+u*R,cy+yy,p.z,col(p));x.globalAlpha=.28;disc(x,cx+u*(R-4),cy-yy*.94,p.z*.8,col(p));});
+    x.globalAlpha=1;disc(x,cx,cy,41,'#000');x.beginPath();x.arc(cx,cy,42,0,7);x.lineWidth=1.8;x.strokeStyle='#FFE3AE';x.stroke();
+    P.forEach(function(p){if(p.back&&Math.abs(p.x)<48)return;x.globalAlpha=.55+.4*Math.max(0,-p.v);disc(x,cx+p.x,cy+p.y+(p.back?0:4),p.z,col(p));});x.globalAlpha=1;
+  }else if(hMode==='h2'){
+    if(!ray)shoot();var k=6.4;disc(x,cx,cy,2*k,'#000');x.beginPath();x.arc(cx,cy,2*k,0,7);x.lineWidth=2;x.strokeStyle='#FF9F5A';x.stroke();text(x,'Schwarzes Loch',cx,cy+34,15,'#C3C6EA');
+    var n=ray.p.length,h=STILL?n:Math.min(n,Math.floor((hT-ray.t0)*150));x.beginPath();for(i=0;i<h;i++){var q=ray.p[i];if(i)x.lineTo(cx+q[0]*k,cy-q[1]*k);else x.moveTo(cx+q[0]*k,cy-q[1]*k);}x.lineWidth=3;x.strokeStyle='#FFE27A';x.stroke();
+    if(h>0){var e=ray.p[h-1];if(!(ray.cap&&h===n))disc(x,cx+e[0]*k,cy-e[1]*k,5,'#FFF7D6');}
+    x.setLineDash([4,6]);x.beginPath();x.moveTo(0,cy-ray.b*k);x.lineTo(400,cy-ray.b*k);x.lineWidth=1;x.strokeStyle='rgba(255,255,255,.3)';x.stroke();x.setLineDash([]);
+    if(!STILL&&h===n&&hT-ray.t0>n/150+1.6)ray.t0=hT;
+  }else{
+    var a=-hT*.5,ex=cx+112*Math.cos(a),ey=cy+112*Math.sin(a);x.beginPath();x.arc(cx,cy,112,0,7);x.setLineDash([4,6]);x.lineWidth=1.2;x.strokeStyle='rgba(255,255,255,.35)';x.stroke();x.setLineDash([]);
+    if(isHole){disc(x,cx,cy,4,'#000');x.beginPath();x.arc(cx,cy,5,0,7);x.lineWidth=2;x.strokeStyle='#FF9F5A';x.stroke();text(x,'Schwarzes Loch, 1 Sonne schwer',cx,cy+26,15,'#C3C6EA');}else{disc(x,cx,cy,28,'#FFC83D');text(x,'Sonne',cx,cy+44,16);}
+    disc(x,ex,ey,12,isHole?'#1E3550':'#3B8EEB');if(!isHole){x.save();x.beginPath();x.arc(ex,ey,12,0,7);x.clip();x.translate(ex,ey);x.rotate(a);x.fillStyle='rgba(2,4,20,.62)';x.fillRect(0,-13,13,26);x.restore();}
+    text(x,'Erde',ex,ey-22,15);}}
+/* Lichtbahn im Schwarzschild-Feld, Längen in Einheiten der Masse (Grenze bei r = 2) */
+function shoot(){var b=+$('aim').value,X=-32,Y=b,vx=1,vy=0,h2=b*b,p=[],cap=false,ds=.02;
+  for(var i=0;i<9000;i++){var r2=X*X+Y*Y,r=Math.sqrt(r2);if(r<2.02){cap=true;break;}if(i>200&&r>38)break;
+    var acc=function(a,c){var q=Math.pow(a*a+c*c,2.5);return[-3*h2*a/q,-3*h2*c/q];};
+    var A=acc(X,Y),mx=X+vx*ds/2,my=Y+vy*ds/2,wx=vx+A[0]*ds/2,wy=vy+A[1]*ds/2,B=acc(mx,my);X+=wx*ds;Y+=wy*ds;vx+=B[0]*ds;vy+=B[1]*ds;if(i%8===0)p.push([X,Y]);}
+  var ang=Math.abs(Math.atan2(vy,vx))/RAD;ray={p:p,cap:cap,t0:hT,b:b,ang:ang};
+  $('aimo').textContent=cap?'verschluckt':'vorbei';
+  $('aimt').textContent=cap?'Zu nah! Das Licht wird eingefangen und kommt nie wieder heraus.':b<6.6?'Ganz knapp! Das Licht wird stark herumgerissen und fliegt in eine andere Richtung weiter.':b<11?'Das Licht kommt vorbei, aber seine Bahn wird deutlich gebogen.':'Weit genug weg: Das Licht fliegt fast gerade weiter.';}
+function holeMode(m){hMode=m;press(['h1','h2','h3'],m);$('holeA').hidden=m!=='h1';$('holeB').hidden=m!=='h2';$('holeC').hidden=m!=='h3';if(m==='h2')shoot();}
+function swapText(){$('swap').textContent=isHole?'Sonne zurückholen':'Sonne gegen Schwarzes Loch tauschen';$('swapt').textContent=isHole?'Überraschung: Die Erde kreist einfach weiter! Das Schwarze Loch ist genauso schwer wie die Sonne und zieht genauso stark. Dunkel und eiskalt würde es allerdings.':'Was glaubst du: Was passiert mit der Erde? Überlege erst, dann tippe.';}
+var CMP=[[12742,'die echte Erde'],[3475,'der Mond'],[870,'Deutschland von Nord nach Süd'],[60,'eine halbe Stunde Autobahn'],[5,'ein kleiner Ort'],[.33,'der Eiffelturm'],[.1,'ein Fußballplatz'],[.01,'ein Haus'],[.0014,'ein Kind'],[.00022,'ein Fußball'],[.00004,'ein Tischtennisball'],[.0000178,'eine Murmel']];
+function sqD(v){return 12742*Math.pow(.0000178/12742,v/100);}
+function drawSq(){var x=fit($('cSq'));if(!x)return;sky0(x);var v=+$('sq').value,t=v/100,r=104*(1-t)+9*t;
+  if(v>=100){for(var i=0;i<26;i++){var a=i*.2417+hT*.8;x.globalAlpha=.8;disc(x,200+(24+i%5*5)*Math.cos(a*3),150+(24+i%5*5)*.35*Math.sin(a*3),1.8,'#FFC36B');}x.globalAlpha=1;disc(x,200,150,r,'#000');x.beginPath();x.arc(200,150,r+1,0,7);x.lineWidth=2.4;x.strokeStyle='#FFB25C';x.stroke();text(x,'Schwarzes Loch!',200,212,20);return;}
+  x.globalAlpha=.18+.25*t;disc(x,200,150,r+10,'#FFB25C');x.globalAlpha=1;disc(x,200,150,r,'#3B8EEB');x.save();x.beginPath();x.arc(200,150,r,0,7);x.clip();x.fillStyle='#4CC27A';[[-.35,-.3,.42,.28,.3],[.38,.05,.3,.45,-.5],[-.15,.55,.32,.18,.2]].forEach(function(c){x.beginPath();x.ellipse(200+c[0]*r,150+c[1]*r,c[2]*r,c[3]*r,c[4],0,7);x.fill();});x.globalAlpha=t*.75;disc(x,200,150,r,'#FFE9C7');x.restore();x.globalAlpha=1;
+  x.strokeStyle='#FF9F5A';x.lineWidth=3;x.lineCap='round';for(var k=0;k<4;k++){x.save();x.translate(200,150);x.rotate(k*1.5708);x.beginPath();x.moveTo(r+34,0);x.lineTo(r+16,0);x.moveTo(r+22,-6);x.lineTo(r+16,0);x.lineTo(r+22,6);x.stroke();x.restore();}}
+function squeeze(){var v=+$('sq').value,D=sqD(v),best=CMP[0],bd=1e9;CMP.forEach(function(c){var d=Math.abs(Math.log(c[0]/D));if(d<bd){bd=d;best=c;}});
+  $('sqo').textContent=D>=10?de(Math.round(D))+' km':D>=1?de(D,1)+' km':D>=.001?de(Math.round(D*1000))+' m':de(D*1e5,D*1e5<10?1:0)+' cm';
+  $('sqt').textContent=v===0?'Schieb den Regler nach rechts. Die Erde wird kleiner, bleibt aber genauso schwer.':v>=100?'Geschafft! Erst jetzt, mit knapp 2 Zentimetern, wäre die Erde ein Schwarzes Loch. So groß wie eine Murmel und immer noch so schwer wie die ganze Erde. Keine Sorge: In echt gibt es nichts, was die Erde so zusammendrücken könnte.':'Ungefähr so groß wie: '+best[1]+'. Alles noch da, nur viel dichter gepackt. Ein Schwarzes Loch ist es noch nicht.';}
 
-var hot=window.claude&&window.claude.hot;
-if(hot&&hot.snapshot)hot.snapshot(function(){return S;});
-if(hot&&hot.ready)hot.ready(start);else start((hot&&hot.data)||{});
+/* ===== Universum: elf Bilder, jedes liegt im nächsten ===== */
+var GAL=(function(){var r=rng(7),a=[];for(var i=0;i<420;i++){var u=r(),q=.1+.9*u,th=(i%4)*1.5708-3.4*q+(r()-.5)*.6;a.push([q*Math.cos(th),q*Math.sin(th),.35+.6*(1-u)]);}return a;})();
+var WEB=(function(){var r=rng(41),n=[],a=[],i;for(i=0;i<64;i++){var gx=(i%8-3.5)/3.5+(r()-.5)*.2,gy=(Math.floor(i/8)-3.5)/3.5+(r()-.5)*.2;if(gx*gx+gy*gy<1.25)n.push([gx,gy]);}n.forEach(function(p,i){n.map(function(m,j){return[j,Math.hypot(p[0]-m[0],p[1]-m[1])];}).sort(function(a,b){return a[1]-b[1];}).slice(1,4).forEach(function(e){for(var k=0;k<12;k++){var f=r(),m=n[e[0]];a.push([p[0]+(m[0]-p[0])*f+(r()-.5)*.04,p[1]+(m[1]-p[1])*f+(r()-.5)*.04,r()]);}});});return a;})();
+function globe(x,R){disc(x,0,0,R,'#3B8EEB');x.save();x.beginPath();x.arc(0,0,R,0,7);x.clip();x.fillStyle='#4CC27A';[[-.42,-.28,.34,.3,.3],[.2,-.42,.44,.24,-.1],[.25,.25,.24,.42,.1],[-.3,.52,.18,.3,.2]].forEach(function(c){x.beginPath();x.ellipse(c[0]*R,c[1]*R,c[2]*R,c[3]*R,c[4],0,7);x.fill();});x.restore();}
+function spiral(x,R){GAL.forEach(function(g){x.globalAlpha=x.base*g[2];disc(x,g[0]*R,g[1]*R,Math.max(.7,R*.011),'#B5A9FF');});x.globalAlpha=x.base;disc(x,0,0,R*.09,'#EFEAFF');}
+var LV=[
+['Ein Kind','1,40 Meter','Hier geht es los: Das bist du.',function(x,R){disc(x,0,-R*.62,R*.24,'#F2C29B');x.fillStyle='#7A4A2B';x.beginPath();x.arc(0,-R*.68,R*.25,3.14,6.283);x.fill();x.fillStyle='#FF7A59';x.beginPath();x.moveTo(-R*.16,-R*.36);x.lineTo(R*.16,-R*.36);x.lineTo(R*.32,R*.34);x.lineTo(-R*.32,R*.34);x.fill();x.strokeStyle='#F2C29B';x.lineWidth=R*.09;x.lineCap='round';x.beginPath();x.moveTo(-R*.17,-R*.26);x.lineTo(-R*.44,-R*.5);x.moveTo(R*.17,-R*.26);x.lineTo(R*.44,-R*.5);x.moveTo(-R*.12,R*.38);x.lineTo(-R*.12,R*.88);x.moveTo(R*.12,R*.38);x.lineTo(R*.12,R*.88);x.stroke();}],
+['Ein Haus','10 Meter','Etwa siebenmal so hoch wie du.',function(x,R){x.fillStyle='#E9D9B8';x.fillRect(-R*.6,-R*.2,R*1.2,R*.95);x.fillStyle='#B4532F';x.beginPath();x.moveTo(-R*.78,-R*.18);x.lineTo(0,-R*.85);x.lineTo(R*.78,-R*.18);x.fill();x.fillStyle='#5C86B8';x.fillRect(-R*.42,0,R*.26,R*.26);x.fillRect(R*.16,0,R*.26,R*.26);x.fillStyle='#6B4A35';x.fillRect(-R*.12,R*.36,R*.24,R*.39);}],
+['Bei uns','ein paar Kilometer','Unser Ort mit Häusern, Wald und Fluss. Zu Fuß bist du in gut einer Stunde durch.',function(x,R){x.save();x.beginPath();x.arc(0,0,R,0,7);x.clip();x.fillStyle='#3F7F55';x.fillRect(-R,-R,2*R,2*R);x.strokeStyle='#4E9BE8';x.lineWidth=R*.2;x.beginPath();x.moveTo(-R*1.1,R*.75);x.bezierCurveTo(-R*.3,R*.25,R*.3,R*.8,R*1.1,R*.45);x.stroke();x.fillStyle='#F0E3CC';var r=rng(8);for(var i=0;i<46;i++){var a=(r()-.5)*1.7,b=-.12+r()*.34+a*a*.1;x.fillRect(a*R,b*R-R*.02,R*.05,R*.045);}x.fillStyle='#2C6341';for(i=0;i<40;i++){x.beginPath();x.arc((r()-.5)*1.9*R,(-.3-r()*.6)*R,R*.05,0,7);x.fill();}x.restore();}],
+['Die Erde','12.742 Kilometer','Mit dem Flugzeug bräuchtest du etwa zwei Tage einmal rundherum.',function(x,R){globe(x,R);}],
+['Erde und Mond','770.000 Kilometer','So breit ist die Bahn des Mondes. Bis hierher sind Menschen schon geflogen.',function(x,R){x.strokeStyle='rgba(255,255,255,.4)';x.lineWidth=1;x.beginPath();x.arc(0,0,R*.94,0,7);x.stroke();globe(x,Math.max(3,R*.05));disc(x,R*.66,-R*.67,Math.max(2,R*.03),'#E9E7DF');}],
+['Das Sonnensystem','9 Milliarden Kilometer','Licht braucht gut 8 Stunden von einer Seite der Neptunbahn zur anderen.',function(x,R){[.12,.18,.25,.33,.5,.66,.82,.97].forEach(function(f,i){x.strokeStyle='rgba(255,255,255,.3)';x.lineWidth=1;x.beginPath();x.arc(0,0,R*f,0,7);x.stroke();var a=PHI0[i];disc(x,R*f*Math.cos(a),R*f*Math.sin(a),Math.max(1.5,R*.025),PL[i][1]);});disc(x,0,0,R*.06,'#FFC83D');}],
+['Die Nachbarsterne','rund 20 Lichtjahre','Zwischen den Sternen ist fast nur leerer Raum. In diesem Umkreis gibt es nur rund zehn Sternsysteme.',function(x,R){[[0,0,'#FFC83D'],[-.3,.3,'#FFE3AE'],[-.42,-.2,'#FF8A5A'],[.6,.35,'#CFE0FF'],[.25,-.55,'#FF8A5A'],[-.7,.5,'#FF8A5A'],[.75,-.35,'#FFD28A'],[-.15,.8,'#FFF4DC'],[-.8,-.45,'#FF8A5A'],[.35,.75,'#FF8A5A'],[-.3,-.85,'#FFD28A'],[.5,-.05,'#FF8A5A']].forEach(function(s,i){x.globalAlpha=x.base*.3;disc(x,s[0]*R,s[1]*R,R*.055,s[2]);x.globalAlpha=x.base;disc(x,s[0]*R,s[1]*R,R*(i===3?.035:.024),s[2]);});}],
+['Die Milchstraße','100.000 Lichtjahre','Unsere Heimatgalaxie mit mindestens 100 Milliarden Sternen. Unsere Sonne ist einer davon.',function(x,R){spiral(x,R);disc(x,R*.42,R*.3,Math.max(2,R*.025),'#FFC83D');}],
+['Unsere Galaxiengruppe','10 Millionen Lichtjahre','Milchstraße, Andromeda und viele kleine Galaxien gehören zusammen.',function(x,R){x.save();x.translate(-R*.25,R*.12);spiral(x,R*.17);x.restore();x.save();x.translate(R*.3,-R*.25);x.rotate(-.5);x.scale(1,.5);spiral(x,R*.24);x.restore();var r=rng(3);x.globalAlpha=x.base*.8;for(var i=0;i<34;i++){var q=Math.sqrt(r())*.95,t=r()*6.283;disc(x,q*R*Math.cos(t),q*R*Math.sin(t),Math.max(1,R*.013),'#C9C0FF');}x.globalAlpha=x.base;}],
+['Laniakea','500 Millionen Lichtjahre','Unser Superhaufen mit etwa 100.000 Galaxien. Das Wort kommt aus Hawaii und heißt „unermesslicher Himmel“. Hier liegt auch der Große Attraktor.',function(x,R){var r=rng(12);for(var i=0;i<330;i++){var s=i%11,t=s*.571+.2*Math.sin(i),q=Math.pow(r(),.8)*.96,w=t+.5*(1-q)+(r()-.5)*.12;x.globalAlpha=x.base*(.4+.6*(1-q));disc(x,q*R*Math.cos(w),q*R*.8*Math.sin(w),Math.max(.8,R*.011),q<.3?'#FFB199':'#B5A9FF');}x.globalAlpha=x.base;}],
+['Das sichtbare Universum','93 Milliarden Lichtjahre','Weiter können wir nicht sehen. Die Galaxien bilden ein riesiges Netz mit leeren Blasen dazwischen.',function(x,R){WEB.forEach(function(w){if(w[0]*w[0]+w[1]*w[1]>.97)return;x.globalAlpha=x.base*(.35+.6*w[2]);disc(x,w[0]*R,w[1]*R,Math.max(.7,R*.009),w[2]>.8?'#FFE3AE':'#B5A9FF');});x.globalAlpha=x.base;x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=1.5;x.beginPath();x.arc(0,0,R,0,7);x.stroke();}]];
+var zNow=0,zGoal=0,zShown=-1;
+function drawUni(dt){zNow=STILL?zGoal:zNow+(zGoal-zNow)*Math.min(1,dt*7);if(Math.abs(zGoal-zNow)<.002)zNow=zGoal;
+  var x=fit($('cUni'));if(!x)return;sky0(x);
+  for(var i=LV.length-1;i>=0;i--){var k=i-zNow,al=k>0?1-k*1.05:1+k*1.4;if(al<=0)continue;x.save();x.translate(200,150);x.base=Math.min(1,al);x.globalAlpha=x.base;LV[i][3](x,125*Math.pow(7,k*.8));x.restore();}}
+function setZoom(v,smooth){zGoal=Math.max(0,Math.min(10,v));if(!smooth)zNow=zGoal;$('zoom').value=zGoal;var i=Math.round(zGoal);if(i!==zShown){zShown=i;$('zn').textContent=LV[i][0];$('zo').textContent=LV[i][1];$('zt').textContent=LV[i][2];}}
+/* Name, Lichtjahre, Hinweis */
+var ST=[[4.4,'Alpha Centauri','Er steht am Südhimmel, von Deutschland aus sieht man ihn leider nicht.'],[8.6,'Sirius','Das ist der hellste Stern am Nachthimmel. Im Winter findest du ihn abends links unter dem Orion.'],[10.5,'Epsilon Eridani','Ein eher schwacher Stern am Winterhimmel. Mindestens ein Planet kreist um ihn.'],[11.5,'Prokyon','Du findest ihn im Winter abends links oben von Sirius.'],[16.7,'Atair','Er ist einer der drei Sterne im Sommerdreieck.'],[25,'Wega','Sie steht im Sommer fast genau über dir.'],[34,'Pollux','Er ist der hellere der beiden Zwillingssterne.'],[37,'Arktur','Du findest ihn, wenn du den Bogen der Deichsel vom Großen Wagen verlängerst.'],[43,'Capella','Sie ist im Winter abends hoch am Himmel zu sehen.'],[51,'Kastor','Er ist der Nachbar von Pollux in den Zwillingen.'],[65,'Aldebaran','Er ist das rötliche Auge im Sternbild Stier.'],[79,'Regulus','Er ist der hellste Stern im Löwen.']];
+function birthday(){var a=+$('age2').value,b=ST[0];$('age2o').textContent=a+' Jahre';ST.forEach(function(s){if(Math.abs(s[0]-a)<Math.abs(b[0]-a))b=s;});
+  $('star').textContent=b[1]+' ist '+de(b[0],b[0]%1?1:0)+' Lichtjahre weg. Das Licht, das heute bei dir ankommt, ist ungefähr zu der Zeit losgeflogen, als du geboren wurdest. '+b[2];}
+
+/* ===== Quiz ===== */
+function mix(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function quiz(id){var box=$('q-'+id),n=id==='quiz'?10:5,set,i,score,picked;
+  function pool(){if(id!=='quiz')return mix(QUIZ[id]).slice(0,n);var a=[];Object.keys(QUIZ).forEach(function(k){a=a.concat(mix(QUIZ[k]).slice(0,2));});return mix(a);}
+  function begin(){set=pool().map(function(q){return{q:q,o:mix(q.o)};});i=0;score=0;picked=null;draw();}
+  function draw(focus){box.textContent='';
+    if(i>=n){var old=DB.best[id]||0;if(score>old){DB.best[id]=score;save();}
+      box.appendChild(el('p','qmeta','Geschafft'));box.appendChild(el('h3',null,score+' von '+n+' richtig'));
+      var s=el('div','stars',new Array(score+1).join('★')+new Array(n-score+1).join('☆'));s.setAttribute('aria-hidden','true');box.appendChild(s);
+      box.appendChild(el('p','fb',score===n?'Weltraum-Profi! Alles gewusst.':score>=n*.6?'Stark! Du kennst dich schon richtig gut aus.':'Lies oben noch einmal nach und versuch es dann wieder.'));
+      if(old&&score>old)box.appendChild(el('p','fb','Neuer Rekord! Vorher waren es '+old+'.'));
+      var g=el('button','go','Neue Fragen');g.type='button';g.onclick=begin;box.appendChild(g);if(focus)g.focus({preventScroll:true});return;}
+    var c=set[i],ok=c.q.o[0];box.appendChild(el('p','qmeta','Frage '+(i+1)+' von '+n));box.appendChild(el('h3',null,c.q.q));
+    var l=el('div','opts');c.o.forEach(function(t){var b=el('button','opt');b.type='button';b.appendChild(el('span',null,t));
+      if(picked!==null){b.disabled=true;if(t===ok){b.classList.add('right');b.appendChild(el('span','tag','Richtig'));}else if(t===picked){b.classList.add('wrong');b.appendChild(el('span','tag','Leider nein'));}}
+      else b.onclick=function(){picked=t;if(t===ok)score++;draw(true);};l.appendChild(b);});box.appendChild(l);
+    if(picked!==null){var f=el('p','fb',(picked===ok?'Richtig! ':'Nicht ganz. ')+c.q.e);f.setAttribute('role','status');box.appendChild(f);
+      var x=el('button','go',i===n-1?'Ergebnis zeigen':'Nächste Frage');x.type='button';x.onclick=function(){i++;picked=null;draw(true);};box.appendChild(x);x.focus({preventScroll:true});}}
+  begin();}
+
+/* ===== Startseite und Navigation ===== */
+var T=[
+['reise','Unsere Reise','Wie schnell wir gerade fliegen','#0B5FCC','<circle cx="22" cy="22" r="7" fill="#FFC83D"/><ellipse cx="22" cy="22" rx="16" ry="9" fill="none" stroke="#fff" stroke-width="2" transform="rotate(-25 22 22)"/><circle cx="36" cy="15" r="3.6" fill="#fff"/>'],
+['mond','Der Mond','Heute nachschauen und vergleichen','#4B4F63','<path d="M27 8a15 15 0 1 0 9 21A13 13 0 0 1 27 8z" fill="#FFF3C9"/>'],
+['sonnensystem','Unser Sonnensystem','Acht Planeten zum Antippen','#C2570C','<circle cx="22" cy="22" r="9" fill="#FFE0A3"/><ellipse cx="22" cy="22" rx="17" ry="5" fill="none" stroke="#fff" stroke-width="2.6" transform="rotate(-20 22 22)"/>'],
+['loecher','Schwarze Löcher','Drück die Erde zusammen','#1B1030','<circle cx="22" cy="22" r="12" fill="none" stroke="#FFB25C" stroke-width="3"/><path d="M4 24q18 7 36 0" fill="none" stroke="#FFE0A3" stroke-width="3" stroke-linecap="round"/>'],
+['universum','Das Universum','Zoom bis zum Rand','#5B3FC4','<circle cx="22" cy="22" r="3" fill="#fff"/><circle cx="22" cy="22" r="9" fill="none" stroke="#fff" stroke-width="2"/><circle cx="22" cy="22" r="16" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/>'],
+['quiz','Das große Quiz','Zehn Fragen aus allen Themen','#1F7A3D','<path d="M22 7l4.5 9.6 10.5 1.3-7.800 7.200 2.100 10.400L22 30.300 12.700 35.500l2.100-10.400L7 17.900l10.500-1.300z" fill="#fff"/>']];
+function home(){[['topics',T.slice(0,5)],['topics2',T.slice(5)]].forEach(function(g){var b=$(g[0]);b.textContent='';g[1].forEach(function(t){
+    var n=t[0]==='quiz'?10:5,k=DB.best[t[0]],r=el('button','topic');r.type='button';r.innerHTML='<svg class="i" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" fill="'+t[3]+'"/>'+t[4]+'</svg><span><b>'+t[1]+'</b><small>'+t[2]+'</small></span>';
+    r.appendChild(el('em',null,(k?'★ '+k+' von '+n+'  ':'')+'›'));r.onclick=function(){go(t[0]);};b.appendChild(r);});});
+  var now=Date.now(),s=sky(now);$('homeMoon').innerHTML=moonSvg(s.elong);$('homePhase').textContent=phaseName(now);$('homeTip').textContent=tonight(now).short;}
+var cur='';
+function go(v){if(('#'+v)===location.hash||(!location.hash&&v==='start'))show(v);else location.hash=v;}
+function show(v){if(!$('v-'+v))v='start';cur=v;Array.prototype.forEach.call(document.querySelectorAll('.view'),function(s){s.hidden=s.id!=='v-'+v;});
+  $('nav').hidden=v==='start';var t=T.filter(function(x){return x[0]===v;})[0];$('navt').textContent=t?t[1].replace('Unser Sonnen','Sonnen'):'';$('toQuiz').style.visibility=v==='quiz'?'hidden':'';
+  if(v==='start')home();if(v==='mond')moonPage();window.scrollTo(0,0);tick(0);}
+function route(){show(location.hash.slice(1)||'start');}
+function tick(dt){if(cur==='reise')reiseTick(dt);else if(cur==='sonnensystem')drawSol(dt);else if(cur==='loecher'){drawHole(dt);drawSq();}else if(cur==='universum')drawUni(dt);}
+var last=0;function frame(now){var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(!document.hidden)tick(STILL?0:dt);requestAnimationFrame(frame);}
+
+initReise();Object.keys(QUIZ).concat('quiz').forEach(quiz);
+PL.forEach(function(p,i){var b=el('button');b.type='button';var d=el('i');d.style.background=p[1];b.appendChild(d);b.appendChild(document.createTextNode(p[0]));b.onclick=function(){setPlanet(i);tick(0);};$('chips').appendChild(b);});
+$('cSol').onclick=function(e){var r=this.getBoundingClientRect(),k=400/r.width,X=(e.clientX-r.left)*k,Y=(e.clientY-r.top)*k,b=-1,d=26;PL.forEach(function(p,i){var q=pPos(i),h=Math.hypot(q[0]-X,q[1]-Y);if(h<d){d=h;b=i;}});if(b>=0){setPlanet(b);tick(0);}};
+rows($('walk'),PL.map(function(p){var m=p[3]*1e6/1392700*.22;return[p[0]+' ('+de(p[2]/1392700*220,1)+' mm groß)',de(Math.round(m))+' Meter'];}));
+setPlanet(2);ages();season('jun');moonModel();holeMode('h1');swapText();squeeze();setZoom(0);birthday();
+$('mday').oninput=moonModel;$('age1').oninput=function(){$('age2').value=this.value;ages();birthday();};$('age2').oninput=function(){$('age1').value=this.value;ages();birthday();};
+$('jun').onclick=function(){season('jun');};$('dez').onclick=function(){season('dez');};
+['h1','h2','h3'].forEach(function(i){$(i).onclick=function(){holeMode(i);tick(0);};});$('aim').oninput=function(){shoot();tick(0);};$('swap').onclick=function(){isHole=!isHole;swapText();tick(0);};
+$('sq').oninput=function(){squeeze();tick(0);};$('zoom').oninput=function(){setZoom(+this.value);tick(0);};
+$('zin').onclick=function(){setZoom(Math.ceil(zGoal-.01)-1,true);};$('zout').onclick=function(){setZoom(Math.floor(zGoal+.01)+1,true);};
+$('todayBtn').onclick=function(){go('mond');};$('back').onclick=function(){go('start');};$('toQuiz').onclick=function(){$('q-'+cur).scrollIntoView({block:'start'});};
+window.addEventListener('hashchange',route);
+document.addEventListener('visibilitychange',function(){if(document.hidden)return;if(cur==='start')home();if(cur==='mond')moonPage();});
+setInterval(function(){if(cur==='mond'&&!document.hidden)moonPage();},300000);
+route();requestAnimationFrame(frame);
 </script>
 </body>
 </html>
