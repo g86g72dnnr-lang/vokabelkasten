@@ -176,6 +176,13 @@ Eingebettete Schriften (alle unter der SIL Open Font License 1.1, Volltext: schr
   .petrow { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .petcard { display: grid; justify-items: center; gap: 2px; padding: 12px 8px; border: 2px solid var(--line); border-radius: 20px; background: var(--surface); font-family: var(--display); font-size: 1.2rem; font-weight: 700; }
   .petcard[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+  .wrprev { display: grid; justify-items: center; gap: 4px; }
+  .accgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .accbtn { display: grid; justify-items: center; gap: 0; padding: 8px 6px; border: 2px solid var(--line); border-radius: 18px; background: var(--surface); color: inherit; font-family: var(--display); font-size: 1rem; cursor: pointer; }
+  .accbtn small { font-family: inherit; font-size: .74rem; color: var(--muted); font-weight: 600; }
+  .accbtn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+  .accbtn.locked { cursor: default; }
+  .accbtn.locked svg { filter: brightness(0) opacity(.25); }
   .ladder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; text-align: center; }
   .ladder figure { margin: 0; display: grid; justify-items: center; }
   .ladder figcaption { font-size: .72rem; color: var(--muted); }
@@ -322,6 +329,8 @@ Eingebettete Schriften (alle unter der SIL Open Font License 1.1, Volltext: schr
 
   html:root[data-style="heft"] .who, html:root[data-style="heft"] .petcard, html:root[data-style="heft"] .chapdet, html:root[data-style="heft"] .list { border: 2px solid var(--ink); border-radius: 6px; background: var(--surface); }
   html:root[data-style="heft"] .petcard[aria-pressed="true"] { background: var(--tip); border-color: var(--ink); }
+  html:root[data-style="heft"] .accbtn { border: 2px solid var(--ink); border-radius: 6px; background: var(--surface); }
+  html:root[data-style="heft"] .accbtn[aria-pressed="true"] { background: var(--tip); }
   html:root[data-style="heft"] .li { border-top-color: var(--rule); }
   html:root[data-style="heft"] .avatar.a { background: #F2701D; color: #1B1205; }
   html:root[data-style="heft"] .streak { color: var(--ink); }
@@ -467,13 +476,48 @@ var TIERE = (function () {
       return s;
     }
   };
-  function draw(kind, st, mood, px) {
+  /* Zubehör: Plätze kopf | augen | hals | ruecken; Freischaltung nach Übungstagen */
+  var EY = { fuchs: [46, 74, 50], eule: [46, 74, 50], drache: [45, 75, 46], katze: [46, 74, 50] };
+  var ACC = {
+    schal: { slot: 'hals', name: 'Schal', days: 2, front: function () {
+      return '<path d="M35 74 Q60 92 85 74 L84 85 Q60 101 36 85 Z" fill="#D8452E"/><path d="M69 87 L78 108 L65 104 Z" fill="#D8452E"/>' +
+        '<path d="M46 79 L45 91 M58 83 L58 95 M70 80 L71 91" stroke="#fff" stroke-width="2.4" opacity=".8" stroke-linecap="round"/><path d="M68 98 L76 101" stroke="#fff" stroke-width="2.4" opacity=".8" stroke-linecap="round"/>'; } },
+    brille: { slot: 'augen', name: 'Brille', days: 5, front: function (k) {
+      var e = EY[k];
+      return '<circle cx="' + e[0] + '" cy="' + e[2] + '" r="10.5" fill="#fff" fill-opacity=".28" stroke="#2B3A55" stroke-width="3"/><circle cx="' + e[1] + '" cy="' + e[2] + '" r="10.5" fill="#fff" fill-opacity=".28" stroke="#2B3A55" stroke-width="3"/>' +
+        '<path d="M' + (e[0] + 10.5) + ' ' + e[2] + ' L' + (e[1] - 10.5) + ' ' + e[2] + ' M' + (e[0] - 10.5) + ' ' + e[2] + ' L' + (e[0] - 15) + ' ' + (e[2] - 3) + ' M' + (e[1] + 10.5) + ' ' + e[2] + ' L' + (e[1] + 15) + ' ' + (e[2] - 3) + '" stroke="#2B3A55" stroke-width="3" fill="none" stroke-linecap="round"/>'; } },
+    partyhut: { slot: 'kopf', name: 'Partyhut', days: 8, front: function () {
+      return '<path d="M48 32 L60 7 L72 32 Z" fill="#7A4FB5"/><circle cx="58" cy="22" r="2.4" fill="#F2B01E"/><circle cx="64" cy="17" r="2.2" fill="#F2B01E"/><circle cx="62" cy="27" r="2.2" fill="#fff"/><circle cx="60" cy="7" r="4.6" fill="#F2B01E"/>'; } },
+    umhang: { slot: 'ruecken', name: 'Umhang', days: 12, back: function () {
+      return '<path d="M36 64 Q14 96 19 113 L101 113 Q106 96 84 64 Z" fill="#C0392B"/><path d="M36 64 Q27 90 29 113 L60 113 Z" fill="#9E2B20" opacity=".55"/>'; } },
+    fliege: { slot: 'hals', name: 'Fliege', days: 16, front: function () {
+      return '<path d="M60 82 L43 72 Q40 82 43 92 Z M60 82 L77 72 Q80 82 77 92 Z" fill="#7A4FB5"/><circle cx="60" cy="82" r="5" fill="#5A3590"/>'; } },
+    sonnenbrille: { slot: 'augen', name: 'Sonnenbrille', days: 20, front: function (k) {
+      var e = EY[k];
+      return '<rect x="' + (e[0] - 11.5) + '" y="' + (e[2] - 8) + '" width="23" height="16" rx="7" fill="#1E2B30"/><rect x="' + (e[1] - 11.5) + '" y="' + (e[2] - 8) + '" width="23" height="16" rx="7" fill="#1E2B30"/>' +
+        '<path d="M' + (e[0] + 11) + ' ' + (e[2] - 3) + ' L' + (e[1] - 11) + ' ' + (e[2] - 3) + '" stroke="#1E2B30" stroke-width="3" stroke-linecap="round"/><path d="M' + (e[0] - 6) + ' ' + (e[2] - 3) + ' L' + (e[0] - 1) + ' ' + (e[2] - 3) + ' M' + (e[1] - 6) + ' ' + (e[2] - 3) + ' L' + (e[1] - 1) + ' ' + (e[2] - 3) + '" stroke="#fff" stroke-width="2" opacity=".55" stroke-linecap="round"/>'; } },
+    kopfhoerer: { slot: 'kopf', name: 'Kopfhörer', days: 25, front: function () {
+      return '<path d="M33 56 Q60 2 87 56" fill="none" stroke="#3B4A63" stroke-width="5.5" stroke-linecap="round"/><rect x="26" y="47" width="12" height="21" rx="6" fill="#E8453C"/><rect x="82" y="47" width="12" height="21" rx="6" fill="#E8453C"/>'; } },
+    zauberhut: { slot: 'kopf', name: 'Zauberhut', days: 30, front: function () {
+      return '<path d="M46 34 Q55 22 60 6 Q67 22 74 34 Z" fill="#2D2A6E"/><ellipse cx="60" cy="34" rx="27" ry="6" fill="#2D2A6E"/><path d="M47 30 Q60 38 73 30 L73 26 Q60 34 47 26 Z" fill="#F2B01E"/>' + spark(60, 20, 4.5); } }
+  };
+  var ACC_ORDER = ['schal', 'brille', 'partyhut', 'umhang', 'fliege', 'sonnenbrille', 'kopfhoerer', 'zauberhut'];
+  function accLayer(kind, acc, part) {
+    var out = '';
+    if (!acc) return out;
+    ['ruecken', 'hals', 'augen', 'kopf'].forEach(function (slot) {
+      var a = ACC[acc[slot]];
+      if (a && a.slot === slot && a[part]) out += a[part](kind);
+    });
+    return out;
+  }
+  function draw(kind, st, mood, px, acc) {
     st = Math.max(0, Math.min(3, st | 0)); mood = mood || 'ruhig';
     return '<svg viewBox="0 0 120 120" width="' + (px || 120) + '" height="' + (px || 120) + '" role="img" aria-label="' + kind + '"><ellipse cx="60" cy="112" rx="30" ry="4" fill="#000" opacity=".12"/>' + (st === 3 ? '<defs><radialGradient id="au' + kind + '"><stop offset="0" stop-color="#F2B01E" stop-opacity=".55"/><stop offset="1" stop-color="#F2B01E" stop-opacity="0"/></radialGradient></defs><circle cx="60" cy="62" r="58" fill="url(#au' + kind + ')"/>' : '')
-      + '<g transform="translate(60 112) scale(' + [.74, .88, 1, 1][st] + ') translate(-60 -112)">' + K[kind](Math.min(st, 2), mood) + '</g>'
-      + (st === 3 ? '<path d="M47 26 L48 12 L54 19 L60 8 L66 19 L72 12 L73 26 Z" fill="#F2B01E" stroke="#B87A00" stroke-width="1.6" stroke-linejoin="round"/>' + spark(18, 30, 6) + spark(104, 40, 5) : '') + sparks(mood) + '</svg>';
+      + '<g transform="translate(60 112) scale(' + [.74, .88, 1, 1][st] + ') translate(-60 -112)">' + accLayer(kind, acc, 'back') + K[kind](Math.min(st, 2), mood) + accLayer(kind, acc, 'front') + '</g>'
+      + (st === 3 && !(acc && ACC[acc.kopf]) ? '<path d="M47 26 L48 12 L54 19 L60 8 L66 19 L72 12 L73 26 Z" fill="#F2B01E" stroke="#B87A00" stroke-width="1.6" stroke-linejoin="round"/>' + spark(18, 30, 6) + spark(104, 40, 5) : '') + sparks(mood) + '</svg>';
   }
-  return { draw: draw, kinds: ['fuchs', 'eule', 'drache', 'katze'] };
+  return { draw: draw, kinds: ['fuchs', 'eule', 'drache', 'katze'], acc: ACC, order: ACC_ORDER };
 })();
 
 
@@ -511,7 +555,7 @@ var TIERE = (function () {
   ];
 
   /* Zahlen 0–12: im Buch steht nur die Ziffer, das deutsche Zahlwort ist ergänzt */
-  var N = mk('u2-', 'Zahlen 0–12');
+  var N = mk('u2-', 'Zahlen 0–20, 30, 100');
   var NUM = [
     ['zero', "'zɪərəʊ (əʊ)", 'null'], ['one', 'wʌn', 'eins'], ['two', 'tu:', 'zwei'], ['three', 'θri:', 'drei'],
     ['four', 'fɔ:', 'vier'], ['five', 'faɪv', 'fünf'], ['six', 'sɪks', 'sechs'], ['seven', "'sevn", 'sieben'],
@@ -750,7 +794,98 @@ var TIERE = (function () {
     Q('72', 'to stare', 'steə', 'starren; anstarren', ['starren', 'anstarren'], "Don't stare at me! to see – to look – to watch – to stare", 'w', ['stare']),
     Q('73', 'rude', 'ru:d', 'unhöflich; unverschämt', ['unhöflich', 'unverschämt'], "Ryan isn't a rude boy. He's nice. rude ↔ polite", 'w')
   ];
-  var BASE = UNIT1.concat(NUMBERS, COLOURS, GREENWICH, LANGUAGES, LONDON, SCHOOL, NEWSCHOOL);
+
+  /* ---------- Zusatzwörter (2026-12-30): ca. 10 passende Wörter je Kapitel, von Claude ausgewählt.
+     Beispielsätze sind selbst ergänzt (nicht aus dem Buch). Aussprache britisch. ---------- */
+  var NUMX = [
+    ['13', 'thirteen', "θɜ:'ti:n", 'dreizehn', 'My brother is thirteen.'], ['14', 'fourteen', "fɔ:'ti:n", 'vierzehn', 'There are fourteen pupils in the group.'],
+    ['15', 'fifteen', "fɪf'ti:n", 'fünfzehn', 'The lesson is fifteen minutes long.'], ['16', 'sixteen', "sɪk'sti:n", 'sechzehn', 'My cousin is sixteen.'],
+    ['17', 'seventeen', "sevn'ti:n", 'siebzehn', 'Seventeen and one is eighteen.'], ['18', 'eighteen', "eɪ'ti:n", 'achtzehn', 'My sister is eighteen years old.'],
+    ['19', 'nineteen', "naɪn'ti:n", 'neunzehn', 'Nineteen pencils are on the desk.'], ['20', 'twenty', "'twenti", 'zwanzig', 'Twenty children are in my class.'],
+    ['30', 'thirty', "'θɜ:ti", 'dreißig', 'Thirty pupils are in the hall.'], ['100', 'hundred', "'hʌndrəd", 'hundert', 'A hundred is ten times ten.']
+  ].map(function (r) {
+    var d = r[0] + ' (' + r[3] + ')';
+    return N('x' + r[0], r[1], r[2], d, [d, r[0], r[3]], r[4], 'w');
+  });
+  var MORE = [
+    W('x01', 'name', 'neɪm', 'Name', ['Name'], 'What is your name?', 'w'),
+    W('x02', 'my', 'maɪ', 'mein/meine', ['mein', 'meine', 'mein/meine'], 'This is my friend.', 'w'),
+    W('x03', 'your', 'jɔ:', 'dein/deine; euer/eure; Ihr/Ihre', ['dein', 'deine', 'euer', 'eure', 'Ihr', 'Ihre'], 'Is this your bag?', 'w'),
+    W('x04', 'Goodbye.', "gʊd'baɪ", 'Auf Wiedersehen.', ['Auf Wiedersehen.', 'Auf Wiedersehen'], 'Goodbye, Mrs Brown!', 'w', ['goodbye', 'good bye']),
+    W('x05', 'Good afternoon.', "gʊd ɑ:ftə'nu:n", 'Guten Tag.; Guten Nachmittag.', ['Guten Tag.', 'Guten Nachmittag.'], 'Good afternoon, Mr Green.', 'p'),
+    W('x06', 'Good night.', "gʊd 'naɪt", 'Gute Nacht.', ['Gute Nacht.'], 'Good night, Mum!', 'p'),
+    W('x07', 'Nice to meet you.', "naɪs tə 'mi:t ju:", 'Schön, dich kennenzulernen.; Freut mich.', ['Schön, dich kennenzulernen.', 'Freut mich.'], "Hi, I'm Sam. – Nice to meet you, Sam.", 'p'),
+    W('x08', 'Sorry.', "'sɒri", 'Tut mir leid.; Entschuldigung.', ['Tut mir leid.', 'Entschuldigung.'], "Sorry, I'm late.", 'w'),
+    W('x09', 'Excuse me.', "ɪk'skju:z mi:", 'Entschuldigen Sie.; Entschuldigung.', ['Entschuldigen Sie.', 'Entschuldigung.'], 'Excuse me, where is the library?', 'p'),
+    W('x10', 'Thank you.', "'θæŋk ju:", 'Danke.', ['Danke.'], 'Here is your pen. – Thank you!', 'p', ['thanks']),
+
+    C('x01', 'colour', "'kʌlə", 'Farbe', ['Farbe'], 'What colour is your bag?', 'w', ['color']),
+    C('x02', 'rainbow', "'reɪnbəʊ", 'Regenbogen', ['Regenbogen'], 'A rainbow has seven colours.', 'w'),
+    C('x03', 'dark', 'dɑ:k', 'dunkel', ['dunkel'], 'My room is dark at night.', 'w'),
+    C('x04', 'light', 'laɪt', 'hell', ['hell'], 'Light blue is like the sky.', 'w'),
+    C('x05', 'gold', 'gəʊld', 'Gold; golden', ['Gold', 'golden'], 'The medal is gold.', 'w'),
+    C('x06', 'silver', "'sɪlvə", 'Silber; silbern', ['Silber', 'silbern'], 'Her bike is silver.', 'w'),
+    C('x07', 'turquoise', "'tɜ:kwɔɪz", 'türkis', ['türkis'], 'The sea is turquoise.', 'w'),
+    C('x08', 'beige', 'beɪʒ', 'beige', ['beige'], 'My jacket is beige.', 'w'),
+    C('x09', 'What colour is it?', "wɒt 'kʌlə ɪz ɪt", 'Welche Farbe hat es?', ['Welche Farbe hat es?', 'Welche Farbe ist das?'], "What colour is it? – It's red.", 'p', ['what color is it']),
+    C('x10', 'to paint', 'peɪnt', 'malen; anmalen', ['malen', 'anmalen'], 'I paint a picture of my cat.', 'w', ['paint']),
+
+    G('x01', 'family', "'fæməli", 'Familie', ['Familie'], 'I have a big family.', 'w'),
+    G('x02', 'parents (pl)', "'peərənts", 'Eltern', ['Eltern'], 'My parents are at work.', 'w', ['parents']),
+    G('x03', 'grandma', "'grænmɑ:", 'Oma', ['Oma'], 'Grandma cooks pasta for us.', 'w', ['grandmother']),
+    G('x04', 'grandpa', "'grænpɑ:", 'Opa', ['Opa'], 'Grandpa has a dog.', 'w', ['grandfather']),
+    G('x05', 'cousin', "'kʌzn", 'Cousin/Cousine', ['Cousin', 'Cousine', 'Cousin/Cousine', 'Vetter'], 'My cousin lives in London.', 'w'),
+    G('x06', 'to swim', 'swɪm', 'schwimmen', ['schwimmen'], 'I swim every Saturday.', 'w', ['swim']),
+    G('x07', 'pizza', "'pi:tsə", 'Pizza', ['Pizza'], 'We like pizza.', 'w'),
+    G('x08', 'apple', "'æpl", 'Apfel', ['Apfel'], 'I eat an apple at school.', 'w'),
+    G('x09', 'birthday', "'bɜ:θdeɪ", 'Geburtstag', ['Geburtstag'], 'My birthday is in May.', 'w'),
+    G('x10', 'party', "'pɑ:ti", 'Party; Feier', ['Party', 'Feier'], 'We have a party on Saturday.', 'w'),
+
+    L('x01', 'language', "'læŋgwɪdʒ", 'Sprache', ['Sprache'], 'English is a language.', 'w'),
+    L('x02', 'English', "'ɪŋglɪʃ", 'Englisch; englisch', ['Englisch', 'englisch'], 'I speak English at school.', 'w'),
+    L('x03', 'German', "'dʒɜ:mən", 'Deutsch; deutsch', ['Deutsch', 'deutsch'], 'My family speaks German.', 'w'),
+    L('x04', 'French', 'frentʃ', 'Französisch; französisch', ['Französisch', 'französisch'], 'People in Paris speak French.', 'w'),
+    L('x05', 'Spanish', "'spænɪʃ", 'Spanisch; spanisch', ['Spanisch', 'spanisch'], 'I can say hello in Spanish.', 'w'),
+    L('x06', 'Italian', "ɪ'tæliən", 'Italienisch; italienisch', ['Italienisch', 'italienisch'], 'My friend speaks Italian.', 'w'),
+    L('x07', 'to learn', 'lɜ:n', 'lernen', ['lernen'], 'I learn ten new words every week.', 'w', ['learn']),
+    L('x08', 'to say', 'seɪ', 'sagen', ['sagen'], 'How do you say "hello" in French?', 'w', ['say']),
+    L('x09', 'country', "'kʌntri", 'Land', ['Land'], 'Italy is a country.', 'w'),
+    L('x10', 'to spell', 'spel', 'buchstabieren', ['buchstabieren'], 'How do you spell your name?', 'w', ['spell']),
+
+    T('x01', 'city', "'sɪti", 'Stadt; Großstadt', ['Stadt', 'Großstadt'], 'London is a big city.', 'w'),
+    T('x02', 'river', "'rɪvə", 'Fluss', ['Fluss'], 'The river Thames is in London.', 'w'),
+    T('x03', 'bridge', 'brɪdʒ', 'Brücke', ['Brücke'], 'We walk over the bridge.', 'w'),
+    T('x04', 'park', 'pɑ:k', 'Park', ['Park'], 'We have a picnic in the park.', 'w'),
+    T('x05', 'street', 'stri:t', 'Straße', ['Straße'], 'My street is quiet.', 'w'),
+    T('x06', 'bus', 'bʌs', 'Bus', ['Bus'], 'The red bus is big.', 'w'),
+    T('x07', 'tourist', "'tʊərɪst", 'Tourist/-in', ['Tourist', 'Touristin', 'Tourist/-in'], 'The tourists take photos of Big Ben.', 'w'),
+    T('x08', 'to visit', "'vɪzɪt", 'besuchen', ['besuchen'], 'We visit our grandma on Sundays.', 'w', ['visit']),
+    T('x09', 'sunny', "'sʌni", 'sonnig', ['sonnig'], 'It is sunny today.', 'w'),
+    T('x10', 'rainy', "'reɪni", 'regnerisch; verregnet', ['regnerisch', 'verregnet'], 'It is rainy in London.', 'w'),
+
+    S('x01', 'folder', "'fəʊldə", 'Ordner; Mappe', ['Ordner', 'Mappe'], 'My folder is blue.', 'w'),
+    S('x02', 'calculator', "'kælkjuleɪtə", 'Taschenrechner', ['Taschenrechner'], 'We use a calculator in maths.', 'w'),
+    S('x03', 'notebook', "'nəʊtbʊk", 'Notizbuch; Heft', ['Notizbuch', 'Heft'], 'I write words in my notebook.', 'w'),
+    S('x04', 'textbook', "'tekstbʊk", 'Schulbuch; Lehrbuch', ['Schulbuch', 'Lehrbuch'], 'Open your textbook, please.', 'w'),
+    S('x05', 'paper', "'peɪpə", 'Papier', ['Papier'], 'I need a sheet of paper.', 'w'),
+    S('x06', 'whiteboard', "'waɪtbɔ:d", 'Whiteboard; weiße Tafel', ['Whiteboard', 'weiße Tafel', 'Tafel'], 'The teacher writes on the whiteboard.', 'w'),
+    S('x07', 'lunch box', "'lʌntʃ bɒks", 'Brotdose; Lunchbox', ['Brotdose', 'Lunchbox'], 'My lunch box is in my bag.', 'w', ['lunchbox']),
+    S('x08', 'water bottle', "'wɔ:tə bɒtl", 'Trinkflasche', ['Trinkflasche'], 'I have a water bottle.', 'w'),
+    S('x09', 'homework', "'həʊmwɜ:k", 'Hausaufgabe(n)', ['Hausaufgabe', 'Hausaufgaben', 'Hausaufgabe(n)'], 'I do my homework after lunch.', 'w'),
+    S('x10', 'pupil', "'pju:pl", 'Schüler/-in', ['Schüler', 'Schülerin', 'Schüler/-in'], 'There are 25 pupils in my class.', 'w'),
+
+    Q('x01', 'subject', "'sʌbdʒɪkt", 'Fach; Schulfach', ['Fach', 'Schulfach'], 'Maths is my favourite subject.', 'w'),
+    Q('x02', 'maths', 'mæθs', 'Mathe; Mathematik', ['Mathe', 'Mathematik'], 'We have maths on Monday.', 'w', ['math']),
+    Q('x03', 'science', "'saɪəns", 'Naturwissenschaften; Naturwissenschaft', ['Naturwissenschaften', 'Naturwissenschaft'], 'In science we look at plants.', 'w'),
+    Q('x04', 'history', "'hɪstri", 'Geschichte', ['Geschichte'], 'History is about the past.', 'w'),
+    Q('x05', 'geography', "dʒi'ɒgrəfi", 'Erdkunde; Geografie', ['Erdkunde', 'Geografie', 'Geographie'], 'In geography we use maps.', 'w'),
+    Q('x06', 'art', 'ɑ:t', 'Kunst', ['Kunst'], 'I draw pictures in art.', 'w'),
+    Q('x07', 'music', "'mju:zɪk", 'Musik', ['Musik'], 'We sing songs in music.', 'w'),
+    Q('x08', 'P.E.', "ˌpi: 'i:", 'Sport (Schulfach)', ['Sport', 'Sport (Schulfach)'], 'We play football in P.E.', 'w', ['pe']),
+    Q('x09', 'break', 'breɪk', 'Pause', ['Pause'], 'We eat apples in the break.', 'w'),
+    Q('x10', 'canteen', "kæn'ti:n", 'Kantine; Mensa', ['Kantine', 'Mensa'], 'We have lunch in the canteen.', 'w')
+  ];
+  var BASE = UNIT1.concat(NUMBERS, COLOURS, GREENWICH, LANGUAGES, LONDON, SCHOOL, NEWSCHOOL, NUMX, MORE);
 
   /* ---------- Speicher ---------- */
   function fixNames(list) {
@@ -893,7 +1028,7 @@ var TIERE = (function () {
   }
   function allWords() { return BASE.concat(DB.custom); }
   /* Kapitel: Reihenfolge wie im Buch; eigene Wörter zuletzt */
-  var CHAP_NAMES = { 'Unit 1 · Hello!': 'Hello!', 'Zahlen 0–12': 'Zahlen 0–12', 'Farben': 'Farben', 'The friends in Greenwich': 'The friends in Greenwich', 'Unit 1 · A new school': 'Unit 1 · A new school' };
+  var CHAP_NAMES = { 'Unit 1 · Hello!': 'Hello!', 'Zahlen 0–20, 30, 100': 'Zahlen 0–20, 30, 100', 'Farben': 'Farben', 'The friends in Greenwich': 'The friends in Greenwich', 'Unit 1 · A new school': 'Unit 1 · A new school' };
   function chapters() {
     var out = [], seen = {};
     allWords().forEach(function (w) {
@@ -935,29 +1070,53 @@ var TIERE = (function () {
   }
   function streak(id) { return streakInfo(id).cur; }
   var PETS = { fuchs: 'Fuchs', eule: 'Eule', drache: 'Drache', katze: 'Katze' };
+  function dein(k, cap) { var f = (k === 'eule' || k === 'katze'); return (cap ? 'D' : 'd') + 'ein' + (f ? 'e ' : ' ') + PETS[k]; }
   var STAGES = [0, 3, 10, 25], STAGE_NAMES = ['Baby', 'Jungtier', 'Groß', 'Legende'];
   function petDays(id) { var P = prog(id), n = 0; Object.keys(P.days || {}).forEach(function (k) { if ((P.days[k] || 0) >= GOAL) n++; }); return n; }
   function petStage(id) { var n = petDays(id), st = 0; STAGES.forEach(function (m, i) { if (n >= m) st = i; }); return st; }
-  function petArt(px, mood, stage) { var P = prog(); return TIERE.draw(P.pet, stage === undefined ? petStage() : stage, mood, px); }
+  function petArt(px, mood, stage) { var P = prog(); return TIERE.draw(P.pet, stage === undefined ? petStage() : stage, mood, px, P.acc); }
+  function accCount(id) { var n = petDays(id); return TIERE.order.filter(function (k) { return TIERE.acc[k].days <= n; }).length; }
+  function accNewPending() { var P = prog(); return !!P.pet && accCount() > (P.accSeen || 0); }
+  function accNewHtml() {
+    var P = prog(), n = petDays(), total = accCount(), fresh = TIERE.order.filter(function (k) { return TIERE.acc[k].days <= n; }).slice((P.accSeen || 0));
+    var one = fresh.length === 1 ? TIERE.acc[fresh[0]] : null;
+    return '<section class="card lvl" role="status"><h2 style="font-size:1.5rem">' + (one ? 'Neu: ' + esc(one.name) + '!' : fresh.length + ' neue Teile!') + '</h2>' +
+      TIERE.draw(P.pet, petStage(), 'jubel', 120, one ? (function () { var o = {}; o[one.slot] = fresh[0]; return o; })() : P.acc) +
+      '<p>' + dein(P.pet, 1) + ' hat ' + (one ? 'ein neues Teil' : 'neue Teile') + ' im Kleiderschrank.</p>' +
+      '<button class="btn primary" data-a="wr-open">Anziehen</button><button class="btn link" data-a="acc-seen">Später</button></section>';
+  }
+  function vWardrobe() {
+    var P = prog(), n = petDays(), st = petStage(), acc = P.acc || {}, total = accCount();
+    var tiles = TIERE.order.map(function (k) {
+      var a = TIERE.acc[k], open = a.days <= n, on = acc[a.slot] === k, only = {}; only[a.slot] = k;
+      return '<button class="accbtn' + (open ? '' : ' locked') + '" data-a="wr-toggle" data-k="' + k + '" aria-pressed="' + on + '"' + (open ? '' : ' disabled') + '>' +
+        TIERE.draw(P.pet, st, 'ruhig', 80, only) + '<b>' + esc(a.name) + '</b><small>' + (open ? (on ? 'angezogen' : 'antippen') : 'ab ' + a.days + ' Tagen') + '</small></button>';
+    }).join('');
+    return '<div class="top"><h1 style="font-size:1.9rem">Kleiderschrank</h1></div>' +
+      '<section class="card wrprev">' + petArt(170, 'ruhig') + '<p class="muted small" style="text-align:center">Du hast <b>' + total + ' von ' + TIERE.order.length + '</b> Teilen. Neue Teile gibt es mit mehr Übungstagen (jetzt: ' + n + ').</p></section>' +
+      '<div class="accgrid">' + tiles + '</div>' +
+      '<div class="actions"><button class="btn primary" data-a="quit">Fertig</button></div>';
+  }
   function levelUpPending() { var P = prog(); return !!P.pet && petStage() > (P.seen || 0); }
   function levelUpHtml() {
     var P = prog(), st = petStage();
-    return '<section class="card lvl" role="status"><h2 style="font-size:1.5rem">Dein ' + PETS[P.pet] + ' ist gewachsen!</h2>' + petArt(130, 'jubel', st) +
+    return '<section class="card lvl" role="status"><h2 style="font-size:1.5rem">' + dein(P.pet, 1) + ' ist gewachsen!</h2>' + petArt(130, 'jubel', st) +
       '<p><b>' + STAGE_NAMES[st] + '</b>' + (st < 3 ? ' · weiter so, die nächste Stufe wartet.' : ' · höchste Stufe erreicht!') + '</p>' +
       '<button class="btn primary" data-a="lvl-ok">Super!</button></section>';
   }
   function growHtml() {
     var P = prog(), n = petDays(), st = petStage(), nm = PETS[P.pet];
-    if (st >= 3) return '<section class="card grow"><p><b>Dein ' + nm + ' ist eine Legende.</b> ' + n + ' Übungstage geschafft.</p></section>';
+    var wr = '<button class="btn ghost sm" data-a="wr-open">Kleiderschrank · ' + accCount() + ' von ' + TIERE.order.length + ' Teilen</button>';
+    if (st >= 3) return '<section class="card grow"><p><b>' + dein(P.pet, 1) + ' ist eine Legende.</b> ' + n + ' Übungstage geschafft.</p>' + wr + '</section>';
     var from = STAGES[st], to = STAGES[st + 1], left = to - n, pct = Math.round((n - from) / (to - from) * 100);
     return '<section class="card grow"><p><b>' + nm + ' · ' + STAGE_NAMES[st] + '</b> · noch <b>' + left + '</b> Übungs' + (left === 1 ? 'tag' : 'tage') + ' bis ' + STAGE_NAMES[st + 1] + '</p>' +
-      '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><span style="width:' + pct + '%"></span></div></section>';
+      '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><span style="width:' + pct + '%"></span></div>' + wr + '</section>';
   }
   function vPet() {
     var sel = petSel, cards = Object.keys(PETS).map(function (k) {
       return '<button class="petcard" data-a="pet-sel" data-k="' + k + '" aria-pressed="' + (sel === k) + '">' + TIERE.draw(k, 1, 'ruhig', 96) + PETS[k] + '</button>';
     }).join('');
-    var ladder = sel ? '<section class="card"><h3 style="font-size:1.15rem">So wächst dein ' + PETS[sel] + '</h3><div class="ladder">' + STAGE_NAMES.map(function (nme, i) {
+    var ladder = sel ? '<section class="card"><h3 style="font-size:1.15rem">So wächst ' + dein(sel) + '</h3><div class="ladder">' + STAGE_NAMES.map(function (nme, i) {
       return '<figure class="' + (i ? 'locked' : '') + '">' + TIERE.draw(sel, i, 'ruhig', 72) + '<figcaption>' + nme + '<br>' + (i === 0 ? 'jetzt' : 'ab ' + STAGES[i] + ' Tagen') + '</figcaption></figure>';
     }).join('') + '</div><p class="muted small">Jeden Tag, an dem du dein Ziel schaffst, kommt dein Tier ein Stück weiter.</p></section>' : '';
     return '<h1 style="font-size:1.9rem">Wähle dein Tier</h1><p class="muted">Es wächst mit dir, je öfter du übst.</p><div class="petrow">' + cards + '</div>' + ladder +
@@ -1230,7 +1389,7 @@ var TIERE = (function () {
     return '<div class="top"><h1 style="font-size:1.9rem">Hallo, ' + esc(p.name) + '!</h1>' +
       '<div class="topbtns"><button class="icon-btn" data-a="snd" aria-pressed="' + soundOn() + '" aria-label="' + (soundOn() ? 'Ton ausschalten' : 'Ton einschalten') + '">' + ICON.speaker(22) + (soundOn() ? '' : '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" style="position:absolute"><path d="M4 4l16 16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>') + '</button>' +
       '</div></div>' +
-      cta + (levelUpPending() ? levelUpHtml() : '') + heroHtml(si) + (prog().pet ? growHtml() : '') +
+      cta + (levelUpPending() ? levelUpHtml() : (accNewPending() ? accNewHtml() : '')) + heroHtml(si) + (prog().pet ? growHtml() : '') +
       '<div class="card stats"><div class="goal"><p>Heute: <b>' + Math.min(today, GOAL) + ' von ' + GOAL + '</b> Wörtern</p><div class="meter"><span style="width:' + pct + '%"></span></div></div></div>' +
       chapSec +
       '<h3 class="sub">Lieber etwas anderes?</h3>' +
@@ -1459,6 +1618,7 @@ var TIERE = (function () {
     var app = $('#app'), h;
     if (view === 'profiles') h = vProfiles();
     else if (view === 'pet') h = vPet();
+    else if (view === 'wardrobe') h = vWardrobe();
     else if (view === 'home') h = vHome();
     else if (view === 'session') h = vSession();
     else if (view === 'result') h = vResult();
@@ -1672,6 +1832,12 @@ var TIERE = (function () {
     'me-change': function () { DB.settings.me = null; save(['config']); pid = null; view = 'profiles'; render(); },
     'pet-sel': function (d) { petSel = d.k; keepScroll(); },
     'pet-ok': function () { if (!petSel) return; var P = prog(); P.pet = petSel; P.seen = petStage(); save(['prog-' + pid]); view = 'home'; render(); },
+    'wr-open': function () { var P = prog(); P.accSeen = accCount(); save(['prog-' + pid]); view = 'wardrobe'; render(); },
+    'acc-seen': function () { var P = prog(); P.accSeen = accCount(); save(['prog-' + pid]); render(); },
+    'wr-toggle': function (d) {
+      var P = prog(), a = TIERE.acc[d.k]; if (!a || a.days > petDays()) return;
+      P.acc = P.acc || {}; P.acc[a.slot] = (P.acc[a.slot] === d.k) ? '' : d.k; save(['prog-' + pid]); render();
+    },
     'lvl-ok': function () { var P = prog(); P.seen = petStage(); save(['prog-' + pid]); render(); },
     style: function (d) { setStyle(d.s === 'heft' ? 'heft' : 'einfach'); keepScroll(); },
     snd: function () { DB.settings.sound = !soundOn(); save(['config']); if (soundOn()) sfx('ok'); keepScroll(); },
@@ -1760,7 +1926,7 @@ var TIERE = (function () {
     del: function (d) { DB.custom = DB.custom.filter(function (w) { return w.id !== d.id; }); save(['config']); render(); },
     reset: function (d) { resetFor = d.id; render(); },
     'reset-no': function () { resetFor = null; render(); },
-    'reset-yes': function (d) { var old = DB.prog[d.id] || {}; DB.prog[d.id] = { cards: {}, days: {}, pet: old.pet, seen: 0 }; save(['prog-' + d.id]); resetFor = null; render(); }
+    'reset-yes': function (d) { var old = DB.prog[d.id] || {}; DB.prog[d.id] = { cards: {}, days: {}, pet: old.pet, seen: 0, acc: old.acc, accSeen: old.accSeen }; save(['prog-' + d.id]); resetFor = null; render(); }
   };
 
   document.addEventListener('click', function (e) {
