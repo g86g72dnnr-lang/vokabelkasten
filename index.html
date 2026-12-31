@@ -176,6 +176,16 @@ Eingebettete Schriften (alle unter der SIL Open Font License 1.1, Volltext: schr
   .petrow { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .petcard { display: grid; justify-items: center; gap: 2px; padding: 12px 8px; border: 2px solid var(--line); border-radius: 20px; background: var(--surface); font-family: var(--display); font-size: 1.2rem; font-weight: 700; }
   .petcard[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+  .wziel { display: grid; gap: 8px; }
+  .wziel .wrow { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .wziel .wdots { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .wziel .wdot { height: 28px; border-radius: 8px; border: 2px solid var(--line); display: grid; place-items: center; font-style: normal; }
+  .wziel .wdot i { font-style: normal; font-size: .7rem; color: var(--muted); font-weight: 700; }
+  .wziel .wdot.on { background: var(--accent); border-color: var(--accent); }
+  .wziel .wdot.on i { color: #fff; }
+  .wziel .wdone { margin: 0; padding: 10px 12px; border-radius: 14px; background: var(--accent-soft); text-align: center; }
+  .wziel .wdet summary { cursor: pointer; font-weight: 700; }
+  .wziel .wdet ul { margin: 6px 0 0; padding-left: 18px; }
   .wrprev { display: grid; justify-items: center; gap: 4px; }
   .accgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .accbtn { display: grid; justify-items: center; gap: 0; padding: 8px 6px; border: 2px solid var(--line); border-radius: 18px; background: var(--surface); color: inherit; font-family: var(--display); font-size: 1rem; cursor: pointer; }
@@ -254,6 +264,7 @@ Eingebettete Schriften (alle unter der SIL Open Font License 1.1, Volltext: schr
   .chaps { display: grid; gap: 2px; margin: 6px 0 4px; }
   .chap { min-height: 52px; font-weight: 600; }
   .mode[disabled] { opacity: .45; }
+  .wztag { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 99px; border: 1.5px solid var(--accent); color: var(--accent); font-size: .7rem; font-weight: 700; vertical-align: middle; font-family: var(--body); }
   .newtag { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 99px; background: var(--tip); color: var(--on-tip); font-size: .7rem; font-weight: 700; vertical-align: middle; font-family: var(--body); }
   /* Neue Übungsarten */
   .sent { font-family: var(--display); font-size: 1.5rem; line-height: 1.35; text-align: center; overflow-wrap: anywhere; }
@@ -312,7 +323,8 @@ Eingebettete Schriften (alle unter der SIL Open Font License 1.1, Volltext: schr
   html:root[data-style="heft"] h1, html:root[data-style="heft"] h2, html:root[data-style="heft"] h3 { font-weight: 700; }
   html:root[data-style="heft"] .card { background: transparent; border: none; border-radius: 0; padding: 0; }
   html:root[data-style="heft"] .lvl { border: 2px solid var(--ink); border-radius: 6px; background: var(--tip); padding: 16px; }
-  html:root[data-style="heft"] .tag, html:root[data-style="heft"] .newtag { border-radius: 3px; }
+  html:root[data-style="heft"] .tag, html:root[data-style="heft"] .newtag, html:root[data-style="heft"] .wztag { border-radius: 3px; }
+  html:root[data-style="heft"] .wztag { border-color: var(--ink); color: var(--ink); }
   html:root[data-style="heft"] .chapbox { border: 2px solid var(--ink); border-radius: 6px; background: var(--surface); padding: 4px 14px; }
   html:root[data-style="heft"] .ex, html:root[data-style="heft"] .note { border-radius: 4px; }
 
@@ -329,6 +341,10 @@ Eingebettete Schriften (alle unter der SIL Open Font License 1.1, Volltext: schr
 
   html:root[data-style="heft"] .who, html:root[data-style="heft"] .petcard, html:root[data-style="heft"] .chapdet, html:root[data-style="heft"] .list { border: 2px solid var(--ink); border-radius: 6px; background: var(--surface); }
   html:root[data-style="heft"] .petcard[aria-pressed="true"] { background: var(--tip); border-color: var(--ink); }
+  html:root[data-style="heft"] .wziel .wdot { border: 2px solid var(--ink); border-radius: 4px; }
+  html:root[data-style="heft"] .wziel .wdot.on { background: var(--tip); }
+  html:root[data-style="heft"] .wziel .wdot.on i { color: var(--ink); }
+  html:root[data-style="heft"] .wziel .wdone { background: var(--tip); border-radius: 6px; border: 2px solid var(--ink); }
   html:root[data-style="heft"] .accbtn { border: 2px solid var(--ink); border-radius: 6px; background: var(--surface); }
   html:root[data-style="heft"] .accbtn[aria-pressed="true"] { background: var(--tip); }
   html:root[data-style="heft"] .li { border-top-color: var(--rule); }
@@ -1075,10 +1091,20 @@ var TIERE = (function () {
   function petDays(id) { var P = prog(id), n = 0; Object.keys(P.days || {}).forEach(function (k) { if ((P.days[k] || 0) >= GOAL) n++; }); return n; }
   function petStage(id) { var n = petDays(id), st = 0; STAGES.forEach(function (m, i) { if (n >= m) st = i; }); return st; }
   function petArt(px, mood, stage) { var P = prog(); return TIERE.draw(P.pet, stage === undefined ? petStage() : stage, mood, px, P.acc); }
-  function accCount(id) { var n = petDays(id); return TIERE.order.filter(function (k) { return TIERE.acc[k].days <= n; }).length; }
+  /* Zubehör zählt nur Übungstage ab accFrom (Neustart für alle am Update-Tag; bei neuem Tier ab Wahltag) */
+  var ACC_START = '2026-12-31';
+  function accMigrate(id) {
+    var P = prog(id); if (!P || !P.pet || P.accFrom) return;
+    P.accFrom = ACC_START; P.acc = {}; P.accSeen = 0; P.accNote = 1; save(['prog-' + (id || pid)]);
+  }
+  function accDays(id) { var P = prog(id), from = P.accFrom || ACC_START, n = 0; Object.keys(P.days || {}).forEach(function (k) { if (k >= from && (P.days[k] || 0) >= GOAL) n++; }); return n; }
+  function accCount(id) { var n = accDays(id); return TIERE.order.filter(function (k) { return TIERE.acc[k].days <= n; }).length; }
   function accNewPending() { var P = prog(); return !!P.pet && accCount() > (P.accSeen || 0); }
+  function accNoteHtml() {
+    return '<section class="card lvl" role="status"><h2 style="font-size:1.4rem">Neustart beim Kleiderschrank</h2><p>Ab heute zählt jeder Übungstag für das Zubehör. So fangen Julia und Isabel beide bei null an, und es ist für beide fair.</p><button class="btn primary" data-a="acc-note-ok">Verstanden</button></section>';
+  }
   function accNewHtml() {
-    var P = prog(), n = petDays(), total = accCount(), fresh = TIERE.order.filter(function (k) { return TIERE.acc[k].days <= n; }).slice((P.accSeen || 0));
+    var P = prog(), n = accDays(), total = accCount(), fresh = TIERE.order.filter(function (k) { return TIERE.acc[k].days <= n; }).slice((P.accSeen || 0));
     var one = fresh.length === 1 ? TIERE.acc[fresh[0]] : null;
     return '<section class="card lvl" role="status"><h2 style="font-size:1.5rem">' + (one ? 'Neu: ' + esc(one.name) + '!' : fresh.length + ' neue Teile!') + '</h2>' +
       TIERE.draw(P.pet, petStage(), 'jubel', 120, one ? (function () { var o = {}; o[one.slot] = fresh[0]; return o; })() : P.acc) +
@@ -1086,14 +1112,14 @@ var TIERE = (function () {
       '<button class="btn primary" data-a="wr-open">Anziehen</button><button class="btn link" data-a="acc-seen">Später</button></section>';
   }
   function vWardrobe() {
-    var P = prog(), n = petDays(), st = petStage(), acc = P.acc || {}, total = accCount();
+    accMigrate(); var P = prog(), n = accDays(), st = petStage(), acc = P.acc || {}, total = accCount();
     var tiles = TIERE.order.map(function (k) {
       var a = TIERE.acc[k], open = a.days <= n, on = acc[a.slot] === k, only = {}; only[a.slot] = k;
       return '<button class="accbtn' + (open ? '' : ' locked') + '" data-a="wr-toggle" data-k="' + k + '" aria-pressed="' + on + '"' + (open ? '' : ' disabled') + '>' +
         TIERE.draw(P.pet, st, 'ruhig', 80, only) + '<b>' + esc(a.name) + '</b><small>' + (open ? (on ? 'angezogen' : 'antippen') : 'ab ' + a.days + ' Tagen') + '</small></button>';
     }).join('');
     return '<div class="top"><h1 style="font-size:1.9rem">Kleiderschrank</h1></div>' +
-      '<section class="card wrprev">' + petArt(170, 'ruhig') + '<p class="muted small" style="text-align:center">Du hast <b>' + total + ' von ' + TIERE.order.length + '</b> Teilen. Neue Teile gibt es mit mehr Übungstagen (jetzt: ' + n + ').</p></section>' +
+      '<section class="card wrprev">' + petArt(170, 'ruhig') + '<p class="muted small" style="text-align:center">Du hast <b>' + total + ' von ' + TIERE.order.length + '</b> Teilen. Neue Teile gibt es mit mehr Übungstagen seit dem Neustart (jetzt: ' + n + ').</p></section>' +
       '<div class="accgrid">' + tiles + '</div>' +
       '<div class="actions"><button class="btn primary" data-a="quit">Fertig</button></div>';
   }
@@ -1389,20 +1415,20 @@ var TIERE = (function () {
     return '<div class="top"><h1 style="font-size:1.9rem">Hallo, ' + esc(p.name) + '!</h1>' +
       '<div class="topbtns"><button class="icon-btn" data-a="snd" aria-pressed="' + soundOn() + '" aria-label="' + (soundOn() ? 'Ton ausschalten' : 'Ton einschalten') + '">' + ICON.speaker(22) + (soundOn() ? '' : '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" style="position:absolute"><path d="M4 4l16 16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>') + '</button>' +
       '</div></div>' +
-      cta + (levelUpPending() ? levelUpHtml() : (accNewPending() ? accNewHtml() : '')) + heroHtml(si) + (prog().pet ? growHtml() : '') +
+      cta + (levelUpPending() ? levelUpHtml() : (prog().accNote ? accNoteHtml() : (accNewPending() ? accNewHtml() : ''))) + heroHtml(si) + (prog().pet ? growHtml() : '') + weekHtml() +
       '<div class="card stats"><div class="goal"><p>Heute: <b>' + Math.min(today, GOAL) + ' von ' + GOAL + '</b> Wörtern</p><div class="meter"><span style="width:' + pct + '%"></span></div></div></div>' +
       chapSec +
       '<h3 class="sub">Lieber etwas anderes?</h3>' +
       '<div class="modes">' +
-      '<button class="mode" data-a="start" data-m="cards"' + (nSel ? '' : ' disabled') + '><span class="ic">' + ICON.cards + '</span><span><strong>Karteikarten</strong><span class="d">Umdrehen und selbst prüfen</span></span></button>' +
-      '<button class="mode" data-a="start" data-m="type"' + (nSel ? '' : ' disabled') + '><span class="ic">' + ICON.keys + '</span><span><strong>Tippen</strong><span class="d">Deutsch lesen, Englisch schreiben</span></span></button>' +
-      '<button class="mode" data-a="start" data-m="listen"' + (nSel ? '' : ' disabled') + '><span class="ic">' + ICON.speaker(26) + '</span><span><strong>Hören</strong><span class="d">Anhören und die Bedeutung wählen</span></span></button>' +
-      '<button class="mode" data-a="start" data-m="speak"' + (nSel ? '' : ' disabled') + '><span class="ic">' + ICON.mic + '</span><span><strong>Sprechkarten<span class="newtag">Neu</span></strong><span class="d">Laut sagen, anhören, nachsprechen</span></span></button>' +
-      (DB.profiles.length > 1 ? '<button class="mode" data-a="start" data-m="duo"' + (nSel >= 4 ? '' : ' disabled') + '><span class="ic">' + ICON.duo + '</span><span><strong>Partnerrunde<span class="newtag">Neu</span></strong><span class="d">Zu zweit: einer spricht, einer prüft</span></span></button>' : '') +
-      '<button class="mode" data-a="start" data-m="gap"' + (nGap ? '' : ' disabled') + '><span class="ic">' + ICON.gap + '</span><span><strong>Lückensatz<span class="newtag">Neu</span></strong><span class="d">' + (nGap ? 'Welches Wort fehlt im Satz?' : 'Für diese Kapitel gibt es keine Sätze') + '</span></span></button>' +
-      '<button class="mode" data-a="start" data-m="puzzle"' + (nPuz ? '' : ' disabled') + '><span class="ic">' + ICON.puzzle + '</span><span><strong>Buchstaben-Puzzle<span class="newtag">Neu</span></strong><span class="d">' + (nPuz ? 'Buchstaben in die richtige Reihenfolge' : 'Für diese Kapitel gibt es keine Puzzle') + '</span></span></button>' +
-      '<button class="mode" data-a="start" data-m="memory"' + (nMem ? '' : ' disabled') + '><span class="ic">' + ICON.memory + '</span><span><strong>Memory<span class="newtag">Neu</span></strong><span class="d">Paare finden · zählt nicht für die Serie</span></span></button>' +
-      '<button class="mode" data-a="start-test"' + (nSel ? '' : ' disabled') + '><span class="ic">' + ICON.check + '</span><span><strong>Mini-Test</strong><span class="d">' + Math.min(TEST_SIZE, nSel) + ' Fragen gemischt, ohne Hilfen</span></span></button>' +
+      '<button class="mode" data-a="start" data-m="cards"' + (nSel ? '' : ' disabled') + '><span class="ic">' + ICON.cards + '</span><span><strong>Karteikarten</strong><span class="d">Umdrehen und selbst prüfen · zählt nicht fürs Wochenziel</span></span></button>' +
+      '<button class="mode" data-a="start" data-m="type"' + (nSel ? '' : ' disabled') + '><span class="ic">' + ICON.keys + '</span><span><strong>Tippen<span class="wztag">Wochenziel</span></strong><span class="d">Deutsch lesen, Englisch schreiben</span></span></button>' +
+      '<button class="mode" data-a="start" data-m="listen"' + (nSel ? '' : ' disabled') + '><span class="ic">' + ICON.speaker(26) + '</span><span><strong>Hören<span class="wztag">Wochenziel</span></strong><span class="d">Anhören und die Bedeutung wählen</span></span></button>' +
+      '<button class="mode" data-a="start" data-m="speak"' + (nSel ? '' : ' disabled') + '><span class="ic">' + ICON.mic + '</span><span><strong>Sprechkarten<span class="newtag">Neu</span></strong><span class="d">Laut sagen, anhören, nachsprechen · zählt nicht fürs Wochenziel</span></span></button>' +
+      (DB.profiles.length > 1 ? '<button class="mode" data-a="start" data-m="duo"' + (nSel >= 4 ? '' : ' disabled') + '><span class="ic">' + ICON.duo + '</span><span><strong>Partnerrunde<span class="newtag">Neu</span></strong><span class="d">Zu zweit: einer spricht, einer prüft · zählt nicht fürs Wochenziel</span></span></button>' : '') +
+      '<button class="mode" data-a="start" data-m="gap"' + (nGap ? '' : ' disabled') + '><span class="ic">' + ICON.gap + '</span><span><strong>Lückensatz<span class="wztag">Wochenziel</span></strong><span class="d">' + (nGap ? 'Welches Wort fehlt im Satz?' : 'Für diese Kapitel gibt es keine Sätze') + '</span></span></button>' +
+      '<button class="mode" data-a="start" data-m="puzzle"' + (nPuz ? '' : ' disabled') + '><span class="ic">' + ICON.puzzle + '</span><span><strong>Buchstaben-Puzzle<span class="wztag">Wochenziel</span></strong><span class="d">' + (nPuz ? 'Buchstaben in die richtige Reihenfolge' : 'Für diese Kapitel gibt es keine Puzzle') + '</span></span></button>' +
+      '<button class="mode" data-a="start" data-m="memory"' + (nMem ? '' : ' disabled') + '><span class="ic">' + ICON.memory + '</span><span><strong>Memory</strong><span class="d">Paare finden · zählt nicht für Serie und Wochenziel</span></span></button>' +
+      '<button class="mode" data-a="start-test"' + (nSel ? '' : ' disabled') + '><span class="ic">' + ICON.check + '</span><span><strong>Mini-Test<span class="wztag">Wochenziel</span></strong><span class="d">' + Math.min(TEST_SIZE, nSel) + ' Fragen gemischt, ohne Hilfen</span></span></button>' +
       '</div>' +
       '<section class="card"><h3 style="font-size:1.15rem">Dein Kasten</h3><div class="trays">' + trays + '</div>' +
       '<p class="muted small">Ein richtiges Wort rutscht ein Fach weiter und kommt später wieder. Ein falsches fällt zurück in Fach 1.</p></section>' + styleHtml() +
@@ -1619,7 +1645,7 @@ var TIERE = (function () {
     if (view === 'profiles') h = vProfiles();
     else if (view === 'pet') h = vPet();
     else if (view === 'wardrobe') h = vWardrobe();
-    else if (view === 'home') h = vHome();
+    else if (view === 'home') { accMigrate(); h = vHome(); }
     else if (view === 'session') h = vSession();
     else if (view === 'result') h = vResult();
     else h = vParents();
@@ -1802,12 +1828,59 @@ var TIERE = (function () {
     view = 'session'; render();
   }
 
+  /* ---------- Wochenziel: nur geprüfte Antworten (Tippen, Hören, Lückensatz, Puzzle) zählen ---------- */
+  var VERIFY = { type: 1, listen: 1, gap: 1, puzzle: 1 }, V_NEED = 10, V_ACC = 0.7, WK_DAYS = 4, TEST_OK = 0.8;
+  function vCount(ok) {
+    var s = session; if (!s || s.practice) return;
+    var m = curMode(s); if (!VERIFY[m]) return;
+    var P = prog(), k = dayKey(new Date()); P.vdays = P.vdays || {};
+    var d = P.vdays[k] || { r: 0, n: 0 }; d.n++; if (ok) d.r++; P.vdays[k] = d;
+  }
+  function vDayOk(P, k) { var d = (P.vdays || {})[k]; return !!d && d.r >= V_NEED && d.r / d.n >= V_ACC; }
+  function testGood(t) { return t.n >= 8 && t.r / t.n >= TEST_OK; }
+  function weekStart(d) { var t = new Date(d.getFullYear(), d.getMonth(), d.getDate()); t.setDate(t.getDate() - ((t.getDay() + 6) % 7)); return t; }
+  function weekInfo(id, start) {
+    var P = prog(id), days = [], d = new Date(start.getTime()), i;
+    for (i = 0; i < 7; i++, d.setDate(d.getDate() + 1)) days.push(dayKey(d));
+    var ok = days.map(function (k) { return vDayOk(P, k); }), n = ok.filter(Boolean).length;
+    var tests = (P.tests || []).filter(function (t) { return t.d >= days[0] && t.d <= days[6]; });
+    var good = tests.filter(testGood), best = tests.slice().sort(function (a, b) { return b.r / b.n - a.r / a.n; })[0] || null;
+    return { days: days, dayOk: ok, n: n, tests: tests, best: best, testOk: good.length > 0, done: n >= WK_DAYS && good.length > 0 };
+  }
+  function weeksDone(id) {
+    var P = prog(id), seen = {}, cnt = 0;
+    Object.keys(P.vdays || {}).concat((P.tests || []).map(function (t) { return t.d; })).forEach(function (k) {
+      var p = k.split('-'), ws = dayKey(weekStart(new Date(+p[0], +p[1] - 1, +p[2])));
+      seen[ws] = 1;
+    });
+    Object.keys(seen).forEach(function (ws) { var p = ws.split('-'); if (weekInfo(id, new Date(+p[0], +p[1] - 1, +p[2])).done) cnt++; });
+    return cnt;
+  }
+  function logTest(s) {
+    if (!s.test || s.logged || !s.total) return;
+    s.logged = true; var P = prog(); P.tests = (P.tests || []).concat([{ d: dayKey(new Date()), r: s.right, n: s.total }]).slice(-40);
+    save(['prog-' + pid]);
+  }
+  function weekHtml() {
+    var info = weekInfo(pid, weekStart(new Date())), P = prog(), td = (P.vdays || {})[dayKey(new Date())] || { r: 0, n: 0 };
+    var dots = info.dayOk.map(function (ok, i) { return '<span class="wdot' + (ok ? ' on' : '') + '" aria-label="' + WD[i] + (ok ? ' geschafft' : '') + '"><i>' + WD[i] + '</i></span>'; }).join('');
+    var testTxt = info.testOk ? '✓ ' + info.best.r + ' von ' + info.best.n : (info.best ? 'noch nicht (bisher ' + info.best.r + ' von ' + info.best.n + ')' : 'noch offen');
+    var hist = (P.tests || []).slice(-8).reverse().map(function (t) { var q = t.d.split('-'); return '<li>' + q[2] + '.' + q[1] + '. · ' + t.r + ' von ' + t.n + (testGood(t) ? ' ✓' : '') + '</li>'; }).join('');
+    return '<section class="card wziel"><h3 style="font-size:1.15rem">Wochenziel' + (info.done ? ' · geschafft!' : '') + '</h3>' +
+      '<div class="wrow"><span>Geprüfte Tage</span><b>' + info.n + ' von ' + WK_DAYS + '</b></div><div class="wdots">' + dots + '</div>' +
+      '<div class="wrow"><span>Mini-Test (mind. 8 von 10)</span><b>' + testTxt + '</b></div>' +
+      (info.done ? '<p class="wdone"><b>Geschafft!</b> Zeig es Papa.</p>' :
+        '<p class="muted small">Heute: ' + td.r + ' richtige von ' + V_NEED + ' nötigen. Ein Tag zählt mit 10 richtigen Antworten, davon mindestens 7 von 10 richtig, bei Tippen, Hören, Lückensatz oder Puzzle. Aufdecken zählt nicht.</p>') +
+      '<details class="wdet"><summary>Verlauf</summary><p class="small">Wochenziele geschafft: <b>' + weeksDone(pid) + '</b></p>' + (hist ? '<ul class="small">' + hist + '</ul>' : '<p class="muted small">Noch kein Mini-Test.</p>') + '</details></section>';
+  }
+
   function record(ok) {
     var s = session, it = s.q[s.i];
     if (it.retry) return;
     s.total++; if (ok) s.right++;
     sfx(ok ? 'ok' : 'bad');
-    if (s.test) { if (!ok) s.wrong.push(it.w); return; }
+    vCount(ok);
+    if (s.test) { if (!ok) s.wrong.push(it.w); save(['prog-' + pid]); return; }
     if (!s.practice) {
       var P = prog(), c = P.cards[it.w.id] || { box: 1, due: 0, right: 0, wrong: 0 };
       if (ok) { c.box = Math.min(5, c.box + 1); c.right++; } else { c.box = 1; c.wrong++; }
@@ -1821,7 +1894,7 @@ var TIERE = (function () {
 
   function nextItem() {
     var s = session; clearTimeout(s.timer); s.i++;
-    if (s.i >= s.q.length) { view = 'result'; render(); return; }
+    if (s.i >= s.q.length) { logTest(s); view = 'result'; render(); return; }
     var cm = curMode(s); s.phase = (cm === 'cards' || cm === 'speak' || cm === 'duo') ? 'front' : 'ask'; s.res = null; s.auto = true; render();
   }
 
@@ -1831,17 +1904,18 @@ var TIERE = (function () {
     'pet-back': function () { DB.settings.me = null; save(['config']); pid = null; petSel = null; view = 'profiles'; render(); },
     'me-change': function () { DB.settings.me = null; save(['config']); pid = null; view = 'profiles'; render(); },
     'pet-sel': function (d) { petSel = d.k; keepScroll(); },
-    'pet-ok': function () { if (!petSel) return; var P = prog(); P.pet = petSel; P.seen = petStage(); save(['prog-' + pid]); view = 'home'; render(); },
+    'pet-ok': function () { if (!petSel) return; var P = prog(); P.pet = petSel; P.seen = petStage(); P.accFrom = dayKey(new Date()); P.acc = {}; P.accSeen = 0; P.accNote = 0; save(['prog-' + pid]); view = 'home'; render(); },
     'wr-open': function () { var P = prog(); P.accSeen = accCount(); save(['prog-' + pid]); view = 'wardrobe'; render(); },
+    'acc-note-ok': function () { var P = prog(); P.accNote = 0; save(['prog-' + pid]); render(); },
     'acc-seen': function () { var P = prog(); P.accSeen = accCount(); save(['prog-' + pid]); render(); },
     'wr-toggle': function (d) {
-      var P = prog(), a = TIERE.acc[d.k]; if (!a || a.days > petDays()) return;
+      var P = prog(), a = TIERE.acc[d.k]; if (!a || a.days > accDays()) return;
       P.acc = P.acc || {}; P.acc[a.slot] = (P.acc[a.slot] === d.k) ? '' : d.k; save(['prog-' + pid]); render();
     },
     'lvl-ok': function () { var P = prog(); P.seen = petStage(); save(['prog-' + pid]); render(); },
     style: function (d) { setStyle(d.s === 'heft' ? 'heft' : 'einfach'); keepScroll(); },
     snd: function () { DB.settings.sound = !soundOn(); save(['config']); if (soundOn()) sfx('ok'); keepScroll(); },
-    'pet-change': function (d) { var P = DB.prog[d.id]; if (P) { delete P.pet; P.seen = 0; save(['prog-' + d.id]); } msg = ''; render(); },
+    'pet-change': function (d) { var P = DB.prog[d.id]; if (P) { delete P.pet; P.seen = 0; delete P.accFrom; P.acc = {}; P.accSeen = 0; save(['prog-' + d.id]); } msg = ''; render(); },
     'home-out': function () { view = 'profiles'; render(); },
     parents: function () {
       var a = 13 + Math.floor(Math.random() * 7), b = 6 + Math.floor(Math.random() * 4);
@@ -1926,7 +2000,7 @@ var TIERE = (function () {
     del: function (d) { DB.custom = DB.custom.filter(function (w) { return w.id !== d.id; }); save(['config']); render(); },
     reset: function (d) { resetFor = d.id; render(); },
     'reset-no': function () { resetFor = null; render(); },
-    'reset-yes': function (d) { var old = DB.prog[d.id] || {}; DB.prog[d.id] = { cards: {}, days: {}, pet: old.pet, seen: 0, acc: old.acc, accSeen: old.accSeen }; save(['prog-' + d.id]); resetFor = null; render(); }
+    'reset-yes': function (d) { var old = DB.prog[d.id] || {}; DB.prog[d.id] = { cards: {}, days: {}, pet: old.pet, seen: 0, acc: old.acc, accSeen: old.accSeen, accFrom: old.accFrom, accNote: old.accNote }; save(['prog-' + d.id]); resetFor = null; render(); }
   };
 
   document.addEventListener('click', function (e) {
